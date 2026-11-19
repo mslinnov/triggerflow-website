@@ -2,12 +2,14 @@
 
 import { useEffect } from 'react';
 import { trackAdsConversion } from '@/lib/ads';
+import { readLanding } from '@/lib/demo-source';
 
 const DEJA_COMPTE = 'tf_booking_counted';
 
 /**
- * Compte la réservation : conversion Google Ads « rendez-vous réservé » et
- * événement GA4 `demo_booked`. Une seule fois par onglet, pour qu'un
+ * Compte la réservation : conversion Google Ads « rendez-vous réservé », événement
+ * GA4 `demo_booked`, et démo envoyée au CRM avec son canal d'arrivée (sans donnée
+ * personnelle, indépendant du consentement : /api/demo-reservee). Une seule fois par onglet, pour qu'un
  * rechargement de la page ne compte pas deux rendez-vous.
  */
 export function BookingConversion() {
@@ -26,6 +28,15 @@ export function BookingConversion() {
         window.sessionStorage.setItem(DEJA_COMPTE, '1');
       } catch {
         // Voir plus haut.
+      }
+      try {
+        const landing = (() => { try { return readLanding(window.sessionStorage); } catch { return null; } })();
+        const corps = JSON.stringify({ ...(landing ?? { channel: 'inconnu' }), lemcal_source: source === 'inconnue' ? null : source });
+        if (!navigator.sendBeacon?.('/api/demo-reservee', corps)) {
+          void fetch('/api/demo-reservee', { method: 'POST', body: corps, keepalive: true }).catch(() => {});
+        }
+      } catch {
+        // Le comptage CRM ne doit jamais gêner la page de confirmation.
       }
       trackAdsConversion('demo_booked');
       window.gtag?.('event', 'demo_booked', { booking_source: source });
