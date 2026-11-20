@@ -17,7 +17,7 @@ test('llms.txt liste chaque article publié, en FR et en EN', () => {
 
 test('llms.txt et llms-full.txt : faits de marque sans claim retiré ni tiret cadratin', () => {
   for (const txt of [buildLlmsTxt(articles), buildLlmsFullTxt(articles)]) {
-    assert.match(txt, /founded in 2019 in Toulouse/);
+    assert.match(txt, /founded in 2018 in Toulouse/);
     assert.match(txt, /delivered turnkey, support 7 days a week/);
     assert.doesNotMatch(txt, /operational in less than 48 hours/);
     assert.doesNotMatch(txt, /Clock|leader|—/);
@@ -50,7 +50,7 @@ test('le texte brut résout les chiffres TriggerFlow et retire les composants', 
   ].join('\n');
   const txt = mdxToPlainText(mdx, 'fr');
   assert.doesNotMatch(txt, /[<>]|METADATA_SEO|\{\/\*/);
-  assert.match(txt, /Plus de 300\+ hôtels\./);
+  assert.match(txt, /Plus de 2500\+ hôtels\./);
   assert.match(txt, /- 5\/5 \(3 avis Google\) : Note/);
   assert.match(txt, /- 98% : Taux d'ouverture SMS/);
   assert.match(txt, /\(https:\/\/www\.trigger-flow\.com\/fr\/blog\/experience-client\/crm-hotelier-guide\/\)/);

@@ -123,7 +123,7 @@
     "ctaSecondary": "See the product",
     "hotelsLabel": "hotels",
     "socialProof": {
-      "hotels": "Over 300 hotels trust us"
+      "hotels": "In more than 2,500 hotels"
     },
     "trustBadges": {
       "rgpd": "GDPR Compliant",
@@ -1213,7 +1213,7 @@
   "about": {
     "meta": {
       "title": "About: a hotel CRM born in Toulouse",
-      "description": "TriggerFlow is the hotel CRM built by Utelys in Toulouse since 2019: a platform built with hoteliers, connected to your PMS, hosted in France."
+      "description": "TriggerFlow is the hotel CRM built by Utelys in Toulouse since 2018: a platform built with hoteliers, connected to your PMS, hosted in France."
     },
     "hero": {
       "title": "Our mission: simplifying hoteliers' lives",
@@ -1222,10 +1222,10 @@
     "history": {
       "title": "Our story",
       "p1": "TriggerFlow was born from a simple observation: hoteliers spend too much time on repetitive tasks that could be automated.",
-      "p2": "Founded in 2019 in Toulouse by hospitality and digital enthusiasts, our company set out to create simple and powerful tools to transform customer relationships.",
-      "p3": "Today, TriggerFlow supports over 300 properties across France and Europe in their digital transformation.",
+      "p2": "Founded in 2018 in Toulouse by hospitality and digital enthusiasts, our company set out to create simple and powerful tools to transform customer relationships.",
+      "p3": "Today, TriggerFlow is in more than 2,500 properties across France and Europe.",
       "timeline": {
-        "2019": {
+        "2018": {
           "title": "Founded",
           "description": "TriggerFlow launched in Toulouse"
         },
@@ -3952,7 +3952,7 @@
     "storyTitle": "From hotel apps to a CRM.",
     "story": [
       {
-        "year": "2019",
+        "year": "2018",
         "title": "Founded in Toulouse",
         "text": "Utelys starts with a first product: hotel apps branded for each property."
       },

@@ -5,7 +5,8 @@
  * un fait qui diffère entre le JSON-LD, llms.txt et la page À propos rend la marque
  * moins citable. JsonLd.tsx et llms.txt lisent tous ces valeurs ici.
  *
- * Faits confirmés par Mounir le 25/10/2026 : création en 2019 à Toulouse, aucune levée
+ * Faits confirmés par Mounir le 25/10/2026, création corrigée le 20/11/2026 (Soufiane : 2018, la date
+ * d'Utelys, partout ; fiche d'identité du référencement) : à Toulouse, aucune levée
  * de fonds, pas de nombre de collaborateurs ni de pays affiché, support 7j/7, sameAs = LinkedIn seul.
  * Le délai de mise en place (48 h) est faux : retiré le 08/11/2026 (Soufiane), ne pas le réafficher.
  */
@@ -14,7 +15,7 @@ export const brand = {
   legalName: 'Utelys',
   url: 'https://www.trigger-flow.com',
   logo: 'https://www.trigger-flow.com/images/logo.webp',
-  foundingDate: '2019',
+  foundingDate: '2018',
   foundingCity: 'Toulouse',
   country: 'FR',
   email: 'contact@trigger-flow.com',

@@ -33,9 +33,10 @@ export interface CompanyStat {
 
 export const companyStats: Record<StatId, CompanyStat> = {
   hotels: {
-    fr: '300+',
-    en: '300+',
-    source: 'Confirmé par Mounir le 25/10/2026.',
+    // Jamais présenté comme un nombre de « clients » (décision du 20/11/2026).
+    fr: '2500+',
+    en: '2,500+',
+    source: 'Décision de Soufiane le 20/11/2026 : groupe Logis signé (300 établissements) et envois pour tout le groupe, plus de 2 000 hôtels.',
   },
   messages: {
     fr: '2M+',
