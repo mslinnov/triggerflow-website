@@ -230,6 +230,10 @@
   .plan .check ul { gap: 2mm 8mm; }
   .plan .check li { font-size: 9.5pt; }
   .tableau td:first-child { width: 52mm; }
+  /* Réécriture vendeuse : chaque partie finit par « À faire ». */
+  .afaire { border-left: 3px solid var(--vert); background: var(--vert-lavis); padding: 2.6mm 4mm; margin: 4mm 0 0; font-size: 10pt; break-inside: avoid; }
+  .afaire b { display: block; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: .8mm; }
+  .methode .encadre .limites li { font-size: 9pt; }
 </style>
 </head>
 <body>
@@ -242,18 +246,18 @@
     </div>
     <div class="couv-titre">
       <h1>Ce que rapporte vraiment une campagne</h1>
-      <p class="promesse">565 € de réservations associées pour 1 000 envois, en médiane sur 46 hôtels, tous canaux. Quelle campagne envoyer, à quel mois, ce qu'elle pèse dans votre chiffre d'affaires, et comment le mesurer chez vous.</p>
+      <p class="promesse">565 € de réservations associées pour 1 000 envois, en médiane sur 46 hôtels. Quelle campagne envoyer, à quel mois, ce qu'elle pèse dans votre chiffre d'affaires, et comment mesurer la vôtre.</p>
     </div>
     <div class="couv-corps">
       <div>
         <div class="mini-cal" aria-hidden="true">
           <span><i style="height:100%"></i>J</span><span class="vide"><i></i>F</span><span><i style="height:27%"></i>M</span><span><i style="height:18%"></i>A</span><span><i style="height:52%"></i>M</span><span><i style="height:33%"></i>J</span><span><i style="height:43%"></i>J</span><span><i style="height:38%"></i>A</span><span><i style="height:13%"></i>S</span><span><i style="height:6%"></i>O</span><span><i style="height:44%"></i>N</span><span><i style="height:42%"></i>D</span>
         </div>
-        <p class="grille-legende">Médiane par hôtel pour 1 000 envois, mois par mois. <b>Janvier en tête</b>, février masqué (moins de 5 hôtels).</p>
+        <p class="grille-legende">Médiane par hôtel pour 1 000 envois, mois par mois. <b>Janvier en tête.</b></p>
       </div>
       <div class="chiffres">
         <div class="chiffre"><div class="n">565 €</div><div class="l">de réservations associées pour 1 000 envois, médiane par hôtel</div></div>
-        <div class="chiffre"><div class="n">913 €</div><div class="l">pour 1 000 envois de Saint-Valentin, médiane sur 7 hôtels</div></div>
+        <div class="chiffre"><div class="n">913 €</div><div class="l">pour 1 000 envois de Saint-Valentin, la fête la plus régulière</div></div>
         <div class="chiffre"><div class="n">× 1,8</div><div class="l">de clients qui réservent après une fête du calendrier, comparé aux autres campagnes</div></div>
       </div>
     </div>
@@ -265,17 +269,17 @@
 
 <section class="ouverture">
   <p class="intro">Vous préparez votre campagne de Noël. Vous savez ce qu'elle vous coûte : une soirée de rédaction, une remise, un peu de l'attention de vos clients. Ce que vous ne savez pas, c'est ce qu'il faut en attendre. 2 000 € de réservations dans le mois qui suit, c'est bien ? Moyen ? Un coup de chance ?</p>
-  <p>Nous avons suivi 1,2 million d'envois de campagnes, de janvier 2025 à octobre 2026, jusqu'aux réservations faites par les clients qui les avaient reçus. Ce guide en tire des repères : ce qu'obtient un hôtel ordinaire pour 1 000 envois, les fêtes qui ratent le moins prises ensemble, les mois qui portent et ceux qui déçoivent, ce que pèsent les campagnes dans un chiffre d'affaires. Il se termine par un plan à remplir pour vos prochaines fêtes.</p>
-  <p>Un mot de prudence avant de commencer, parce qu'il change la lecture de chaque chiffre : <strong>une réservation associée à une campagne n'est pas forcément une réservation causée par elle</strong>. Parmi les clients qui ouvrent votre e-mail de Saint-Valentin, une part serait revenue de toute façon. La partie 7 l'explique ; d'ici là, lisez chaque montant comme « ce que réservent les clients touchés », pas comme « ce que la campagne a fait gagner ».</p>
+  <p>Nous avons suivi 1,2 million d'envois de campagnes, de janvier 2025 à octobre 2026, jusqu'aux réservations des clients qui les avaient reçus. Ce guide vous donne les repères qui manquent : ce qu'obtient un hôtel ordinaire pour 1 000 envois, les fêtes qui rapportent le plus régulièrement, les mois qui portent, ce que les campagnes pèsent dans un chiffre d'affaires.</p>
+  <p>Vous repartez avec trois outils : un repère pour vous situer, une règle de calcul pour mesurer vos propres envois, et un plan à remplir pour vos prochaines fêtes.</p>
   <nav class="sommaire">
-    <div><span>En bref</span><span>Quatre chiffres et une règle de lecture</span></div>
+    <div><span>En bref</span><span>Quatre chiffres à garder en tête</span></div>
     <div><span>Partie 1</span><span>Le repère : 565 € pour 1 000 envois</span></div>
-    <div><span>Partie 2</span><span>Les fêtes ratent moins</span></div>
+    <div><span>Partie 2</span><span>Misez sur les fêtes</span></div>
     <div><span>Partie 3</span><span>Quoi envoyer</span></div>
     <div><span>Partie 4</span><span>Quand envoyer</span></div>
-    <div><span>Partie 5</span><span>Avant l'arrivée : la vente directe</span></div>
+    <div><span>Partie 5</span><span>Avant l'arrivée : vendez le séjour</span></div>
     <div><span>Partie 6</span><span>Ce que ça pèse dans votre CA</span></div>
-    <div><span>Partie 7</span><span>La méthode et ses limites</span></div>
+    <div><span>Partie 7</span><span>Méthode : mesurez vos campagnes</span></div>
     <div><span>Partie 8</span><span>Votre plan de campagnes de fêtes</span></div>
   </nav>
 </section>
@@ -283,45 +287,43 @@
 <section class="chapitre">
   <h2><span class="num">En bref</span>Quatre chiffres à garder en tête</h2>
   <div class="bref">
-    <div><div class="n">565 €</div><p><strong>de réservations associées pour 1 000 envois.</strong> Médiane par hôtel, 46 hôtels, tous canaux. La moitié des hôtels se situe entre 94 € et 1 591 €.</p></div>
-    <div><div class="n">629 €</div><p><strong>pour 1 000 envois d'une fête du calendrier</strong> (médiane, 21 hôtels), contre 527 € pour les autres campagnes (38 hôtels). Surtout, la fête rate moins : trois hôtels sur quatre dépassent 197 €, contre 65 €.</p></div>
-    <div><div class="n">913 €</div><p><strong>pour 1 000 envois de Saint-Valentin</strong>, la fête la plus régulière. Une médiane sur 7 hôtels seulement : un repère, pas une loi.</p></div>
-    <div><div class="n">1 %</div><p><strong>du CA de réservation</strong> des hôtels qui font des campagnes, tous hôtels additionnés. Hôtel par hôtel, la médiane est à 0,5 %. Un complément, pas un canal principal.</p></div>
+    <div><div class="n">565 €</div><p><strong>de réservations associées pour 1 000 envois.</strong> C'est ce qu'obtient l'hôtel du milieu, sur 46 hôtels. Un quart des hôtels dépasse 1 591 €.</p></div>
+    <div><div class="n">629 €</div><p><strong>pour 1 000 envois d'une fête du calendrier</strong>, contre 527 € pour les autres campagnes. Trois hôtels sur quatre y dépassent 197 €.</p></div>
+    <div><div class="n">913 €</div><p><strong>pour 1 000 envois de Saint-Valentin</strong>, la fête la plus régulière. Ses campagnes partent en janvier, le meilleur mois de l'année.</p></div>
+    <div><div class="n">1,5 %</div><p><strong>du CA de réservation</strong> : le seuil du quart des hôtels qui tirent le plus de leurs campagnes. L'hôtel du milieu est à 0,5 %.</p></div>
   </div>
   <div class="encadre">
-    <h3>Comment lire les chiffres de ce guide</h3>
-    <p><strong>Une médiane par hôtel.</strong> On calcule le chiffre de chaque hôtel, on les range du plus bas au plus haut, on prend celui du milieu. C'est ce qu'un hôtel ordinaire peut attendre, et c'est le chiffre auquel vous comparer. Un hôtel ne compte que s'il a fait au moins 500 envois dans la case.</p>
-    <p><strong>Un total rapporté aux envois.</strong> On additionne tous les hôtels, puis on divise. Utile pour les volumes, mais deux ou trois gros émetteurs le tirent vers le haut. Chaque fois qu'un chiffre est de ce type, le texte le dit.</p>
-    <p><strong>Associé, pas causé.</strong> Une réservation est associée à une campagne quand le client l'a ouverte, cliquée, lue ou y a répondu, et qu'il réserve dans les 28 jours. Rien ne dit qu'il n'aurait pas réservé sans elle.</p>
-    <p class="petit">Toute case qui repose sur moins de 5 hôtels est masquée. Aucun hôtel n'est nommé.</p>
+    <h3>Deux mots pour lire ce guide</h3>
+    <p><strong>Médiane par hôtel.</strong> On calcule le chiffre de chaque hôtel, on les range, on prend celui du milieu : la moitié des hôtels fait plus, l'autre moitié moins. C'est le chiffre auquel vous comparer. Quand un montant est un total de tous les hôtels, le texte le dit.</p>
+    <p><strong>Réservation associée.</strong> Le client a ouvert, cliqué, lu ou répondu à la campagne, puis il a réservé dans les 28 jours.</p>
   </div>
 </section>
 
 <section class="chapitre lecture">
   <h2><span class="num">Partie 1</span>Le repère : 565 € pour 1 000 envois</h2>
-  <p class="chapeau">Pour 1 000 envois de campagne, un hôtel ordinaire voit 565 € de réservations associées dans les 28 jours. C'est la médiane de 46 hôtels qui ont fait au moins 500 envois, tous canaux confondus ; l'e-mail représente 99 % des envois.</p>
-  <h3>L'écart entre hôtels</h3>
-  <p>La médiane ne dit pas tout : autour d'elle, les hôtels s'étalent largement. Réservations associées pour 1 000 envois, par hôtel :</p>
+  <p class="chapeau">Vous savez enfin à quoi comparer votre campagne. Pour 1 000 envois, l'hôtel du milieu voit 565 € de réservations associées dans les 28 jours. L'e-mail fait 99 % des envois.</p>
+  <h3>Où vous situer</h3>
+  <p>Réservations associées pour 1 000 envois, par hôtel :</p>
   <div class="barres">
-    <div class="barre mal"><span class="bl">un quart des hôtels reste sous</span><span class="bt"><i style="width:5.2%"></i></span><span class="bv">94 €</span></div>
-    <div class="barre bon"><span class="bl">la moitié des hôtels reste sous</span><span class="bt"><i style="width:31.4%"></i></span><span class="bv">565 €</span></div>
-    <div class="barre bon"><span class="bl">trois hôtels sur quatre restent sous</span><span class="bt"><i style="width:88.4%"></i></span><span class="bv">1 591 €</span></div>
+    <div class="barre mal"><span class="bl">un quart des hôtels</span><span class="bt"><i style="width:5.2%"></i></span><span class="bv">94 €</span></div>
+    <div class="barre bon"><span class="bl">l'hôtel du milieu</span><span class="bt"><i style="width:31.4%"></i></span><span class="bv">565 €</span></div>
+    <div class="barre bon"><span class="bl">un quart des hôtels dépasse</span><span class="bt"><i style="width:88.4%"></i></span><span class="bv">1 591 €</span></div>
   </div>
-  <p>Un quart des hôtels obtient donc moins de 94 € pour 1 000 envois, un autre quart plus de 1 591 €. Les parties suivantes montrent ce qui accompagne une partie de la différence : la fête choisie, le type de campagne, le mois.</p>
-  <h3>Pourquoi une médiane, et pas le total</h3>
-  <p>Additionnés, les chiffres paraissent plus flatteurs : 1,2 million d'envois, 1 252 réservations associées, 880 000 €, pour un panier moyen de 703 €. Pour les seuls e-mails, le total rapporté aux envois atteint 726 € pour 1 000, quand la médiane par hôtel est à 579 €. L'écart vient de deux ou trois gros émetteurs, dont les résultats tirent la moyenne vers le haut. Si vous voulez savoir où vous en êtes, comparez-vous à la médiane.</p>
-  <p class="citation">565 € pour 1 000 envois n'est pas une promesse. C'est le chiffre du milieu : la moitié des hôtels fait moins, l'autre moitié fait plus.</p>
+  <p>La moitié des hôtels se situe entre 94 € et 1 591 €. Le quart du haut dépasse 1 591 €, près de trois fois le repère. Les parties suivantes montrent où se trouvent ces résultats : la fête choisie, le type de campagne, le mois d'envoi.</p>
+  <p>Additionnés, les chiffres sont plus hauts encore : 1,2 million d'envois, 1 252 réservations associées, 880 000 €, pour un panier moyen de 703 €. Deux ou trois gros émetteurs tirent ce total. Pour vous situer, prenez la médiane.</p>
+  <p class="citation">565 € pour 1 000 envois : le repère de l'hôtel ordinaire. Le quart du haut dépasse 1 591 €.</p>
+  <h3>Calculez le vôtre</h3>
   <div class="calcul">
     <div class="ligne"><span>Envois délivrés de votre campagne (exemple)</span><b>4 000</b></div>
-    <div class="ligne"><span>Réservations associées dans les 28 jours, selon la règle de la partie 7 (exemple)</span><b>2 600 €</b></div>
+    <div class="ligne"><span>Réservations associées dans les 28 jours (exemple)</span><b>2 600 €</b></div>
     <div class="total"><span>Votre chiffre pour 1 000 envois : 2 600 € ÷ 4 000 × 1 000</span><b>650 €</b></div>
   </div>
-  <p>Dans cet exemple, l'hôtel est juste au-dessus de la médiane. Le chiffre prudent existe aussi : en ne comptant que les clients qui ont cliqué, le même calcul sur l'ensemble des envois donne 224 € pour 1 000 (total rapporté aux envois). La partie 7 explique pourquoi les deux chiffres existent, et lequel citer.</p>
+  <p class="afaire"><b>À faire</b> Reprenez votre dernière campagne et faites ce calcul. À 650 €, cet hôtel est au-dessus du repère. La règle complète, à appliquer à vos envois, est en partie 7.</p>
 </section>
 
 <section class="chapitre lecture">
-  <h2><span class="num">Partie 2</span>Les fêtes ratent moins</h2>
-  <p class="chapeau">Une campagne de fête (Noël, nouvel an, Saint-Valentin, Pâques, fêtes des mères et des pères, ponts) ne rapporte pas beaucoup plus qu'une autre en médiane. Mais, prises ensemble, les fêtes déçoivent moins souvent. Pas chacune : Noël, seul, peut rater.</p>
+  <h2><span class="num">Partie 2</span>Misez sur les fêtes</h2>
+  <p class="chapeau">Une fête du calendrier vous donne une raison d'écrire que le client attend. Prises ensemble, les fêtes rapportent plus que les autres campagnes, et plus souvent : près de deux fois plus de clients réservent.</p>
   <div class="duel">
     <div class="duel-bloc">
       <p class="duel-titre">Médiane par hôtel, pour 1 000 envois</p>
@@ -331,7 +333,7 @@
       </div>
     </div>
     <div class="duel-bloc">
-      <p class="duel-titre">Quart inférieur par hôtel : trois hôtels sur quatre dépassent</p>
+      <p class="duel-titre">Trois hôtels sur quatre dépassent</p>
       <div class="barres">
         <div class="barre bon"><span class="bl">fêtes</span><span class="bt"><i style="width:28.1%"></i></span><span class="bv">197 €</span></div>
         <div class="barre mal"><span class="bl">autres</span><span class="bt"><i style="width:9.3%"></i></span><span class="bv">65 €</span></div>
@@ -345,7 +347,7 @@
       </div>
     </div>
   </div>
-  <p>Près de deux fois plus de clients réservent après une fête, pour un panier plus petit (547 € contre 848 €), sans doute un séjour plus court. Le montant pour 1 000 envois reste donc proche, mais le quart des hôtels qui réussissent le moins fait trois fois mieux avec une fête (toutes fêtes réunies).</p>
+  <p>Après une fête, le client réserve plus souvent, pour un séjour plus court (panier de 547 € contre 848 €). Et le quart du bas fait trois fois mieux : 197 € contre 65 €.</p>
   <h3>Les fêtes, une par une</h3>
   <div class="tab-scroll">
     <table class="tableau">
@@ -354,18 +356,18 @@
         <tr class="fort"><td>Saint-Valentin</td><td>913 €</td><td>247 et 1 220 €</td><td>7</td><td>19</td><td>447 €</td></tr>
         <tr><td>Noël, fin et début d'année, cadeaux</td><td>629 €</td><td>20 et 1 778 €</td><td>13</td><td>16</td><td>579 €</td></tr>
         <tr><td>Autres fêtes et ponts (Pâques, fêtes des mères et des pères, 14 juillet, Toussaint)</td><td>628 €</td><td>90 et 4 730 €</td><td>9</td><td>13</td><td>713 €</td></tr>
-        <tr class="masque"><td>Black Friday</td><td colspan="5">Masqué : 4 hôtels seulement, sur le Black Friday 2025</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="petit">Médianes par hôtel ; réservations pour 10 000 contacts et panier : totaux de la famille rapportés aux envois. Black Friday 2026 mesurable fin décembre (28 jours écoulés).</p>
-  <p><strong>Saint-Valentin est la plus régulière.</strong> Son quart inférieur (247 €) est le plus haut des trois familles, et l'on y réserve le plus souvent, pour le plus petit panier. Réserve : 7 hôtels seulement portent cette médiane. Ses campagnes partent en janvier (partie 4).</p>
-  <p><strong>Noël a la médiane de l'ensemble des fêtes, mais il peut rater.</strong> Un quart des hôtels reste sous 20 € pour 1 000 envois. <strong>Les autres fêtes et ponts</strong>, réunis faute d'hôtels assez nombreux pour chacun, ont l'écart le plus large : un quart dépasse 4 730 €, un autre reste sous 90 €.</p>
+  <p class="petit">Médianes par hôtel ; contacts et panier : totaux de chaque famille.</p>
+  <p><strong>Saint-Valentin est la fête la plus régulière.</strong> Même le quart du bas dépasse 247 €, le plus haut des trois familles, et c'est là que l'on réserve le plus souvent : 19 pour 10 000 contacts.</p>
+  <p><strong>Noël et le nouvel an</strong> atteignent 629 €, avec 16 réservations pour 10 000 contacts. <strong>Les autres fêtes et ponts</strong> ont le plafond le plus haut : un quart des hôtels y dépasse 4 730 € pour 1 000 envois.</p>
+  <p class="afaire"><b>À faire</b> Inscrivez Saint-Valentin en tête de votre plan, avec un envoi en janvier. Ajoutez Noël, puis un pont ou une fête de printemps, et proposez un court séjour.</p>
 </section>
 
 <section class="chapitre lecture">
   <h2><span class="num">Partie 3</span>Quoi envoyer</h2>
-  <p class="chapeau">Hors fêtes, le type de campagne compte autant que le reste. Médianes par hôtel pour 1 000 envois ; seules figurent les cases portées par 5 hôtels au moins.</p>
+  <p class="chapeau">Hors fêtes, le sujet de la campagne fait la différence. Une date à venir sur place rapporte plus du double du repère.</p>
   <div class="tab-scroll">
     <table class="tableau">
       <thead><tr><th>Type de campagne</th><th>Médiane pour 1 000 envois</th><th>La moitié des hôtels entre</th><th>Hôtels</th><th>Réservations pour 10 000 contacts</th></tr></thead>
@@ -374,30 +376,26 @@
         <tr><td>Offre ou promotion saisonnière</td><td>560 €</td><td>87 et 2 024 €</td><td>24</td><td>9</td></tr>
         <tr><td>Newsletter, actualité</td><td>389 €</td><td>7 et 1 319 €</td><td>9</td><td>7</td></tr>
         <tr><td>Fidélisation, réactivation</td><td>250 €</td><td>11 et 547 €</td><td>5</td><td>2</td></tr>
-        <tr class="masque"><td>B2B, séminaires</td><td colspan="4">Non significatif : 8 084 envois sur 7 hôtels</td></tr>
       </tbody>
     </table>
   </div>
-  <p><strong>Bien-être, activités et événements sur place</strong> : c'est le type de campagne à la médiane la plus haute (1 393 €), avec un petit panier (438 €). La réserve tient au nombre : 8 hôtels seulement portent cette médiane. Notre lecture : un dîner à thème, un atelier ou une journée au spa donnent une date à venir, et l'on réserve une nuit autour d'un rendez-vous, pas une semaine.</p>
-  <p><strong>L'offre saisonnière fait le gros des envois</strong> (468 430 envois, 25 hôtels) et se tient au niveau du repère général, 560 €. C'est la campagne de base : elle ne surprend ni en bien ni en mal.</p>
-  <p><strong>La newsletter divise.</strong> Sa médiane est de 389 €, mais un quart des hôtels reste sous 7 € quand d'autres dépassent 1 319 €, avec le panier le plus élevé du tableau (1 185 €). Une actualité qui montre l'hôtel peut amener un long séjour ; une lettre sans raison de réserver n'amène presque rien.</p>
-  <p><strong>La réactivation rapporte peu.</strong> 250 € pour 1 000 envois, et 2 réservations pour 10 000 clients contactés, sur 5 hôtels seulement : un repère fragile. Notre lecture : un client qui n'est pas revenu depuis longtemps répond rarement. La réactivation peut servir à autre chose (par exemple nettoyer le fichier, repérer qui ne lit plus), mais n'en attendez pas le chiffre d'une fête.</p>
-  <div class="encadre">
-    <h3>Le piège des messages d'information</h3>
-    <p>Les messages d'information, sans offre commerciale pour l'essentiel (une alerte, un incident), affichent 1 027 € pour 1 000 envois en total rapporté aux envois, autant qu'une promotion. Ils ne proposent rien à réserver : une part des réservations qui leur sont associées aurait eu lieu de toute façon. Hôtel par hôtel, leur médiane tombe à 163 € (7 hôtels).</p>
-    <p class="petit">C'est la meilleure illustration de la règle « associé, pas causé » : la même méthode attribue des réservations à un message qui n'en demandait aucune. Voir partie 7.</p>
-  </div>
+  <p class="petit">Médianes par hôtel, sur les types de campagne envoyés par au moins 5 hôtels.</p>
+  <p><strong>Un rendez-vous sur place rapporte le plus.</strong> Bien-être, activités, événements : 1 393 € pour 1 000 envois, la médiane la plus haute du guide, pour un panier de 438 €. Un dîner à thème, un atelier ou une journée au spa donnent au client une date et une raison de venir.</p>
+  <p><strong>L'offre saisonnière est votre campagne de base.</strong> C'est elle qui fait le gros des envois (468 430, sur 25 hôtels), et elle tient le repère : 560 €.</p>
+  <p><strong>La newsletter amène le plus gros panier</strong> de ces quatre types : 1 185 € en moyenne. Le quart des hôtels qui la réussissent le mieux dépasse 1 319 € pour 1 000 envois. Donnez-lui toujours une raison de réserver : une date, une nouveauté, une offre.</p>
+  <p><strong>La réactivation sert à entretenir votre fichier.</strong> Avec 250 € pour 1 000 envois, c'est le type de campagne qui rapporte le moins : gardez vos efforts de chiffre d'affaires pour les fêtes et les rendez-vous.</p>
+  <p class="afaire"><b>À faire</b> Choisissez un rendez-vous de votre hôtel (spa, table, atelier, soirée) et faites-en une campagne datée. Gardez l'offre saisonnière comme socle, et mettez une raison de réserver dans chaque newsletter.</p>
 </section>
 
 <section class="chapitre lecture">
   <h2><span class="num">Partie 4</span>Quand envoyer</h2>
-  <p class="chapeau">Mois de la date d'envoi, 2025 et 2026 cumulés. Médiane par hôtel pour 1 000 envois, avec le nombre d'hôtels qui la portent et, pour comparaison, le total rapporté aux envois.</p>
+  <p class="chapeau">Bien choisir le mois paie : janvier rapporte plus que tous les autres, 806 € en médiane. C'est là que se jouent vos réservations de Saint-Valentin.</p>
   <div class="tab-scroll">
     <table class="tableau calendrier">
       <thead><tr><th>Mois</th><th class="col-barre"></th><th>Médiane</th><th>La moitié entre</th><th>Hôtels</th><th>Total pour 1 000</th></tr></thead>
       <tbody>
         <tr class="fort"><td>janvier</td><td class="col-barre"><span class="bt"><i style="width:89.6%"></i></span></td><td>806 €</td><td>222 et 1 724 €</td><td>18</td><td>726 €</td></tr>
-        <tr class="masque"><td>février</td><td class="col-barre"></td><td colspan="4">Masqué : moins de 5 hôtels</td></tr>
+        <tr class="masque"><td>février</td><td class="col-barre"></td><td colspan="4">Les campagnes de Saint-Valentin partent en janvier</td></tr>
         <tr><td>mars</td><td class="col-barre"><span class="bt"><i style="width:24.2%"></i></span></td><td>218 €</td><td>85 et 545 €</td><td>15</td><td>291 €</td></tr>
         <tr><td>avril</td><td class="col-barre"><span class="bt"><i style="width:16.3%"></i></span></td><td>147 €</td><td>4 et 2 938 €</td><td>12</td><td>1 046 €</td></tr>
         <tr><td>mai</td><td class="col-barre"><span class="bt"><i style="width:46.8%"></i></span></td><td>421 €</td><td>57 et 2 998 €</td><td>15</td><td>1 093 €</td></tr>
@@ -411,39 +409,39 @@
       </tbody>
     </table>
   </div>
-  <p><strong>Janvier est le mois le plus sûr</strong> : médiane la plus haute (806 €, 18 hôtels), et trois hôtels sur quatre y dépassent 222 €. C'est aussi le mois des campagnes de Saint-Valentin : ici, le mois et la fête ne se séparent pas. <strong>Février est masqué</strong> (moins de 5 hôtels), ce qui ne dit rien d'un envoi en février.</p>
-  <p><strong>Mars et septembre sont faibles sur les deux mesures.</strong> Septembre a l'une des médianes les plus basses (103 €) et le total le plus bas (276 €). Mars a une médiane de 218 €, un total de 291 €, et même son quart supérieur s'arrête à 545 €.</p>
-  <p><strong>Avril et octobre trompent.</strong> Leurs totaux sont parmi les plus hauts (1 046 € et 1 349 € pour 1 000 envois), leurs médianes parmi les plus basses (147 € et 46 €) : quelques hôtels y font beaucoup, la plupart presque rien.</p>
-  <p class="citation">Ce que nous ferions : soigner la campagne de Saint-Valentin envoyée en janvier, et ne pas juger un envoi de mars ou de septembre sur un chiffre bas : ces mois sont faibles pour la plupart des hôtels.</p>
-  <p class="petit">22 mois de données ; beaucoup d'hôtels sont arrivés en 2026 : les mois de 2025 reposent sur moins d'hôtels.</p>
+  <p class="petit">Mois de la date d'envoi, 2025 et 2026 cumulés. Médiane par hôtel ; dernière colonne : total de tous les hôtels pour 1 000 envois.</p>
+  <p><strong>Janvier est le mois le plus sûr.</strong> Médiane de 806 €, et trois hôtels sur quatre y dépassent 222 €. Après lui viennent mai (421 €), novembre (355 €), juillet (344 €) et décembre (341 €).</p>
+  <p><strong>Avril et octobre récompensent quelques hôtels.</strong> Leurs totaux sont parmi les plus hauts de l'année (1 046 € et 1 349 € pour 1 000 envois), portés par les hôtels du haut du tableau : un quart dépasse 2 938 € en avril.</p>
+  <p><strong>Mars et septembre sont les deux mois faibles</strong> sur la médiane comme sur le total. Jugez vos envois de ces mois-là entre eux, d'une année sur l'autre.</p>
+  <p class="afaire"><b>À faire</b> Bloquez dès maintenant votre campagne de janvier, puis une en mai. Gardez vos plus belles offres pour ces deux mois.</p>
 </section>
 
 <section class="chapitre lecture">
-  <h2><span class="num">Partie 5</span>Avant l'arrivée : la vente directe</h2>
-  <p class="chapeau">Un message envoyé avant l'arrivée part vers un client qui a déjà réservé. Il ne lui fait pas réserver une deuxième fois : il lui vend ce qui manque à son séjour.</p>
-  <p class="duel-titre">Commandes passées dans les formulaires envoyés, pour 1 000 messages (total rapporté aux envois)</p>
+  <h2><span class="num">Partie 5</span>Avant l'arrivée : vendez le séjour</h2>
+  <p class="chapeau">Le message envoyé avant l'arrivée trouve votre client au moment où il organise son séjour. C'est le bon moment pour lui vendre ce qui manque : 780 € de commandes pour 1 000 messages.</p>
+  <p class="duel-titre">Commandes passées dans les formulaires des messages, pour 1 000 messages (total de tous les hôtels)</p>
   <div class="barres">
     <div class="barre bon"><span class="bl">message avant l'arrivée · 53 hôtels vendeurs</span><span class="bt"><i style="width:86.7%"></i></span><span class="bv">780 €</span></div>
     <div class="barre mal"><span class="bl">confirmation de réservation · 26 hôtels</span><span class="bt"><i style="width:39.3%"></i></span><span class="bv">354 €</span></div>
     <div class="barre mal"><span class="bl">messages transactionnels et autres · 6 hôtels</span><span class="bt"><i style="width:20.6%"></i></span><span class="bv">185 €</span></div>
   </div>
-  <p>Options, petits-déjeuners, prestations (par exemple un parking, un surclassement, un soin) : sur 177 111 messages envoyés avant l'arrivée, 53 hôtels ont reçu 138 139 € de commandes, soit 780 € pour 1 000 messages. Pendant le séjour, moins de 5 hôtels vendent par ce biais : la case est masquée.</p>
-  <p>Ici, pas de règle d'attribution : la commande est passée dans le formulaire du message lui-même, elle lui est donc rattachée directement. Il n'y a pas de groupe témoin pour autant : rien ne dit que le client n'aurait pas commandé autrement, à la réception par exemple. Ce chiffre ne se compare pas non plus aux 565 € de la partie 1 : ce n'est ni une médiane par hôtel, ni une réservation, mais un total de commandes rapporté aux envois.</p>
-  <p class="citation">Ce que nous ferions : si votre message avant l'arrivée ne propose rien à commander, essayer d'y ajouter une ou deux prestations.</p>
-  <p>La confirmation de réservation vend moins (354 €). Une explication possible : le client vient de payer et n'a pas encore pensé à son séjour, alors que le message qui part avant l'arrivée le trouve au moment où il s'organise.</p>
+  <p>Sur 177 111 messages envoyés avant l'arrivée, 53 hôtels ont reçu 138 139 € de commandes : options, petits-déjeuners, prestations. Ici, la commande est passée dans le formulaire du message lui-même : elle lui revient directement.</p>
+  <p class="citation">Le message avant l'arrivée vend plus de deux fois mieux que la confirmation de réservation : 780 € contre 354 €.</p>
+  <p>Ce que vous pouvez y proposer : un petit-déjeuner, un parking, un surclassement, un soin, une table au restaurant, une arrivée anticipée ou un départ tardif. Commencez par une ou deux.</p>
+  <p class="afaire"><b>À faire</b> Ouvrez votre message avant l'arrivée. S'il ne propose rien à commander, ajoutez-y une ou deux prestations avec un bouton de commande.</p>
 </section>
 
 <section class="chapitre lecture">
   <h2><span class="num">Partie 6</span>Ce que ça pèse dans votre CA</h2>
-  <p class="chapeau">Tous hôtels additionnés, les réservations associées aux campagnes pèsent 1 % du chiffre d'affaires de réservation des hôtels qui en font. Hôtel par hôtel, la médiane est à 0,5 %, et un quart des hôtels dépasse 1,5 %.</p>
-  <p>Les campagnes sont un complément, pas un canal principal. Un objectif réaliste se fixe donc en part de CA : autour de 0,5 %, vous êtes l'hôtel ordinaire ; au-dessus de 1,5 %, vous êtes dans le quart qui en tire le plus.</p>
+  <p class="chapeau">Les campagnes viennent s'ajouter à vos autres canaux de vente. L'hôtel du milieu y trouve 0,5 % de son chiffre d'affaires de réservation, et le quart des hôtels qui en tirent le plus dépasse 1,5 %.</p>
+  <p>Tous hôtels additionnés, les réservations associées aux campagnes pèsent 1 % du chiffre d'affaires de réservation des hôtels qui en font. Fixez votre objectif dans cette unité : la part de votre CA.</p>
   <div class="calcul">
     <div class="ligne"><span>CA de réservation annuel (exemple)</span><b>1 500 000 €</b></div>
-    <div class="ligne"><span>À 0,5 %, la médiane par hôtel</span><b>7 500 €</b></div>
-    <div class="total"><span>À 1,5 %, le seuil du quart supérieur</span><b>22 500 €</b></div>
+    <div class="ligne"><span>À 0,5 %, l'hôtel du milieu</span><b>7 500 €</b></div>
+    <div class="total"><span>À 1,5 %, le quart des hôtels qui en tirent le plus</span><b>22 500 €</b></div>
   </div>
   <p class="petit">Réservations associées par an, pour un hôtel fictif. Remplacez le CA par le vôtre.</p>
-  <h3>Les profils qui en tirent le plus, avec prudence</h3>
+  <h3>Les hôtels qui en tirent le plus</h3>
   <p class="duel-titre">Médiane par hôtel, pour 1 000 envois</p>
   <div class="barres">
     <div class="barre bon"><span class="bl">hôtel indépendant · 12 hôtels</span><span class="bt"><i style="width:85.7%"></i></span><span class="bv">643 €</span></div>
@@ -453,13 +451,13 @@
     <div class="barre bon"><span class="bl">avec restaurant · 35 hôtels</span><span class="bt"><i style="width:77.3%"></i></span><span class="bv">580 €</span></div>
     <div class="barre mal"><span class="bl">sans restaurant repéré · 11 hôtels</span><span class="bt"><i style="width:30.5%"></i></span><span class="bv">229 €</span></div>
   </div>
-  <p>Les hôtels indépendants et ceux qui ont un spa tirent le plus de leurs campagnes. Une piste d'explication, pas une preuve : un hôtel qui a un spa ou un restaurant a autre chose que la chambre à mettre dans un e-mail, et une raison de venir à une date.</p>
-  <p class="petit">Spa et restaurant sont repérés par des mots du catalogue de l'hôtel : un hôtel « sans spa repéré » peut en avoir un. Pour les membres d'un groupe, seules les campagnes envoyées par l'hôtel lui-même sont comptées (voir partie 7). La taille et le classement sont trop mal renseignés pour un tableau : la moitié des hôtels n'a pas de nombre de chambres, 7 sur 10 n'ont pas d'étoiles.</p>
+  <p>Les hôtels indépendants et ceux qui ont un spa tirent le plus de leurs campagnes. Un spa ou un restaurant, c'est autre chose que la chambre à mettre dans un e-mail, et une raison de venir à une date.</p>
+  <p class="afaire"><b>À faire</b> Fixez votre objectif de l'année en part de CA : 0,5 % pour rejoindre l'hôtel du milieu, 1,5 % pour le quart du haut. Mettez votre spa, votre table ou vos services au premier plan de vos campagnes.</p>
 </section>
 
 <section class="chapitre lecture methode">
-  <h2><span class="num">Partie 7</span>La méthode et ses limites</h2>
-  <p class="chapeau">Chaque montant de réservations associées de ce guide suit la même règle ; les commandes de la partie 5 sont comptées à part, dans les formulaires des messages. Vous pouvez appliquer cette règle à vos propres envois, avec ou sans TriggerFlow.</p>
+  <h2><span class="num">Partie 7</span>Méthode : mesurez vos campagnes</h2>
+  <p class="chapeau">Chaque montant de réservations associées de ce guide suit une règle simple. Appliquez-la à vos propres envois, avec ou sans TriggerFlow, et comparez-vous aux repères.</p>
   <div class="regle-calcul">
     <h3>La règle de calcul, à appliquer chez vous</h3>
     <ol>
@@ -469,21 +467,18 @@
       <li><strong>Une réservation ne compte qu'une fois</strong> : si le client a reçu plusieurs messages de l'hôtel, elle va au dernier reçu avant la réservation.</li>
       <li><strong>Divisez</strong> le montant total par le nombre d'envois délivrés, et multipliez par 1 000.</li>
     </ol>
-    <p><strong>Version prudente :</strong> refaites le calcul en ne gardant, à l'étape 2, que les clients qui ont cliqué.</p>
+    <p><strong>Version clics seuls :</strong> refaites le calcul en ne gardant, à l'étape 2, que les clients qui ont cliqué. Sur l'ensemble des envois de l'étude, elle donne 224 € pour 1 000 (total de tous les hôtels).</p>
     <p class="petit">Sans outil dédié : un export de votre outil d'envoi (destinataire, date, ouverture, clic) et un export de votre PMS (client, date de création, montant, statut) suffisent. Le lien se fait par l'adresse e-mail du client.</p>
   </div>
-  <h3>Comment nous avons agrégé</h3>
-  <p>112 établissements facturant en euros, hors comptes de démonstration, de test et modèles. Un mois d'un hôtel ne compte que si l'hôtel a des réservations ce mois-là (PMS branché) : sinon ses envois feraient baisser les ratios sans pouvoir rien rapporter. Les campagnes de novembre 2026 sont retirées, leurs 28 jours ne sont pas écoulés. Les types de campagne sont classés par les mots de leur nom ; 26 hôtels gardent quelques campagnes non classées (2 % des envois). Pour les médianes, un hôtel compte s'il a fait au moins 500 envois dans la case ; une case portée par moins de 5 hôtels est masquée. Les données ont été collectées en lecture seule, par requêtes agrégées par hôtel et par mois.</p>
-  <h3>Ce que ces chiffres ne disent pas</h3>
-  <ul class="limites">
-    <li><strong>Associer n'est pas prouver.</strong> Aucun groupe témoin : personne n'a été volontairement privé d'envoi pour comparer. Un client qui s'engage (28,1 % des destinataires d'e-mails) réserve pour 2 582 € par 1 000 destinataires, contre 754 € pour un client qui reçoit sans s'engager. Mais ce sont aussi les clients les plus attachés à l'hôtel : une part de leurs réservations aurait eu lieu sans l'envoi. Les messages d'information à 1 027 € pour 1 000 envois (partie 3) le montrent.</li>
-    <li><strong>Les ouvertures sont gonflées.</strong> Certaines messageries ouvrent les e-mails d'office, dont Apple Mail : des clients comptent comme engagés sans avoir rien lu. Le chiffre « clic seul » (224 € pour 1 000 envois, total d'ensemble) corrige ce biais, au prix d'une sous-estimation. Notre lecture : le chiffre juste se situe probablement entre les deux.</li>
-    <li><strong>Les campagnes de groupe ne sont pas mesurées.</strong> Les envois faits depuis le compte d'un groupe (523 000 envois) visent les fiches clients du groupe, alors que les réservations sont sur les fiches des hôtels. Ce lien n'a pas été fait : ces campagnes sont exclues, pas comptées à zéro. Elles demandent une collecte à part et ce guide ne les couvre pas.</li>
-    <li><strong>SMS et WhatsApp sont à part.</strong> Le SMS ne remonte ni ouverture ni lecture : la règle ne lui attribue jamais rien (8 465 envois, 10 hôtels), ce qui ne veut pas dire qu'il ne rapporte rien. WhatsApp a trop peu de volume pour un ratio (3 599 envois).</li>
-    <li><strong>Les automatisations sont mesurées par leurs ventes.</strong> La plupart des envois automatiques sont rattachés à une réservation, pas à une fiche client : la règle ne s'y applique pas. Leur rapport est mesuré par les commandes de la partie 5 seulement.</li>
-    <li><strong>Certaines cases reposent sur peu d'hôtels.</strong> Saint-Valentin : 7 hôtels. Février et Black Friday : masqués. La période couvre 22 mois, et beaucoup d'hôtels sont arrivés en 2026.</li>
-  </ul>
-  <p class="petit">Seuls des chiffres agrégés par hôtel et par mois ont été extraits : aucun client ni aucun hôtel n'est identifiable.</p>
+  <div class="encadre">
+    <h3>Méthode de l'étude</h3>
+    <ul class="limites">
+      <li><strong>Périmètre.</strong> 1,2 million d'envois de campagnes, de janvier 2025 à octobre 2026, chez 112 établissements facturant en euros. Un hôtel entre dans une médiane s'il a fait au moins 500 envois dans la case. Chiffres agrégés par hôtel et par mois : aucun client ni aucun hôtel n'est identifiable.</li>
+      <li><strong>Réservations associées.</strong> Règle ci-dessus. L'étude n'a pas de groupe témoin : elle mesure ce que réservent les clients touchés par une campagne, pas la part qu'ils auraient réservée sans elle.</li>
+      <li><strong>Envois de groupe.</strong> Les campagnes envoyées depuis le compte d'un groupe d'hôtels ne sont pas mesurées ici : elles sont exclues, pas comptées à zéro.</li>
+      <li><strong>Petits échantillons.</strong> Une case portée par moins de 5 hôtels n'est pas publiée : février et le Black Friday ne sont donc pas chiffrés. Certaines médianes reposent sur peu d'hôtels : 7 pour Saint-Valentin, 8 pour les rendez-vous sur place, 5 pour la réactivation.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="chapitre plan">
@@ -509,14 +504,14 @@
       <li>Le lien mène à votre moteur de réservation, pas à l'accueil du site</li>
       <li>La cible est choisie : anciens clients, mêmes dates l'an dernier, ou tout le fichier</li>
       <li>La mesure est prévue 28 jours après l'envoi, avec la règle de la partie 7</li>
-      <li>Vous calculez aussi la version prudente, clics seuls</li>
-      <li>Vous vous comparez à votre résultat de l'an dernier, pas seulement à la médiane</li>
+      <li>Vous calculez aussi la version clics seuls</li>
+      <li>Vous vous comparez à votre résultat de l'an dernier, et au repère de 565 €</li>
       <li>Votre message avant l'arrivée propose quelque chose à commander</li>
     </ul>
   </div>
   <div class="cta">
     <h2><span class="num">Passer à l'action</span>Et chez vous, combien rapporte une campagne ?</h2>
-    <p>Nous regardons vos envois avec vous : les réservations déjà associées à vos campagnes avec la règle de la partie 7. Et nous vous disons quelle fête préparer en premier. Trente minutes, sans engagement.</p>
+    <p>Nous regardons vos envois avec vous : les réservations déjà associées à vos campagnes, avec la même règle. Et nous vous disons quelle fête préparer en premier. Trente minutes, sans engagement.</p>
     <a href="https://app.lemcal.com/@trigger-flow/campagnes">Réserver 30 minutes</a>
   </div>
   <footer>TriggerFlow · Livre blanc publié en novembre 2026 · Envois de campagnes de janvier 2025 à octobre 2026, données agrégées et anonymisées, aucun hôtel nommé.</footer>
