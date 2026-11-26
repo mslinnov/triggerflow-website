@@ -4,11 +4,15 @@
  * Source unique : le rapport d'analyse du dépôt triggerflow,
  * `docs/analyses/2026-11-roi-campagnes.md` (chantier c-be882ca0), données de la
  * production collectées en lecture seule le 25/11/2026, envois de janvier 2025 à
- * octobre 2026. Chaque montant est une médiane par hôtel (hôtels d'au moins
- * 500 envois dans la case), en euros de réservations ASSOCIÉES pour 1 000 envois :
- * réservation créée dans les 28 jours par un client qui a ouvert, cliqué, lu ou
- * répondu, au dernier contact. Associées, pas causées : la page ne dit jamais
- * « générées ».
+ * octobre 2026. Deux sortes de chiffres, à ne pas confondre :
+ * - médianes par hôtel (hôtels d'au moins 500 envois dans la case), en euros de
+ *   réservations ASSOCIÉES pour 1 000 envois : 565, 913, 806, les mois et les
+ *   quarts inférieurs du duel (197, 65) ;
+ * - totaux rapportés aux envois (tous hôtels ensemble) : 780 € de commandes pour
+ *   1 000 messages avant l'arrivée, 16 contre 9 réservations pour 10 000 contacts.
+ * Réservation associée : créée dans les 28 jours qui suivent l'envoi par un client
+ * qui a ouvert, cliqué, lu ou répondu, au dernier contact. Associées, pas causées :
+ * la page ne dit jamais « générées » ni « fait réserver ».
  *
  * Les textes sont dans `messages/{fr,en}.json`, namespace `lpCampagnes`.
  */
@@ -30,9 +34,11 @@ export const CAMPAGNES_GAINS = [
   { id: 'holiday', figure: { kind: 'euros', value: 913 } },
   // Tableau par mois : janvier, médiane 806 € (18 hôtels).
   { id: 'month', figure: { kind: 'euros', value: 806 } },
-  // Synthèse 6 : 138 139 € de commandes pour 177 111 messages avant l'arrivée (53 hôtels).
+  // Synthèse 6 : total, pas une médiane : 138 139 € de commandes pour 177 111 messages
+  // avant l'arrivée (53 hôtels vendeurs ensemble).
   { id: 'preArrival', figure: { kind: 'euros', value: 780 } },
-  // Synthèse 3 : 16 réservations contre 9 pour 10 000 contacts, soit 1,8.
+  // Synthèse 3 : taux d'ensemble, pas une médiane : 16 réservations contre 9 pour
+  // 10 000 contacts (23 et 45 hôtels), soit 1,8.
   { id: 'bookings', figure: { kind: 'ratio', value: 1.8 } },
   { id: 'plan', figure: { kind: 'plan' } },
 ] as const;
@@ -61,12 +67,14 @@ export const CAMPAGNES_MONTHS: ReadonlyArray<{ month: number; median: number | n
 ];
 
 /**
- * Fêtes du calendrier contre les autres campagnes (rapport, tableau du même nom) :
- * réservations pour 10 000 clients contactés, quart inférieur pour 1 000 envois.
+ * Fêtes du calendrier contre les autres campagnes (rapport, tableau du même nom).
+ * `bookingsPer10k` : taux d'ensemble (réservations pour 10 000 clients contactés,
+ * tous hôtels ensemble, `allHotels`). `q1` : quart inférieur par hôtel du CA pour
+ * 1 000 envois, sur `hotels` hôtels (ceux d'au moins 500 envois).
  */
 export const CAMPAGNES_DUEL = {
-  holidays: { bookingsPer10k: 16, q1: 197, hotels: 21 },
-  others: { bookingsPer10k: 9, q1: 65, hotels: 38 },
+  holidays: { bookingsPer10k: 16, allHotels: 23, q1: 197, hotels: 21 },
+  others: { bookingsPer10k: 9, allHotels: 45, q1: 65, hotels: 38 },
 } as const;
 
 /** Format euros sans décimale, à la locale de la page (« 565 € », « €565 »). */

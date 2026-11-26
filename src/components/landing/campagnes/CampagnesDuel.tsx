@@ -54,6 +54,8 @@ export function CampagnesDuel() {
 
         <Method>
           {t('method', {
+            holidaysAll: CAMPAGNES_DUEL.holidays.allHotels,
+            othersAll: CAMPAGNES_DUEL.others.allHotels,
             holidaysHotels: CAMPAGNES_DUEL.holidays.hotels,
             othersHotels: CAMPAGNES_DUEL.others.hotels,
           })}

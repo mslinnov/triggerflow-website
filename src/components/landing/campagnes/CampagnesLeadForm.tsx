@@ -65,7 +65,7 @@ export function CampagnesLeadForm({ idPrefix, layout, className }: CampagnesLead
         return;
       }
 
-      trackMetaEvent('Lead', { content_name: `lp-campagnes-${idPrefix}` });
+      trackMetaEvent('Lead', { content_name: 'lp-campagnes' });
       trackAdsConversion('lead');
       window.gtag?.('event', 'generate_lead', { form: 'campagnes' });
       setDownloadUrl(safeDownloadUrl(payload.downloadUrl));
@@ -127,6 +127,8 @@ export function CampagnesLeadForm({ idPrefix, layout, className }: CampagnesLead
           {t('error')}
         </p>
       )}
+
+      <p className="mt-3 text-xs leading-relaxed text-[var(--up-ink-muted)]">{t('privacy')}</p>
     </form>
   );
 }

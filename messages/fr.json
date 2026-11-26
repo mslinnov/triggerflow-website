@@ -3064,32 +3064,38 @@
       "successReady": "Votre guide est prêt :",
       "download": "Télécharger le guide",
       "successFallback": "Merci, nous revenons vers vous très vite avec le guide.",
-      "error": "L'envoi n'a pas abouti. Réessayez dans un instant."
+      "error": "L'envoi n'a pas abouti. Réessayez dans un instant.",
+      "privacy": "Votre adresse sert à vous donner ce guide et à vous adresser nos contenus pour hôteliers. Désinscription en un clic, rien n'est revendu à des tiers."
     },
     "gains": {
       "titleLead": "Vos prochaines campagnes,",
       "titleAccent": "envoyées en connaissance de cause.",
-      "lead": "Fini le pari à chaque envoi. Le guide répond aux cinq questions que se pose un hôtelier avant de cliquer sur « Envoyer ».",
+      "lead": "Fini le pari à chaque envoi. Le guide répond aux questions que se pose un hôtelier avant de cliquer sur « Envoyer », et vous laisse un plan à remplir.",
       "items": {
         "benchmark": {
           "title": "Savoir si vos campagnes rapportent assez",
-          "body": "Un repère pour juger chaque envoi : la moitié des hôtels obtient entre {q1} et {q3} pour 1 000 envois. Où vous situez-vous ?"
+          "body": "Un repère pour juger chaque envoi : la moitié des hôtels se situe entre {q1} et {q3}. Où vous situez-vous ?",
+          "unit": "de réservations associées pour 1 000 envois"
         },
         "holiday": {
           "title": "Choisir la fête qui ne vous laissera pas tomber",
-          "body": "Saint-Valentin, la fête la plus régulière. Noël, Pâques, fêtes des mères et des pères, ponts : le guide les compare."
+          "body": "Saint-Valentin, la fête la plus régulière. Noël, Pâques, fêtes des mères et des pères, ponts : le guide les compare.",
+          "unit": "pour 1 000 envois"
         },
         "month": {
           "title": "Envoyer au bon mois",
-          "body": "Janvier, le mois le plus sûr de l'année. Le guide montre aussi les mois où vos envois rapportent le moins."
+          "body": "Janvier, le mois le plus sûr de l'année. Le guide montre aussi les mois où vos envois rapportent le moins.",
+          "unit": "pour 1 000 envois"
         },
         "preArrival": {
           "title": "Vendre avant même l'arrivée",
-          "body": "De commandes pour 1 000 messages avant l'arrivée : petits-déjeuners, options, prestations."
+          "body": "Les messages envoyés avant l'arrivée vendent petits-déjeuners, options et prestations, en plus du séjour déjà réservé.",
+          "unit": "de commandes pour 1 000 messages"
         },
         "bookings": {
-          "title": "Faire réserver plus de clients",
-          "body": "Une campagne de fêtes fait réserver près de deux fois plus de clients contactés qu'une autre campagne."
+          "title": "Viser les campagnes où l'on réserve le plus",
+          "body": "Après une campagne de fêtes, près de deux fois plus de clients contactés réservent qu'après une autre campagne.",
+          "unit": "de réservations associées par client contacté"
         },
         "plan": {
           "figure": "1 plan",
@@ -3097,32 +3103,32 @@
           "body": "Une checklist à remplir pour vos campagnes de fêtes : quelle fête, quand envoyer, à qui, avec quelle offre, et comment mesurer chez vous."
         }
       },
-      "method": "Médianes par hôtel : 46 hôtels pour les campagnes, 53 pour les messages avant l'arrivée, envois de janvier 2025 à octobre 2026. Méthode et limites détaillées dans le guide."
+      "method": "{benchmark}, {holiday} et {month} : médianes par hôtel, envois de janvier 2025 à octobre 2026. {preArrival} : total des commandes rapporté à l'ensemble des messages avant l'arrivée. {ratio} : taux d'ensemble, {holidaysBookings} réservations associées contre {othersBookings} pour 10 000 clients contactés. Méthode détaillée dans le guide."
     },
     "excerpt": {
       "badge": "Extrait du guide",
       "titleLead": "Votre année de campagnes,",
       "titleAccent": "mois par mois.",
-      "lead": "Janvier arrive en tête. Pour les onze autres mois, le guide donne le chiffre, le nombre d'hôtels et ce qu'il faut en faire.",
+      "lead": "Janvier arrive en tête. Pour les dix autres mois chiffrés, le guide donne le chiffre, le nombre d'hôtels et ce qu'il faut en faire.",
       "cta": "Voir le calendrier complet",
       "chartTitle": "Réservations associées pour 1 000 envois, médiane par hôtel",
       "tip": "{month}, {hotels} hôtels",
-      "veil": "Les 11 autres mois dans le guide",
-      "chartLabel": "{amount} en {month}, sur {hotels} hôtels. Les onze autres mois sont détaillés dans le guide."
+      "veil": "Les autres mois dans le guide",
+      "chartLabel": "{amount} en {month}, sur {hotels} hôtels. Les dix autres mois chiffrés sont détaillés dans le guide."
     },
     "duel": {
       "titleLead": "Les fêtes ne rapportent pas plus.",
       "titleAccent": "Elles ratent moins.",
-      "lead": "Pour 10 000 clients contactés, voici combien réservent.",
+      "lead": "Pour 10 000 clients contactés, voici combien réservent dans les 28 jours.",
       "holidays": {
         "title": "Campagne de fêtes du calendrier",
-        "sub": "réservations · trois hôtels sur quatre dépassent {q1} pour 1 000 envois"
+        "sub": "réservations associées · trois hôtels sur quatre dépassent {q1} pour 1 000 envois"
       },
       "others": {
         "title": "Autre campagne marketing",
-        "sub": "réservations · trois hôtels sur quatre dépassent seulement {q1}"
+        "sub": "réservations associées · trois hôtels sur quatre dépassent seulement {q1}"
       },
-      "method": "Médianes par hôtel : {holidaysHotels} hôtels pour les fêtes, {othersHotels} pour les autres campagnes. Détail dans le guide."
+      "method": "Réservations pour 10 000 contacts : taux d'ensemble, {holidaysAll} hôtels pour les fêtes, {othersAll} pour les autres campagnes. Seuils de trois hôtels sur quatre : quart inférieur par hôtel, {holidaysHotels} et {othersHotels} hôtels. Détail dans le guide."
     },
     "inside": {
       "titleLead": "Ce que vous trouverez",
@@ -3188,7 +3194,7 @@
       },
       "formTitle": "Votre adresse, et le guide est à vous",
       "formHint": "Un seul champ, rien d'autre à remplir.",
-      "small": "PDF gratuit en français, téléchargé juste après. Désinscription en un clic, rien n'est revendu."
+      "small": "PDF gratuit en français, téléchargé juste après."
     },
     "faq": {
       "titleLead": "Avant de",
@@ -3204,7 +3210,7 @@
         },
         "source": {
           "q": "D'où viennent les chiffres ?",
-          "a": "Des envois de 46 hôtels équipés, de janvier 2025 à octobre 2026, en médiane par hôtel. Aucun hôtel n'est nommé ; la méthode est détaillée dans le guide."
+          "a": "Des envois de 46 hôtels équipés de TriggerFlow, de janvier 2025 à octobre 2026. Aucun hôtel n'est nommé. Le guide précise, chiffre par chiffre, s'il s'agit d'une médiane par hôtel ou d'un total rapporté aux envois."
         },
         "time": {
           "q": "Combien de temps faut-il pour le lire ?",
@@ -3212,7 +3218,7 @@
         },
         "measure": {
           "q": "Puis-je mesurer la même chose dans mon hôtel ?",
-          "a": "Oui. Le guide donne la règle de calcul : une réservation est associée à un envoi quand le même client l'a ouvert ou cliqué dans les 28 jours qui précèdent. Vous pouvez l'appliquer à vos propres envois, avec ou sans TriggerFlow."
+          "a": "Oui. Le guide donne la règle de calcul : une réservation est associée à un message quand le même client l'a ouvert, cliqué, lu ou y a répondu, et qu'il réserve dans les 28 jours qui suivent l'envoi. S'il a reçu plusieurs messages, la réservation va au dernier. Vous pouvez l'appliquer à vos propres envois, avec ou sans TriggerFlow."
         }
       }
     },

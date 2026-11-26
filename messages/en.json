@@ -3056,32 +3056,38 @@
       "successReady": "Your guide is ready:",
       "download": "Download the guide",
       "successFallback": "Thank you, we will get back to you very soon with the guide.",
-      "error": "The request did not go through. Please try again in a moment."
+      "error": "The request did not go through. Please try again in a moment.",
+      "privacy": "Your address is used to give you this guide and to send you our content for hoteliers. One-click unsubscribe, nothing is sold to third parties."
     },
     "gains": {
       "titleLead": "Your next campaigns,",
       "titleAccent": "sent with your eyes open.",
-      "lead": "No more guessing with every send. The guide answers the five questions a hotelier asks before hitting “Send”.",
+      "lead": "No more guessing with every send. The guide answers the questions a hotelier asks before hitting “Send”, and leaves you with a plan to fill in.",
       "items": {
         "benchmark": {
           "title": "Know whether your campaigns earn enough",
-          "body": "A benchmark to judge every send: half of hotels get between {q1} and {q3} per 1,000 sends. Where do you stand?"
+          "body": "A benchmark to judge every send: half of hotels sit between {q1} and {q3}. Where do you stand?",
+          "unit": "in associated bookings per 1,000 sends"
         },
         "holiday": {
           "title": "Pick the holiday that will not let you down",
-          "body": "Valentine's Day, the most consistent holiday. Christmas, Easter, Mother's and Father's Day, long weekends: the guide compares them."
+          "body": "Valentine's Day, the most consistent holiday. Christmas, Easter, Mother's and Father's Day, long weekends: the guide compares them.",
+          "unit": "per 1,000 sends"
         },
         "month": {
           "title": "Send in the right month",
-          "body": "January, the safest month of the year. The guide also shows the months when your sends bring in the least."
+          "body": "January, the safest month of the year. The guide also shows the months when your sends bring in the least.",
+          "unit": "per 1,000 sends"
         },
         "preArrival": {
           "title": "Sell before guests even arrive",
-          "body": "In orders per 1,000 pre-arrival messages: breakfasts, add-ons, services."
+          "body": "Messages sent before arrival sell breakfasts, add-ons and services, on top of the stay already booked.",
+          "unit": "in orders per 1,000 messages"
         },
         "bookings": {
-          "title": "Get more guests to book",
-          "body": "A holiday campaign gets nearly twice as many contacted guests to book as any other campaign."
+          "title": "Back the campaigns with the most bookings",
+          "body": "After a holiday campaign, nearly twice as many contacted guests book as after any other campaign.",
+          "unit": "associated bookings per guest contacted"
         },
         "plan": {
           "figure": "1 plan",
@@ -3089,32 +3095,32 @@
           "body": "A checklist to fill in for your holiday campaigns: which holiday, when to send, to whom, with which offer, and how to measure it at your hotel."
         }
       },
-      "method": "Medians per hotel: 46 hotels for campaigns, 53 for pre-arrival messages, sends from January 2025 to October 2026. Method and limits detailed in the guide."
+      "method": "{benchmark}, {holiday} and {month}: medians per hotel, sends from January 2025 to October 2026. {preArrival}: total orders divided by all pre-arrival messages. {ratio}: overall rate, {holidaysBookings} associated bookings against {othersBookings} per 10,000 guests contacted. Full method in the guide."
     },
     "excerpt": {
       "badge": "From the guide",
       "titleLead": "Your campaign year,",
       "titleAccent": "month by month.",
-      "lead": "January comes out on top. For the other eleven months, the guide gives the figure, the number of hotels and what to do about it.",
+      "lead": "January comes out on top. For the ten other months with a figure, the guide gives the number, the number of hotels and what to do about it.",
       "cta": "See the full calendar",
       "chartTitle": "Associated bookings per 1,000 sends, median per hotel",
       "tip": "{month}, {hotels} hotels",
-      "veil": "The other 11 months in the guide",
-      "chartLabel": "{amount} in {month}, across {hotels} hotels. The other eleven months are detailed in the guide."
+      "veil": "The other months in the guide",
+      "chartLabel": "{amount} in {month}, across {hotels} hotels. The ten other months with a figure are detailed in the guide."
     },
     "duel": {
       "titleLead": "Holidays do not earn more.",
       "titleAccent": "They miss less.",
-      "lead": "For every 10,000 guests contacted, here is how many book.",
+      "lead": "For every 10,000 guests contacted, here is how many book within 28 days.",
       "holidays": {
         "title": "Holiday calendar campaign",
-        "sub": "bookings · three hotels in four get more than {q1} per 1,000 sends"
+        "sub": "associated bookings · three hotels in four get more than {q1} per 1,000 sends"
       },
       "others": {
         "title": "Other marketing campaign",
-        "sub": "bookings · three hotels in four get more than just {q1}"
+        "sub": "associated bookings · three hotels in four get more than just {q1}"
       },
-      "method": "Medians per hotel: {holidaysHotels} hotels for holidays, {othersHotels} for other campaigns. Details in the guide."
+      "method": "Bookings per 10,000 contacts: overall rate, {holidaysAll} hotels for holidays, {othersAll} for other campaigns. Three-in-four thresholds: lower quartile per hotel, {holidaysHotels} and {othersHotels} hotels. Details in the guide."
     },
     "inside": {
       "titleLead": "What you will find",
@@ -3180,7 +3186,7 @@
       },
       "formTitle": "Your address, and the guide is yours",
       "formHint": "One field, nothing else to fill in.",
-      "small": "Free PDF, in French, downloaded right after. One-click unsubscribe, nothing is sold."
+      "small": "Free PDF, in French, downloaded right after."
     },
     "faq": {
       "titleLead": "Before you",
@@ -3196,7 +3202,7 @@
         },
         "source": {
           "q": "Where do the figures come from?",
-          "a": "From the sends of 46 equipped hotels, January 2025 to October 2026, as a median per hotel. No hotel is named; the method is detailed in the guide."
+          "a": "From the sends of 46 hotels using TriggerFlow, January 2025 to October 2026. No hotel is named. For each figure, the guide states whether it is a median per hotel or a total divided by sends."
         },
         "time": {
           "q": "How long does it take to read?",
@@ -3204,7 +3210,7 @@
         },
         "measure": {
           "q": "Can I measure the same thing at my hotel?",
-          "a": "Yes. The guide gives the calculation rule: a booking is associated with a send when the same guest opened or clicked it within the previous 28 days. You can apply it to your own sends, with or without TriggerFlow."
+          "a": "Yes. The guide gives the calculation rule: a booking is associated with a message when the same guest opened, clicked, read or replied to it, and books within the 28 days after it was sent. If they received several messages, the booking goes to the last one. You can apply it to your own sends, with or without TriggerFlow."
         }
       }
     },
