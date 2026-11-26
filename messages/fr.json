@@ -3158,7 +3158,7 @@
         },
         "when": {
           "title": "Quand envoyer",
-          "body": "Les mois sûrs et ceux qu'il vaut mieux éviter."
+          "body": "Les mois sûrs, et pourquoi ne pas juger un envoi sur un mois faible."
         },
         "preArrival": {
           "title": "Avant l'arrivée : la vente directe",
@@ -3180,7 +3180,7 @@
     },
     "demo": {
       "title": "Et chez vous, combien rapporte une campagne ?",
-      "body": "En 30 minutes, nous regardons vos envois avec vous et vous dites quelle fête préparer en premier. Gratuit, sans engagement.",
+      "body": "Nous regardons vos envois avec vous et nous vous disons quelle fête préparer en premier. Trente minutes, sans engagement.",
       "cta": "Réserver 30 minutes"
     },
     "final": {

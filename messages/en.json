@@ -3150,7 +3150,7 @@
         },
         "when": {
           "title": "When to send",
-          "body": "The safe months and the ones best avoided."
+          "body": "The safe months, and why not to judge a send by a weak month."
         },
         "preArrival": {
           "title": "Before arrival: direct sales",
@@ -3172,7 +3172,7 @@
     },
     "demo": {
       "title": "And at your hotel, what does a campaign bring in?",
-      "body": "In 30 minutes, we look at your sends with you and tell you which holiday to prepare first. Free, no commitment.",
+      "body": "We look at your sends with you and tell you which holiday to prepare first. Thirty minutes, no commitment.",
       "cta": "Book 30 minutes"
     },
     "final": {
