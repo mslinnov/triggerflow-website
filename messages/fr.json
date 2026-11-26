@@ -1767,21 +1767,37 @@
   },
   "guides": {
     "meta": {
-      "title": "Guides & Ressources",
-      "description": "Téléchargez nos guides, ebooks et templates pour optimiser votre relation client hôtelière."
+      "title": "Livres blancs pour hôtels indépendants",
+      "description": "Les livres blancs TriggerFlow : des études menées sur les données des hôtels équipés, avec leurs chiffres et de quoi passer à l'action. Gratuits, en PDF."
     },
-    "hero": {
-      "title": "Guides & Ressources",
-      "subtitle": "Des contenus experts pour transformer votre relation client"
-    },
-    "download": "Télécharger",
-    "comingSoon": "Téléchargement bientôt disponible",
-    "newsletter": {
-      "title": "Recevez nos prochaines ressources",
-      "subtitle": "Soyez informé dès qu'un nouveau guide est disponible",
-      "placeholder": "Votre email",
-      "button": "S'inscrire",
-      "comingSoon": "Inscription bientôt disponible"
+    "badge": "Ressources",
+    "titleLead": "Livres blancs",
+    "titleAccent": "pour hôtels indépendants",
+    "lead": "Des études menées sur les données des hôtels équipés, avec leurs chiffres et de quoi passer à l'action. Gratuits, en PDF.",
+    "cta": "Recevoir le guide",
+    "new": "Nouveau",
+    "items": {
+      "campagnes": {
+        "tag": "Campagnes",
+        "title": "Ce que rapporte vraiment une campagne",
+        "description": "Réservations associées pour 1 000 envois, en médiane sur 46 hôtels. Quelle fête, quel mois, et un plan à remplir."
+      },
+      "clientsOta": {
+        "tag": "Clients OTA",
+        "figure": "1 sur 4",
+        "title": "Faites revenir vos clients OTA en direct",
+        "description": "C'est, environ, la part des clients OTA qui laissent leur vraie adresse dans les hôtels équipés d'un formulaire TriggerFlow."
+      },
+      "revenus": {
+        "tag": "Revenus",
+        "title": "Générez plus de revenus à chaque séjour",
+        "description": "Upsell avant l'arrivée, catalogue d'extras, bon moment pour proposer un surclassement : les méthodes qui augmentent le panier moyen sans gêner vos clients."
+      },
+      "avis": {
+        "tag": "E-réputation",
+        "title": "Obtenez plus d'avis positifs, automatiquement",
+        "description": "Quand demander un avis, sur quel canal, et comment répondre à un client mécontent."
+      }
     }
   },
   "helpCenter": {
@@ -3005,6 +3021,204 @@
         "legal": "Parité tarifaire et consentement : ce que dit le cadre, en une page",
         "method": "La méthode de mesure, ses limites et ce qu'elle ne prouve pas"
       }
+    },
+    "footer": {
+      "legal": "Mentions légales",
+      "privacy": "Politique de confidentialité",
+      "terms": "CGV",
+      "copyright": "© {year} TriggerFlow. Tous droits réservés."
+    }
+  },
+  "lpCampagnes": {
+    "meta": {
+      "title": "Ce que rapporte vraiment une campagne | Livre blanc hôtellerie",
+      "description": "565 € de réservations associées pour 1 000 envois, en médiane sur 46 hôtels. Quelle fête, quel mois, et un plan de campagnes à remplir. Guide gratuit en PDF.",
+      "ogAlt": "Livre blanc TriggerFlow : ce que rapporte vraiment une campagne"
+    },
+    "header": {
+      "guide": "Recevoir le guide"
+    },
+    "hero": {
+      "badge": "Guide gratuit · étude sur 46 hôtels",
+      "titleLead": "Ce que rapporte",
+      "titleAccent": "vraiment une campagne.",
+      "lead": "Quelle campagne envoyer, à quel moment, et combien en attendre. Nous avons suivi 1,2 million d'envois jusqu'aux réservations. Le guide vous donne <strong>les repères de 46 hôtels</strong> et un plan pour vos prochaines fêtes.",
+      "reassure": {
+        "free": "Gratuit",
+        "pages": "PDF d'une douzaine de pages",
+        "time": "Lu en vingt minutes"
+      },
+      "alt": "Vous préférez en parler ?",
+      "altCta": "Réserver 30 minutes",
+      "coverKicker": "TriggerFlow · livre blanc",
+      "coverTitleLead": "Ce que rapporte",
+      "coverTitleAccent": "vraiment",
+      "coverTitleTail": "une campagne",
+      "coverFoot": "Étude novembre 2026 · 46 hôtels · 1,2 million d'envois",
+      "proof": "de réservations associées pour 1 000 envois, en médiane par hôtel"
+    },
+    "form": {
+      "email": "Votre adresse e-mail",
+      "submit": "Recevoir le guide",
+      "successTitle": "C'est enregistré.",
+      "successReady": "Votre guide est prêt :",
+      "download": "Télécharger le guide",
+      "successFallback": "Merci, nous revenons vers vous très vite avec le guide.",
+      "error": "L'envoi n'a pas abouti. Réessayez dans un instant."
+    },
+    "gains": {
+      "titleLead": "Vos prochaines campagnes,",
+      "titleAccent": "envoyées en connaissance de cause.",
+      "lead": "Fini le pari à chaque envoi. Le guide répond aux cinq questions que se pose un hôtelier avant de cliquer sur « Envoyer ».",
+      "items": {
+        "benchmark": {
+          "title": "Savoir si vos campagnes rapportent assez",
+          "body": "Un repère pour juger chaque envoi : la moitié des hôtels obtient entre {q1} et {q3} pour 1 000 envois. Où vous situez-vous ?"
+        },
+        "holiday": {
+          "title": "Choisir la fête qui ne vous laissera pas tomber",
+          "body": "Saint-Valentin, la fête la plus régulière. Noël, Pâques, fêtes des mères et des pères, ponts : le guide les compare."
+        },
+        "month": {
+          "title": "Envoyer au bon mois",
+          "body": "Janvier, le mois le plus sûr de l'année. Le guide montre aussi les mois où vos envois rapportent le moins."
+        },
+        "preArrival": {
+          "title": "Vendre avant même l'arrivée",
+          "body": "De commandes pour 1 000 messages avant l'arrivée : petits-déjeuners, options, prestations."
+        },
+        "bookings": {
+          "title": "Faire réserver plus de clients",
+          "body": "Une campagne de fêtes fait réserver près de deux fois plus de clients contactés qu'une autre campagne."
+        },
+        "plan": {
+          "figure": "1 plan",
+          "title": "Repartir avec votre calendrier",
+          "body": "Une checklist à remplir pour vos campagnes de fêtes : quelle fête, quand envoyer, à qui, avec quelle offre, et comment mesurer chez vous."
+        }
+      },
+      "method": "Médianes par hôtel : 46 hôtels pour les campagnes, 53 pour les messages avant l'arrivée, envois de janvier 2025 à octobre 2026. Méthode et limites détaillées dans le guide."
+    },
+    "excerpt": {
+      "badge": "Extrait du guide",
+      "titleLead": "Votre année de campagnes,",
+      "titleAccent": "mois par mois.",
+      "lead": "Janvier arrive en tête. Pour les onze autres mois, le guide donne le chiffre, le nombre d'hôtels et ce qu'il faut en faire.",
+      "cta": "Voir le calendrier complet",
+      "chartTitle": "Réservations associées pour 1 000 envois, médiane par hôtel",
+      "tip": "{month}, {hotels} hôtels",
+      "veil": "Les 11 autres mois dans le guide",
+      "chartLabel": "{amount} en {month}, sur {hotels} hôtels. Les onze autres mois sont détaillés dans le guide."
+    },
+    "duel": {
+      "titleLead": "Les fêtes ne rapportent pas plus.",
+      "titleAccent": "Elles ratent moins.",
+      "lead": "Pour 10 000 clients contactés, voici combien réservent.",
+      "holidays": {
+        "title": "Campagne de fêtes du calendrier",
+        "sub": "réservations · trois hôtels sur quatre dépassent {q1} pour 1 000 envois"
+      },
+      "others": {
+        "title": "Autre campagne marketing",
+        "sub": "réservations · trois hôtels sur quatre dépassent seulement {q1}"
+      },
+      "method": "Médianes par hôtel : {holidaysHotels} hôtels pour les fêtes, {othersHotels} pour les autres campagnes. Détail dans le guide."
+    },
+    "inside": {
+      "titleLead": "Ce que vous trouverez",
+      "titleAccent": "dans le guide.",
+      "lead": "Une douzaine de pages, des chiffres que vous pouvez comparer aux vôtres, et une dernière page à imprimer.",
+      "pages": {
+        "cover": "Livre blanc",
+        "when": "Quand envoyer",
+        "plan": "Votre plan",
+        "which": "quelle fête",
+        "whenBox": "quand",
+        "who": "à qui",
+        "offer": "quelle offre"
+      },
+      "toc": {
+        "benchmark": {
+          "title": "Le repère : 565 € pour 1 000 envois",
+          "body": "Et l'écart entre hôtels, pour savoir où vous en êtes."
+        },
+        "holidays": {
+          "title": "Les fêtes qui ratent le moins",
+          "body": "Saint-Valentin en tête, et le classement de toutes les autres."
+        },
+        "what": {
+          "title": "Quoi envoyer",
+          "body": "Offre saisonnière, newsletter, événements, fidélisation : ce que vaut chaque type."
+        },
+        "when": {
+          "title": "Quand envoyer",
+          "body": "Les mois sûrs et ceux qu'il vaut mieux éviter."
+        },
+        "preArrival": {
+          "title": "Avant l'arrivée : la vente directe",
+          "body": "Les messages qui font commander options et prestations."
+        },
+        "revenue": {
+          "title": "Ce que ça pèse dans votre CA",
+          "body": "Pour fixer un objectif réaliste."
+        },
+        "method": {
+          "title": "La méthode",
+          "body": "Comment chaque chiffre est calculé, pour le lire sans se tromper."
+        },
+        "plan": {
+          "title": "Votre plan de campagnes de fêtes",
+          "body": "La checklist à remplir avant votre prochain envoi."
+        }
+      }
+    },
+    "demo": {
+      "title": "Et chez vous, combien rapporte une campagne ?",
+      "body": "En 30 minutes, nous regardons vos envois avec vous et vous dites quelle fête préparer en premier. Gratuit, sans engagement.",
+      "cta": "Réserver 30 minutes"
+    },
+    "final": {
+      "titleLead": "Recevez le guide",
+      "titleAccent": "des campagnes.",
+      "benefits": {
+        "benchmark": "<strong>Un repère</strong> pour juger chacune de vos campagnes",
+        "timing": "<strong>La bonne fête et le bon mois</strong> pour votre prochain envoi",
+        "preArrival": "<strong>Les ventes avant l'arrivée</strong> à ajouter à vos messages",
+        "plan": "<strong>Un plan à remplir</strong> pour vos campagnes de fêtes"
+      },
+      "formTitle": "Votre adresse, et le guide est à vous",
+      "formHint": "Un seul champ, rien d'autre à remplir.",
+      "small": "PDF gratuit en français, téléchargé juste après. Désinscription en un clic, rien n'est revendu."
+    },
+    "faq": {
+      "titleLead": "Avant de",
+      "titleAccent": "télécharger.",
+      "items": {
+        "free": {
+          "q": "Le guide est-il vraiment gratuit ?",
+          "a": "Oui. Votre adresse e-mail suffit, le PDF se télécharge tout de suite."
+        },
+        "tool": {
+          "q": "Je n'utilise pas TriggerFlow : le guide me sert-il ?",
+          "a": "Oui. Les repères, le calendrier et le plan de campagnes valent quel que soit votre outil d'envoi."
+        },
+        "source": {
+          "q": "D'où viennent les chiffres ?",
+          "a": "Des envois de 46 hôtels équipés, de janvier 2025 à octobre 2026, en médiane par hôtel. Aucun hôtel n'est nommé ; la méthode est détaillée dans le guide."
+        },
+        "time": {
+          "q": "Combien de temps faut-il pour le lire ?",
+          "a": "Une vingtaine de minutes. Une douzaine de pages, et la dernière est une checklist à imprimer pour préparer votre prochaine campagne."
+        },
+        "measure": {
+          "q": "Puis-je mesurer la même chose dans mon hôtel ?",
+          "a": "Oui. Le guide donne la règle de calcul : une réservation est associée à un envoi quand le même client l'a ouvert ou cliqué dans les 28 jours qui précèdent. Vous pouvez l'appliquer à vos propres envois, avec ou sans TriggerFlow."
+        }
+      }
+    },
+    "sticky": {
+      "label": "Guide des campagnes, PDF gratuit",
+      "cta": "Recevoir"
     },
     "footer": {
       "legal": "Mentions légales",

@@ -25,3 +25,10 @@ export const LEMCAL_DEMO_URL_POST_STAY = 'https://app.lemcal.com/@trigger-flow/p
  * ne doit pas partir en production avant lui.
  */
 export const LEMCAL_DEMO_URL_CLIENTS_OTA = 'https://app.lemcal.com/@trigger-flow/clients-ota';
+
+/**
+ * Thème « campagnes » : calendrier de la landing du livre blanc n°4 (ce que
+ * rapporte une campagne). Le type de réunion lemcal se crée hors du site : la
+ * page ne doit pas partir en production avant lui.
+ */
+export const LEMCAL_DEMO_URL_CAMPAGNES = 'https://app.lemcal.com/@trigger-flow/campagnes';
