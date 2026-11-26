@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ce que rapporte vraiment une campagne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+  /* Version impression A4 du guide des campagnes. Jetons et polices de la
+     charte du site (globals.css : --brand-*, Fraunces, IBM Plex Sans,
+     Geist Mono). La version web reste la source du texte : toute
+     modification de fond se fait dans les deux fichiers. */
+  :root {
+    --vert: #006F68; --encre: #002B28; --vert-pale: #CCE2E1; --vert-lavis: #E8F2F1;
+    --peche: #FFCFA2; --peche-pale: #FFF4E8; --doux: #54706D; --texte: #3D5856;
+    --trait: #D9E6E5; --fond: #F7FAFA; --gris-barre: #C9D8D6;
+    color-scheme: light;
+  }
+  @page {
+    size: A4;
+    margin: 25mm 22mm 22mm;
+    @top-left { content: "Ce que rapporte vraiment une campagne"; font: 500 8.5pt "IBM Plex Sans", sans-serif; color: #54706D; vertical-align: bottom; padding-bottom: 7mm; }
+    @top-right { content: "TriggerFlow · Livre blanc"; font: 500 8.5pt "IBM Plex Sans", sans-serif; color: #54706D; vertical-align: bottom; padding-bottom: 7mm; }
+    @bottom-right { content: counter(page); font: 600 9pt "Geist Mono", monospace; color: #006F68; vertical-align: top; padding-top: 5mm; }
+  }
+  @page couverture {
+    margin: 0;
+    @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.55;
+    color: var(--texte); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    orphans: 3; widows: 3;
+  }
+  p { margin: 0 0 3.2mm; }
+  strong, b { color: var(--encre); font-weight: 600; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Couverture pleine page ─────────────────────────────────────────── */
+  .couverture {
+    page: couverture; width: 210mm; height: 297mm; padding: 22mm 22mm 18mm;
+    background: var(--vert); color: #fff; display: flex; flex-direction: column;
+    break-after: page; position: relative; overflow: hidden;
+  }
+  .couverture::after {
+    content: ""; position: absolute; right: -60mm; top: -60mm; width: 170mm; height: 170mm;
+    border-radius: 50%; background: rgba(255,255,255,.06);
+  }
+  .couv-haut { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .couv-haut img { height: 8mm; }
+  .marque { font-size: 8.5pt; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; opacity: .85; margin: 0; }
+  .couv-titre { margin-top: 30mm; position: relative; z-index: 1; }
+  .couverture h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 50pt; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 7mm; text-wrap: balance; }
+  .promesse { font-size: 13.5pt; line-height: 1.5; max-width: 140mm; opacity: .95; margin: 0; }
+  .couv-corps { margin-top: auto; display: grid; grid-template-columns: 74mm 1fr; gap: 14mm; align-items: end; position: relative; z-index: 1; }
+  .grille { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.2mm; }
+  .grille i { display: block; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); }
+  .grille i.c { background: var(--peche); }
+  .grille-legende { font-size: 9pt; line-height: 1.4; margin: 4mm 0 0; opacity: .9; }
+  .grille-legende b { color: var(--peche); }
+  .chiffres { display: grid; gap: 7mm; }
+  .chiffre { border-left: 2px solid rgba(255,255,255,.45); padding-left: 5mm; }
+  .chiffre .n { font-family: Fraunces, Georgia, serif; font-size: 34pt; font-weight: 600; line-height: 1; }
+  .chiffre .l { font-size: 10pt; line-height: 1.35; opacity: .9; margin-top: 1.5mm; max-width: 62mm; }
+  .socle { margin: 14mm 0 0; padding-top: 5mm; border-top: 1px solid rgba(255,255,255,.3); font-size: 9pt; opacity: .85; position: relative; z-index: 1; }
+
+  /* ── Corps ──────────────────────────────────────────────────────────── */
+  .chapitre { break-before: page; }
+  .num { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--vert); font-weight: 600; margin-bottom: 2mm; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 25pt; line-height: 1.12; color: var(--encre); margin: 0 0 6mm; letter-spacing: -.01em; break-after: avoid; }
+  h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 15pt; line-height: 1.2; color: var(--encre); margin: 0 0 3mm; break-after: avoid; }
+  .chapeau { font-size: 11.5pt; line-height: 1.55; max-width: 150mm; margin-bottom: 8mm; }
+  .lecture p { max-width: 150mm; }
+
+  .ouverture .intro { font-family: Fraunces, Georgia, serif; font-size: 16pt; line-height: 1.45; color: var(--encre); margin: 6mm 0 8mm; max-width: 150mm; }
+  .ouverture p { font-size: 11.5pt; max-width: 150mm; }
+  .sommaire { margin-top: 16mm; border-top: 1px solid var(--trait); }
+  .sommaire div { display: grid; grid-template-columns: 30mm 1fr; padding: 3.5mm 0; border-bottom: 1px solid var(--trait); }
+  .sommaire span:first-child { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--vert); font-weight: 600; padding-top: .8mm; }
+  .sommaire span:last-child { font-family: Fraunces, Georgia, serif; font-size: 13pt; color: var(--encre); }
+
+  .etape { display: grid; grid-template-columns: 1fr 22mm; gap: 1mm 6mm; padding: 4mm 0; border-bottom: 1px solid var(--trait); break-inside: avoid; }
+  .el { font-size: 11pt; color: var(--encre); align-self: end; }
+  .en { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-size: 24pt; font-weight: 600; color: var(--vert); text-align: right; line-height: 1; }
+  .ej { grid-column: 1 / -1; height: 3mm; background: var(--vert-lavis); border-radius: 2mm; overflow: hidden; }
+  .ej i { display: block; height: 100%; background: var(--vert); border-radius: 2mm; }
+  .es { grid-column: 1 / -1; font-size: 9.5pt; color: var(--doux); }
+  .citation { font-family: Fraunces, Georgia, serif; font-size: 17pt; line-height: 1.32; color: var(--encre); border-left: 3px solid var(--peche); padding: 1mm 0 1mm 6mm; margin: 10mm 0; max-width: 150mm; break-inside: avoid; }
+
+  .regle { display: grid; grid-template-columns: 15mm 1fr; gap: 0 4mm; padding: 5.5mm 6mm 5mm 4mm; margin: 0 0 5.5mm; border: 1px solid var(--trait); border-radius: 4mm; background: #fff; break-inside: avoid; }
+  .rn { font-family: Fraunces, Georgia, serif; font-size: 34pt; font-weight: 600; color: var(--vert); line-height: .95; text-align: center; }
+  .regle h3 { font-size: 17pt; margin-bottom: 2.5mm; }
+  .regle p { margin-bottom: 2.5mm; }
+  .barres { margin: 3mm 0 3.2mm; display: grid; gap: 2mm; }
+  .barre { display: grid; grid-template-columns: 44mm 1fr 24mm; align-items: center; gap: 4mm; }
+  .bl { font-size: 9.5pt; color: var(--texte); line-height: 1.25; }
+  .bt { height: 5mm; background: var(--fond); border-radius: 1.2mm; overflow: hidden; }
+  .bt i { display: block; height: 100%; border-radius: 1.2mm; }
+  .barre.bon .bt i { background: var(--vert); }
+  .barre.mal .bt i { background: var(--gris-barre); }
+  .bv { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-weight: 600; font-size: 17pt; text-align: right; line-height: 1; }
+  .barre.bon .bv { color: var(--vert); }
+  .barre.mal .bv { color: var(--doux); }
+  .action { display: flex; gap: 3mm; align-items: flex-start; background: var(--vert-lavis); border-radius: 2mm; padding: 2.2mm 3.5mm; margin: 0 0 2mm; font-size: 10pt; color: var(--encre); }
+  .case { flex: none; width: 3.6mm; height: 3.6mm; border: 1.3px solid var(--vert); border-radius: .8mm; margin-top: .7mm; background: #fff; }
+  .controle { font-size: 9pt; color: var(--doux); margin: 0; }
+
+  .encadre { background: var(--peche-pale); border: 1px solid #F3DEC6; border-radius: 4mm; padding: 6mm 7mm 5mm; margin: 2mm 0 0; break-inside: avoid; }
+  .encadre h3 { font-size: 14pt; }
+  .encadre .petit { font-size: 9pt; color: var(--doux); margin: 0; }
+  .encadre.cadre { background: var(--fond); border-color: var(--trait); }
+
+  .erreur { border: 1px solid #F0D3C8; border-left: 4px solid #B4231C; background: #FDF3EF; border-radius: 3mm; padding: 6mm 7mm; margin-bottom: 9mm; break-inside: avoid; }
+  .erreur h3 { font-size: 17pt; }
+  .erreur .barres { margin-top: 5mm; }
+  .erreur .barre.mal .bt i { background: #D9867A; }
+  .erreur .barre.mal .bv { color: #B4231C; }
+  .relance { border: 1px solid var(--vert); border-radius: 3mm; padding: 5mm 6mm; background: #fff; break-inside: avoid; }
+  .relance b, .relance a { color: var(--vert); font-weight: 600; }
+
+  .modele { border: 1px solid var(--trait); border-radius: 4mm; overflow: hidden; margin-bottom: 8mm; break-inside: avoid; }
+  .modele .entete { background: var(--fond); padding: 4mm 6mm; border-bottom: 1px solid var(--trait); }
+  .modele .entete b { display: block; font-size: 12.5pt; margin: .5mm 0; }
+  .modele .corps { padding: 5mm 6mm; }
+  .petit { font-size: 9pt; color: var(--doux); }
+  .champ { border: 1px solid var(--gris-barre); border-radius: 2mm; padding: 2.4mm 3.5mm; color: var(--doux); margin-bottom: 2.5mm; }
+  .bouton { display: inline-block; background: var(--vert); color: #fff; font-weight: 600; padding: 2.6mm 7mm; border-radius: 6mm; }
+
+  .check { border: 1px solid var(--trait); border-radius: 4mm; padding: 6mm 7mm; break-inside: avoid; }
+  .check h3 { font-size: 14pt; }
+  .check ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 8mm; }
+  .check li { display: flex; gap: 3mm; align-items: flex-start; font-size: 10pt; line-height: 1.4; color: var(--encre); }
+  .check li::before { content: ""; flex: none; width: 4.2mm; height: 4.2mm; border: 1.4px solid var(--vert); border-radius: 1mm; margin-top: .3mm; }
+
+  .calcul { border: 1px solid var(--trait); border-radius: 4mm; padding: 4mm 7mm; margin: 4mm 0; break-inside: avoid; }
+  .calcul .ligne { display: grid; grid-template-columns: 1fr auto; gap: 6mm; padding: 2.6mm 0; border-bottom: 1px solid var(--trait); font-size: 10pt; }
+  .calcul .ligne b { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-size: 12.5pt; white-space: nowrap; }
+  .calcul .total { display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; padding-top: 3.5mm; font-weight: 600; color: var(--encre); font-size: 10.5pt; }
+  .calcul .total b { font-family: Fraunces, Georgia, serif; font-size: 20pt; color: var(--vert); white-space: nowrap; }
+  .sous-titre { margin-top: 2mm; }
+  .bloc { break-inside: avoid; }
+
+  .methode > p { font-size: 10pt; max-width: 150mm; }
+  .cta { background: var(--vert); color: #fff; border-radius: 5mm; padding: 7mm 8mm 6mm; margin-top: 7mm; break-inside: avoid; font-size: 10pt; }
+  .cta .num { color: rgba(255,255,255,.75); }
+  .cta h2 { color: #fff; font-size: 19pt; margin-bottom: 3mm; }
+  .cta p, .cta li { color: rgba(255,255,255,.93); }
+  .cta strong { color: #fff; }
+  .cta ol { margin: 0 0 4mm; padding-left: 5mm; }
+  .cta li { margin-bottom: 1.2mm; }
+  .cta a { display: inline-block; background: #fff; color: var(--vert); font-weight: 600; padding: 2.6mm 7mm; border-radius: 6mm; margin: 1mm 0 3mm; }
+  .cta .cta-note { font-size: 9.5pt; opacity: .85; margin: 0; }
+  footer { margin-top: 6mm; padding-top: 3mm; border-top: 1px solid var(--trait); font-size: 9pt; color: var(--doux); break-before: avoid; }
+  /* Ajouts du guide des campagnes : couverture en calendrier, chiffres
+     « en bref », barres élargies, tableaux, règle de calcul, plan à remplir. */
+  .couv-in { height: 100%; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .mini-cal { display: flex; gap: 2.2mm; align-items: stretch; height: 36mm; }
+  .mini-cal span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.6mm; font-size: 7.5pt; font-weight: 600; opacity: .9; }
+  .mini-cal i { display: block; width: 100%; min-height: .8mm; background: var(--peche); border-radius: 1mm 1mm 0 0; }
+  .mini-cal .vide i { height: 30%; background: transparent; border: 1px dashed rgba(255,255,255,.55); border-bottom: 0; }
+  .couv-corps { grid-template-columns: 70mm 1fr; }
+  .bref { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 9mm; margin: 2mm 0 9mm; }
+  .bref > div { border-top: 2px solid var(--vert); padding-top: 4mm; break-inside: avoid; }
+  .bref .n { font-family: Fraunces, Georgia, serif; font-size: 30pt; font-weight: 600; color: var(--vert); line-height: 1; margin-bottom: 2.5mm; }
+  .bref p { font-size: 10pt; margin: 0; }
+  .lecture h3 { margin-top: 7mm; }
+  .barre { grid-template-columns: 60mm 1fr 22mm; }
+  .duel-titre { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); font-weight: 600; margin: 5mm 0 1mm; break-after: avoid; }
+  .duel-bloc { break-inside: avoid; }
+  .tableau { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 1mm 0 2.5mm; break-inside: avoid; }
+  .tableau th { text-align: left; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2.2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .tableau td { padding: 2.1mm 2.2mm; border-bottom: 1px solid var(--trait); vertical-align: top; color: var(--encre); line-height: 1.35; }
+  .tableau td:nth-child(n+2) { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .tableau tr.fort td { background: var(--vert-lavis); font-weight: 600; }
+  .tableau tr.masque td { color: var(--doux); font-style: italic; }
+  .calendrier td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+  .calendrier .col-barre { width: 40mm; }
+  .calendrier .bt { display: block; height: 3.6mm; margin-top: .6mm; background: var(--fond); border-radius: 1mm; overflow: hidden; }
+  .calendrier .bt i { display: block; height: 100%; background: #8DBDB9; border-radius: 1mm; }
+  .calendrier .fort .bt i { background: var(--vert); }
+  .regle-calcul { border: 1.5px solid var(--vert); border-radius: 4mm; padding: 5mm 7mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .regle-calcul ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  .regle-calcul li { font-size: 10pt; margin-bottom: 1.4mm; color: var(--encre); }
+  .methode h3 { font-size: 13.5pt; margin-top: 5mm; }
+  .limites { margin: 0 0 3mm; padding-left: 5mm; }
+  .limites li { font-size: 9.5pt; line-height: 1.5; margin-bottom: 1.8mm; }
+  .plan .chapeau { margin-bottom: 5mm; }
+  .grille-plan { width: 100%; border-collapse: collapse; margin: 0 0 6mm; font-size: 9.5pt; }
+  .grille-plan th { text-align: left; width: 20%; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .grille-plan td { height: 13mm; border: 1px solid var(--gris-barre); padding: 2mm; vertical-align: top; color: var(--encre); font-weight: 600; line-height: 1.3; }
+  .plan .check { padding: 5mm 7mm; }
+  .plan .check ul { gap: 2.6mm 8mm; }
+  .plan .cta { margin-top: 6mm; padding: 6mm 8mm 5mm; }
+  .plan .cta a { margin-bottom: 0; }
+  /* Resserrage : une partie par page, douze pages en tout. */
+  body { font-size: 10pt; line-height: 1.5; }
+  p { margin-bottom: 2.6mm; }
+  h2 { font-size: 23pt; margin-bottom: 4.5mm; }
+  .chapeau { font-size: 11pt; margin-bottom: 5mm; }
+  .lecture h3 { margin-top: 5mm; font-size: 14pt; }
+  .ouverture .intro { font-size: 14.5pt; margin: 2mm 0 6mm; }
+  .ouverture p { font-size: 10.5pt; }
+  .sommaire { margin-top: 8mm; }
+  .sommaire div { padding: 2.4mm 0; }
+  .sommaire span:last-child { font-size: 12pt; }
+  .citation { font-size: 15pt; margin: 6mm 0; }
+  .calcul { padding: 2mm 7mm; margin: 3mm 0; }
+  .calcul .ligne { padding: 2mm 0; }
+  .encadre { padding: 5mm 6mm 3.5mm; }
+  .duel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 0 0 5mm; }
+  .duel-bloc { border: 1px solid var(--trait); border-radius: 3mm; padding: 3.5mm 4mm 1mm; }
+  .duel .duel-titre { margin-top: 0; min-height: 10mm; }
+  .duel .barre { grid-template-columns: 1fr auto; grid-template-areas: "l v" "t t"; gap: .8mm 3mm; }
+  .duel .bl { grid-area: l; font-size: 8.5pt; align-self: end; }
+  .duel .bt { grid-area: t; height: 3.5mm; }
+  .duel .bv { grid-area: v; font-size: 16pt; }
+  .tableau td { padding-top: 1.7mm; padding-bottom: 1.7mm; }
+  .calendrier td { padding-top: 1.2mm; padding-bottom: 1.2mm; }
+  .grille-plan td { height: 11mm; }
+  .plan .check { padding: 4mm 6mm; }
+  .plan .check h3 { margin-bottom: 2.5mm; }
+  .plan .cta { margin-top: 5mm; padding: 5mm 7mm 4.5mm; }
+  .plan .cta h2 { font-size: 16pt; }
+  .plan footer { margin-top: 4mm; }
+  .grille-plan td { height: 9.5mm; }
+  .plan .chapeau { margin-bottom: 3.5mm; }
+  .plan .check ul { gap: 2mm 8mm; }
+  .plan .check li { font-size: 9.5pt; }
+  .tableau td:first-child { width: 52mm; }
+</style>
+</head>
+<body>
+
+<header class="couverture">
+  <div class="couv-in">
+    <div class="couv-haut">
+      <img src="data:image/webp;base64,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" alt="TriggerFlow">
+      <p class="marque">Livre blanc</p>
+    </div>
+    <div class="couv-titre">
+      <h1>Ce que rapporte vraiment une campagne</h1>
+      <p class="promesse">565 € de réservations associées pour 1 000 envois, en médiane sur 46 hôtels, tous canaux. Quelle campagne envoyer, à quel mois, ce qu'elle pèse dans votre chiffre d'affaires, et comment le mesurer chez vous.</p>
+    </div>
+    <div class="couv-corps">
+      <div>
+        <div class="mini-cal" aria-hidden="true">
+          <span><i style="height:100%"></i>J</span><span class="vide"><i></i>F</span><span><i style="height:27%"></i>M</span><span><i style="height:18%"></i>A</span><span><i style="height:52%"></i>M</span><span><i style="height:33%"></i>J</span><span><i style="height:43%"></i>J</span><span><i style="height:38%"></i>A</span><span><i style="height:13%"></i>S</span><span><i style="height:6%"></i>O</span><span><i style="height:44%"></i>N</span><span><i style="height:42%"></i>D</span>
+        </div>
+        <p class="grille-legende">Médiane par hôtel pour 1 000 envois, mois par mois. <b>Janvier en tête</b>, février masqué (moins de 5 hôtels).</p>
+      </div>
+      <div class="chiffres">
+        <div class="chiffre"><div class="n">565 €</div><div class="l">de réservations associées pour 1 000 envois, médiane par hôtel</div></div>
+        <div class="chiffre"><div class="n">913 €</div><div class="l">pour 1 000 envois de Saint-Valentin, médiane sur 7 hôtels</div></div>
+        <div class="chiffre"><div class="n">× 1,8</div><div class="l">de clients qui réservent après une fête du calendrier, comparé aux autres campagnes</div></div>
+      </div>
+    </div>
+    <p class="socle">Étude novembre 2026 · Envois de janvier 2025 à octobre 2026 · Données agrégées et anonymisées, aucun hôtel nommé</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="ouverture">
+  <p class="intro">Vous préparez votre campagne de Noël. Vous savez ce qu'elle vous coûte : une soirée de rédaction, une remise, un peu de l'attention de vos clients. Ce que vous ne savez pas, c'est ce qu'il faut en attendre. 2 000 € de réservations dans le mois qui suit, c'est bien ? Moyen ? Un coup de chance ?</p>
+  <p>Nous avons suivi 1,2 million d'envois de campagnes, de janvier 2025 à octobre 2026, jusqu'aux réservations faites par les clients qui les avaient reçus. Ce guide en tire des repères : ce qu'obtient un hôtel ordinaire pour 1 000 envois, les fêtes qui ratent le moins, les mois qui portent et ceux qui déçoivent, ce que pèsent les campagnes dans un chiffre d'affaires. Il se termine par un plan à remplir pour vos prochaines fêtes.</p>
+  <p>Un mot de prudence avant de commencer, parce qu'il change la lecture de chaque chiffre : <strong>une réservation associée à une campagne n'est pas forcément une réservation causée par elle</strong>. Le client qui ouvre votre e-mail de Saint-Valentin est souvent un client qui serait revenu de toute façon. La partie 7 l'explique ; d'ici là, lisez chaque montant comme « ce que réservent les clients touchés », pas comme « ce que la campagne a fait gagner ».</p>
+  <nav class="sommaire">
+    <div><span>En bref</span><span>Quatre chiffres et une règle de lecture</span></div>
+    <div><span>Partie 1</span><span>Le repère : 565 € pour 1 000 envois</span></div>
+    <div><span>Partie 2</span><span>Les fêtes ratent moins</span></div>
+    <div><span>Partie 3</span><span>Quoi envoyer</span></div>
+    <div><span>Partie 4</span><span>Quand envoyer</span></div>
+    <div><span>Partie 5</span><span>Avant l'arrivée : la vente directe</span></div>
+    <div><span>Partie 6</span><span>Ce que ça pèse dans votre CA</span></div>
+    <div><span>Partie 7</span><span>La méthode et ses limites</span></div>
+    <div><span>Partie 8</span><span>Votre plan de campagnes de fêtes</span></div>
+  </nav>
+</section>
+
+<section class="chapitre">
+  <h2><span class="num">En bref</span>Quatre chiffres à garder en tête</h2>
+  <div class="bref">
+    <div><div class="n">565 €</div><p><strong>de réservations associées pour 1 000 envois.</strong> Médiane par hôtel, 46 hôtels, tous canaux. La moitié des hôtels se situe entre 94 € et 1 591 €.</p></div>
+    <div><div class="n">629 €</div><p><strong>pour 1 000 envois d'une fête du calendrier</strong> (médiane, 21 hôtels), contre 527 € pour les autres campagnes (38 hôtels). Surtout, la fête rate moins : trois hôtels sur quatre dépassent 197 €, contre 65 €.</p></div>
+    <div><div class="n">913 €</div><p><strong>pour 1 000 envois de Saint-Valentin</strong>, la fête la plus régulière. Une médiane sur 7 hôtels seulement : un repère, pas une loi.</p></div>
+    <div><div class="n">1 %</div><p><strong>du CA de réservation</strong> des hôtels qui font des campagnes, tous hôtels additionnés. Hôtel par hôtel, la médiane est à 0,5 %. Un complément, pas un canal principal.</p></div>
+  </div>
+  <div class="encadre">
+    <h3>Comment lire les chiffres de ce guide</h3>
+    <p><strong>Une médiane par hôtel.</strong> On calcule le chiffre de chaque hôtel, on les range du plus bas au plus haut, on prend celui du milieu. C'est ce qu'un hôtel ordinaire peut attendre, et c'est le chiffre auquel vous comparer. Un hôtel ne compte que s'il a fait au moins 500 envois dans la case.</p>
+    <p><strong>Un total rapporté aux envois.</strong> On additionne tous les hôtels, puis on divise. Utile pour les volumes, mais deux ou trois gros émetteurs le tirent vers le haut. Chaque fois qu'un chiffre est de ce type, le texte le dit.</p>
+    <p><strong>Associé, pas causé.</strong> Une réservation est associée à une campagne quand le client l'a ouverte, cliquée, lue ou y a répondu, et qu'il réserve dans les 28 jours. Rien ne dit qu'il n'aurait pas réservé sans elle.</p>
+    <p class="petit">Toute case qui repose sur moins de 5 hôtels est masquée. Aucun hôtel n'est nommé.</p>
+  </div>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 1</span>Le repère : 565 € pour 1 000 envois</h2>
+  <p class="chapeau">Pour 1 000 envois de campagne, un hôtel ordinaire voit 565 € de réservations associées dans les 28 jours. C'est la médiane de 46 hôtels qui ont fait au moins 500 envois, tous canaux confondus ; l'e-mail représente 99 % des envois.</p>
+  <h3>L'écart entre hôtels</h3>
+  <p>La médiane ne dit pas tout : autour d'elle, les hôtels s'étalent largement. Réservations associées pour 1 000 envois, par hôtel :</p>
+  <div class="barres">
+    <div class="barre mal"><span class="bl">un quart des hôtels reste sous</span><span class="bt"><i style="width:5.2%"></i></span><span class="bv">94 €</span></div>
+    <div class="barre bon"><span class="bl">la moitié des hôtels reste sous</span><span class="bt"><i style="width:31.4%"></i></span><span class="bv">565 €</span></div>
+    <div class="barre bon"><span class="bl">trois hôtels sur quatre restent sous</span><span class="bt"><i style="width:88.4%"></i></span><span class="bv">1 591 €</span></div>
+  </div>
+  <p>Un quart des hôtels obtient donc moins de 94 € pour 1 000 envois, un autre quart plus de 1 591 €, avec le même type d'envois. Les parties suivantes montrent ce qui fait une partie de la différence : la fête choisie, le type de campagne, le mois.</p>
+  <h3>Pourquoi une médiane, et pas le total</h3>
+  <p>Additionnés, les chiffres paraissent plus flatteurs : 1,2 million d'envois, 1 252 réservations associées, 880 000 €, pour un panier moyen de 703 €. Pour les seuls e-mails, le total rapporté aux envois atteint 726 € pour 1 000, quand la médiane par hôtel est à 579 €. L'écart vient de deux ou trois gros émetteurs, dont les résultats tirent la moyenne vers le haut. Si vous voulez savoir où vous en êtes, comparez-vous à la médiane.</p>
+  <p class="citation">565 € pour 1 000 envois n'est pas une promesse. C'est le chiffre du milieu : la moitié des hôtels fait moins, l'autre moitié fait plus.</p>
+  <div class="calcul">
+    <div class="ligne"><span>Envois délivrés de votre campagne (exemple)</span><b>4 000</b></div>
+    <div class="ligne"><span>Réservations associées dans les 28 jours, selon la règle de la partie 7 (exemple)</span><b>2 600 €</b></div>
+    <div class="total"><span>Votre chiffre pour 1 000 envois : 2 600 € ÷ 4 000 × 1 000</span><b>650 €</b></div>
+  </div>
+  <p>Dans cet exemple, l'hôtel est juste au-dessus de la médiane. Le chiffre prudent existe aussi : en ne comptant que les clients qui ont cliqué, le même calcul sur l'ensemble des envois donne 224 € pour 1 000 (total rapporté aux envois). La partie 7 explique pourquoi les deux chiffres existent, et lequel citer.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 2</span>Les fêtes ratent moins</h2>
+  <p class="chapeau">Une campagne de fête (Noël, nouvel an, Saint-Valentin, Pâques, fêtes des mères et des pères, ponts) ne rapporte pas beaucoup plus qu'une autre en médiane. Sa vraie qualité est ailleurs : elle déçoit rarement.</p>
+  <div class="duel">
+    <div class="duel-bloc">
+      <p class="duel-titre">Médiane par hôtel, pour 1 000 envois</p>
+      <div class="barres">
+        <div class="barre bon"><span class="bl">fêtes · 21 hôtels</span><span class="bt"><i style="width:89.9%"></i></span><span class="bv">629 €</span></div>
+        <div class="barre mal"><span class="bl">autres · 38 hôtels</span><span class="bt"><i style="width:75.3%"></i></span><span class="bv">527 €</span></div>
+      </div>
+    </div>
+    <div class="duel-bloc">
+      <p class="duel-titre">Quart inférieur par hôtel : trois hôtels sur quatre dépassent</p>
+      <div class="barres">
+        <div class="barre bon"><span class="bl">fêtes</span><span class="bt"><i style="width:28.1%"></i></span><span class="bv">197 €</span></div>
+        <div class="barre mal"><span class="bl">autres</span><span class="bt"><i style="width:9.3%"></i></span><span class="bv">65 €</span></div>
+      </div>
+    </div>
+    <div class="duel-bloc">
+      <p class="duel-titre">Réservations associées pour 10 000 clients contactés, taux d'ensemble</p>
+      <div class="barres">
+        <div class="barre bon"><span class="bl">fêtes · 23 hôtels</span><span class="bt"><i style="width:80%"></i></span><span class="bv">16</span></div>
+        <div class="barre mal"><span class="bl">autres · 45 hôtels</span><span class="bt"><i style="width:45%"></i></span><span class="bv">9</span></div>
+      </div>
+    </div>
+  </div>
+  <p>Près de deux fois plus de clients réservent après une fête, pour un séjour plus court (panier moyen de 547 € contre 848 €) : une nuit en amoureux, un réveillon, un pont de mai. Le montant pour 1 000 envois reste donc proche de celui des autres campagnes, mais le quart des hôtels qui réussissent le moins fait trois fois mieux avec une fête.</p>
+  <h3>Les fêtes, une par une</h3>
+  <div class="tab-scroll">
+    <table class="tableau">
+      <thead><tr><th>Fête</th><th>Médiane pour 1 000 envois</th><th>La moitié des hôtels entre</th><th>Hôtels</th><th>Réservations pour 10 000 contacts</th><th>Panier</th></tr></thead>
+      <tbody>
+        <tr class="fort"><td>Saint-Valentin</td><td>913 €</td><td>247 et 1 220 €</td><td>7</td><td>19</td><td>447 €</td></tr>
+        <tr><td>Noël, fin et début d'année, cadeaux</td><td>629 €</td><td>20 et 1 778 €</td><td>13</td><td>16</td><td>579 €</td></tr>
+        <tr><td>Autres fêtes et ponts (Pâques, fêtes des mères et des pères, 14 juillet, Toussaint)</td><td>628 €</td><td>90 et 4 730 €</td><td>9</td><td>13</td><td>713 €</td></tr>
+        <tr class="masque"><td>Black Friday</td><td colspan="5">Masqué : 4 hôtels seulement, sur le Black Friday 2025</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="petit">Médianes par hôtel ; réservations pour 10 000 contacts et panier : totaux de la famille rapportés aux envois. Black Friday 2026 mesurable fin décembre, une fois ses 28 jours écoulés.</p>
+  <p><strong>Saint-Valentin est la plus régulière.</strong> Son quart inférieur (247 €) est le plus haut des trois familles, et l'on y réserve le plus souvent, pour le plus petit panier. La réserve tient au nombre : 7 hôtels seulement portent cette médiane. Ses campagnes partent en janvier (partie 4).</p>
+  <p><strong>Noël a la médiane de l'ensemble des fêtes, mais il peut rater.</strong> Un quart des hôtels reste sous 20 € pour 1 000 envois. <strong>Les autres fêtes et ponts</strong> ont l'écart le plus large : quelques hôtels dépassent 4 730 €, d'autres restent sous 90 €. Pâques, fêtes des mères et des pères, ponts et Toussaint sont réunis ici : prises une par une, elles reposeraient sur trop peu d'hôtels.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 3</span>Quoi envoyer</h2>
+  <p class="chapeau">Hors fêtes, le type de campagne compte autant que le reste. Médianes par hôtel pour 1 000 envois ; seules figurent les cases portées par 5 hôtels au moins.</p>
+  <div class="tab-scroll">
+    <table class="tableau">
+      <thead><tr><th>Type de campagne</th><th>Médiane pour 1 000 envois</th><th>La moitié des hôtels entre</th><th>Hôtels</th><th>Réservations pour 10 000 contacts</th></tr></thead>
+      <tbody>
+        <tr class="fort"><td>Bien-être, activités, événements sur place</td><td>1 393 €</td><td>205 et 2 164 €</td><td>8</td><td>15</td></tr>
+        <tr><td>Offre ou promotion saisonnière</td><td>560 €</td><td>87 et 2 024 €</td><td>24</td><td>9</td></tr>
+        <tr><td>Newsletter, actualité</td><td>389 €</td><td>7 et 1 319 €</td><td>9</td><td>7</td></tr>
+        <tr><td>Fidélisation, réactivation</td><td>250 €</td><td>11 et 547 €</td><td>5</td><td>2</td></tr>
+        <tr class="masque"><td>B2B, séminaires</td><td colspan="4">Non significatif : 8 084 envois sur 7 hôtels</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Un événement sur place donne une date à venir.</strong> Dîner à thème, atelier, journée au spa : c'est le type de campagne à la médiane la plus haute (1 393 €, 8 hôtels), avec un petit panier (438 €). On réserve une nuit autour d'un rendez-vous, pas une semaine.</p>
+  <p><strong>L'offre saisonnière fait le gros des envois</strong> (468 430 envois, 25 hôtels) et se tient au niveau du repère général, 560 €. C'est la campagne de base : elle ne surprend ni en bien ni en mal.</p>
+  <p><strong>La newsletter divise.</strong> Sa médiane est de 389 €, mais un quart des hôtels reste sous 7 € quand d'autres dépassent 1 319 €, avec le panier le plus élevé du tableau (1 185 €). Une actualité qui montre l'hôtel peut amener un long séjour ; une lettre sans raison de réserver n'amène presque rien.</p>
+  <p><strong>La réactivation rapporte peu.</strong> 250 € pour 1 000 envois, et 2 réservations pour 10 000 clients contactés : un client qui n'est pas revenu depuis longtemps répond rarement. Elle garde son utilité (nettoyer le fichier, repérer qui ne lit plus), mais n'en attendez pas le chiffre d'une fête.</p>
+  <div class="encadre">
+    <h3>Le piège des messages d'information</h3>
+    <p>Les messages d'information sans offre commerciale (travaux, alerte, changement d'horaires) affichent 1 027 € pour 1 000 envois en total rapporté aux envois, plus que n'importe quelle promotion. Ils ne vendent rien : ils touchent des clients déjà en train de réserver ou de revenir. Hôtel par hôtel, leur médiane tombe à 163 € (7 hôtels).</p>
+    <p class="petit">C'est la meilleure illustration de la règle « associé, pas causé » : la même méthode attribue des réservations à un message qui n'en demandait aucune. Voir partie 7.</p>
+  </div>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 4</span>Quand envoyer</h2>
+  <p class="chapeau">Mois de la date d'envoi, 2025 et 2026 cumulés. Médiane par hôtel pour 1 000 envois, avec le nombre d'hôtels qui la portent et, pour comparaison, le total rapporté aux envois.</p>
+  <div class="tab-scroll">
+    <table class="tableau calendrier">
+      <thead><tr><th>Mois</th><th class="col-barre"></th><th>Médiane</th><th>La moitié entre</th><th>Hôtels</th><th>Total pour 1 000</th></tr></thead>
+      <tbody>
+        <tr class="fort"><td>janvier</td><td class="col-barre"><span class="bt"><i style="width:89.6%"></i></span></td><td>806 €</td><td>222 et 1 724 €</td><td>18</td><td>726 €</td></tr>
+        <tr class="masque"><td>février</td><td class="col-barre"></td><td colspan="4">Masqué : moins de 5 hôtels</td></tr>
+        <tr><td>mars</td><td class="col-barre"><span class="bt"><i style="width:24.2%"></i></span></td><td>218 €</td><td>85 et 545 €</td><td>15</td><td>291 €</td></tr>
+        <tr><td>avril</td><td class="col-barre"><span class="bt"><i style="width:16.3%"></i></span></td><td>147 €</td><td>4 et 2 938 €</td><td>12</td><td>1 046 €</td></tr>
+        <tr><td>mai</td><td class="col-barre"><span class="bt"><i style="width:46.8%"></i></span></td><td>421 €</td><td>57 et 2 998 €</td><td>15</td><td>1 093 €</td></tr>
+        <tr><td>juin</td><td class="col-barre"><span class="bt"><i style="width:29.1%"></i></span></td><td>262 €</td><td>8 et 1 036 €</td><td>10</td><td>811 €</td></tr>
+        <tr><td>juillet</td><td class="col-barre"><span class="bt"><i style="width:38.2%"></i></span></td><td>344 €</td><td>21 et 1 078 €</td><td>16</td><td>465 €</td></tr>
+        <tr><td>août</td><td class="col-barre"><span class="bt"><i style="width:34.2%"></i></span></td><td>308 €</td><td>5 et 400 €</td><td>12</td><td>739 €</td></tr>
+        <tr><td>septembre</td><td class="col-barre"><span class="bt"><i style="width:11.4%"></i></span></td><td>103 €</td><td>9 et 1 734 €</td><td>12</td><td>276 €</td></tr>
+        <tr><td>octobre</td><td class="col-barre"><span class="bt"><i style="width:5.1%"></i></span></td><td>46 €</td><td>0 et 1 082 €</td><td>16</td><td>1 349 €</td></tr>
+        <tr><td>novembre</td><td class="col-barre"><span class="bt"><i style="width:39.4%"></i></span></td><td>355 €</td><td>158 et 1 918 €</td><td>8</td><td>629 €</td></tr>
+        <tr><td>décembre</td><td class="col-barre"><span class="bt"><i style="width:37.9%"></i></span></td><td>341 €</td><td>15 et 738 €</td><td>10</td><td>767 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Janvier est le mois le plus sûr</strong> : médiane la plus haute (806 €, 18 hôtels), et trois hôtels sur quatre y dépassent 222 €. C'est le mois où partent les campagnes de Saint-Valentin. <strong>Février est vide pour la même raison</strong> : moins de 5 hôtels y envoient une campagne, la case est masquée, ce qui ne dit rien de ce que donnerait un envoi ce mois-là.</p>
+  <p><strong>Mars et septembre sont faibles sur les deux mesures.</strong> Septembre a l'une des médianes les plus basses (103 €) et le total le plus bas (276 €). Mars a une médiane de 218 €, un total de 291 €, et même ses meilleurs hôtels restent bas : le quart supérieur s'arrête à 545 €.</p>
+  <p><strong>Avril et octobre trompent.</strong> Leurs totaux sont parmi les plus hauts (1 046 € et 1 349 € pour 1 000 envois), leurs médianes parmi les plus basses (147 € et 46 €) : quelques hôtels y font beaucoup, la plupart presque rien.</p>
+  <p class="citation">Gardez votre campagne la plus soignée pour janvier, et ne jugez pas un envoi de mars ou de septembre sur un chiffre bas : le mois y est pour beaucoup.</p>
+  <p class="petit">22 mois de données ; beaucoup d'hôtels sont arrivés en 2026, les mois de 2025 reposent donc sur moins d'hôtels.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 5</span>Avant l'arrivée : la vente directe</h2>
+  <p class="chapeau">Un message envoyé avant l'arrivée part vers un client qui a déjà réservé. Il ne lui fait pas réserver une deuxième fois : il lui vend ce qui manque à son séjour.</p>
+  <p class="duel-titre">Commandes passées dans les formulaires envoyés, pour 1 000 messages (total rapporté aux envois)</p>
+  <div class="barres">
+    <div class="barre bon"><span class="bl">message avant l'arrivée · 53 hôtels vendeurs</span><span class="bt"><i style="width:86.7%"></i></span><span class="bv">780 €</span></div>
+    <div class="barre mal"><span class="bl">confirmation de réservation · 26 hôtels</span><span class="bt"><i style="width:39.3%"></i></span><span class="bv">354 €</span></div>
+    <div class="barre mal"><span class="bl">messages transactionnels et autres · 6 hôtels</span><span class="bt"><i style="width:20.6%"></i></span><span class="bv">185 €</span></div>
+  </div>
+  <p>Petit-déjeuner, parking, surclassement, soin, bouteille en chambre : sur 177 111 messages envoyés avant l'arrivée, 53 hôtels ont reçu 138 139 € de commandes, soit 780 € pour 1 000 messages. Pendant le séjour, moins de 5 hôtels vendent par ce biais : la case est masquée.</p>
+  <p>Ce chiffre n'a pas le défaut des autres. Ici, rien n'est associé après coup : la commande est passée dans le formulaire du message lui-même. Il ne se compare pas pour autant aux 565 € de la partie 1 : ce n'est ni une médiane par hôtel, ni une réservation, mais un total de commandes rapporté aux envois.</p>
+  <p class="citation">Si votre message avant l'arrivée ne propose rien à commander, c'est la première chose à ajouter, avant même une nouvelle campagne.</p>
+  <p>La confirmation de réservation vend moins (354 €). Une explication possible : le client vient de payer et n'a pas encore pensé à son séjour, alors que le message qui part avant l'arrivée le trouve au moment où il s'organise.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 6</span>Ce que ça pèse dans votre CA</h2>
+  <p class="chapeau">Tous hôtels additionnés, les réservations associées aux campagnes pèsent 1 % du chiffre d'affaires de réservation des hôtels qui en font. Hôtel par hôtel, la médiane est à 0,5 %, et un quart des hôtels dépasse 1,5 %.</p>
+  <p>Les campagnes sont un complément, pas un canal principal. Un objectif réaliste se fixe donc en part de CA : autour de 0,5 %, vous êtes l'hôtel ordinaire ; au-dessus de 1,5 %, vous êtes dans le quart qui en tire le plus.</p>
+  <div class="calcul">
+    <div class="ligne"><span>CA de réservation annuel (exemple)</span><b>1 500 000 €</b></div>
+    <div class="ligne"><span>À 0,5 %, la médiane par hôtel</span><b>7 500 €</b></div>
+    <div class="total"><span>À 1,5 %, le seuil du quart supérieur</span><b>22 500 €</b></div>
+  </div>
+  <p class="petit">Réservations associées par an, pour un hôtel fictif. Remplacez le CA par le vôtre.</p>
+  <h3>Les profils qui en tirent le plus, avec prudence</h3>
+  <p class="duel-titre">Médiane par hôtel, pour 1 000 envois</p>
+  <div class="barres">
+    <div class="barre bon"><span class="bl">hôtel indépendant · 12 hôtels</span><span class="bt"><i style="width:85.7%"></i></span><span class="bv">643 €</span></div>
+    <div class="barre mal"><span class="bl">membre d'un groupe · 34 hôtels</span><span class="bt"><i style="width:57.1%"></i></span><span class="bv">428 €</span></div>
+    <div class="barre bon"><span class="bl">avec spa ou soins · 34 hôtels</span><span class="bt"><i style="width:85.7%"></i></span><span class="bv">643 €</span></div>
+    <div class="barre mal"><span class="bl">sans spa repéré · 12 hôtels</span><span class="bt"><i style="width:15.3%"></i></span><span class="bv">115 €</span></div>
+    <div class="barre bon"><span class="bl">avec restaurant · 35 hôtels</span><span class="bt"><i style="width:77.3%"></i></span><span class="bv">580 €</span></div>
+    <div class="barre mal"><span class="bl">sans restaurant repéré · 11 hôtels</span><span class="bt"><i style="width:30.5%"></i></span><span class="bv">229 €</span></div>
+  </div>
+  <p>Les hôtels indépendants et ceux qui ont un spa tirent le plus de leurs campagnes. Une piste d'explication, pas une preuve : un hôtel qui a un spa ou un restaurant a autre chose que la chambre à mettre dans un e-mail, et une raison de venir à une date.</p>
+  <p class="petit">Spa et restaurant sont repérés par des mots du catalogue de l'hôtel : un hôtel « sans spa repéré » peut en avoir un. Pour les membres d'un groupe, seules les campagnes envoyées par l'hôtel lui-même sont comptées (voir partie 7). La taille et le classement sont trop mal renseignés pour un tableau : la moitié des hôtels n'a pas de nombre de chambres, 7 sur 10 n'ont pas d'étoiles.</p>
+</section>
+
+<section class="chapitre lecture methode">
+  <h2><span class="num">Partie 7</span>La méthode et ses limites</h2>
+  <p class="chapeau">Chaque chiffre de ce guide suit la même règle. Vous pouvez l'appliquer à vos propres envois, avec ou sans TriggerFlow.</p>
+  <div class="regle-calcul">
+    <h3>La règle de calcul, à appliquer chez vous</h3>
+    <ol>
+      <li><strong>Partez d'une campagne</strong> et de la liste des clients qui l'ont reçue (envois délivrés).</li>
+      <li><strong>Gardez les clients engagés</strong> : ceux qui ont ouvert, cliqué, lu ou répondu.</li>
+      <li><strong>Cherchez leurs réservations</strong> créées dans les 28 jours qui suivent l'envoi. Retirez annulations et options ; prenez le prix de la réservation.</li>
+      <li><strong>Une réservation ne compte qu'une fois</strong> : si le client a reçu plusieurs messages de l'hôtel, elle va au dernier reçu avant la réservation.</li>
+      <li><strong>Divisez</strong> le montant total par le nombre d'envois délivrés, et multipliez par 1 000.</li>
+    </ol>
+    <p><strong>Version prudente :</strong> refaites le calcul en ne gardant, à l'étape 2, que les clients qui ont cliqué.</p>
+    <p class="petit">Sans outil dédié : un export de votre outil d'envoi (destinataire, date, ouverture, clic) et un export de votre PMS (client, date de création, montant, statut) suffisent. Le lien se fait par l'adresse e-mail du client.</p>
+  </div>
+  <h3>Comment nous avons agrégé</h3>
+  <p>112 établissements facturant en euros, hors comptes de démonstration, de test et modèles. Un mois d'un hôtel ne compte que si l'hôtel a des réservations ce mois-là (PMS branché) : sinon ses envois feraient baisser les ratios sans pouvoir rien rapporter. Les campagnes de novembre 2026 sont retirées, leurs 28 jours ne sont pas écoulés. Les types de campagne sont classés par les mots de leur nom ; 26 hôtels gardent quelques campagnes non classées (2 % des envois). Pour les médianes, un hôtel compte s'il a fait au moins 500 envois dans la case ; une case portée par moins de 5 hôtels est masquée. Les données ont été collectées en lecture seule, par requêtes agrégées par hôtel et par mois.</p>
+  <h3>Ce que ces chiffres ne disent pas</h3>
+  <ul class="limites">
+    <li><strong>Associer n'est pas prouver.</strong> Aucun groupe témoin : personne n'a été volontairement privé d'envoi pour comparer. Un client qui s'engage (28,1 % des destinataires d'e-mails) réserve pour 2 582 € par 1 000 destinataires, contre 754 € pour un client qui reçoit sans s'engager. Mais ce sont aussi les clients les plus attachés à l'hôtel : une part de leurs réservations aurait eu lieu sans l'envoi. Les messages d'information à 1 027 € pour 1 000 envois (partie 3) le montrent.</li>
+    <li><strong>Les ouvertures sont gonflées.</strong> Certaines messageries ouvrent les e-mails d'office, dont Apple Mail : des clients comptent comme engagés sans avoir rien lu. Le chiffre « clic seul » (224 € pour 1 000 envois, total d'ensemble) corrige ce biais, au prix d'une sous-estimation. La réalité se situe entre les deux.</li>
+    <li><strong>Les campagnes de groupe ne sont pas mesurées.</strong> Les envois faits depuis le compte d'un groupe (523 000 envois) visent les fiches clients du groupe, alors que les réservations sont sur les fiches des hôtels. Ce lien n'a pas été fait : ces campagnes sont exclues, pas comptées à zéro.</li>
+    <li><strong>SMS et WhatsApp sont à part.</strong> Le SMS ne remonte ni ouverture ni lecture : la règle ne lui attribue jamais rien (8 465 envois, 10 hôtels), ce qui ne veut pas dire qu'il ne rapporte rien. WhatsApp a trop peu de volume pour un ratio (3 599 envois).</li>
+    <li><strong>Les automatisations sont mesurées par leurs ventes.</strong> La plupart des envois automatiques sont rattachés à une réservation, pas à une fiche client : la règle ne s'y applique pas. Leur rapport est mesuré par les commandes de la partie 5 seulement.</li>
+    <li><strong>Certaines cases reposent sur peu d'hôtels.</strong> Saint-Valentin : 7 hôtels. Février et Black Friday : masqués. La période couvre 22 mois, et beaucoup d'hôtels sont arrivés en 2026.</li>
+  </ul>
+  <p class="petit">Aucun hôtel, aucune campagne ni aucun client n'est nommé. Aucune donnée personnelle de client n'a été utilisée pour ce guide.</p>
+</section>
+
+<section class="chapitre plan">
+  <h2><span class="num">Partie 8</span>Votre plan de campagnes de fêtes</h2>
+  <p class="chapeau">Une page à imprimer. Une ligne par fête que vous visez cette année ; les repères sont dans les parties 2 et 4, vos propres chiffres viendront après l'envoi.</p>
+  <div class="tab-scroll">
+    <table class="grille-plan">
+      <thead><tr><th>Quelle fête</th><th>Quand envoyer</th><th>À qui</th><th>Quelle offre</th><th>Mesuré chez vous, pour 1 000 envois</th></tr></thead>
+      <tbody>
+        <tr><td>Saint-Valentin</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Pâques et ponts de mai</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Fêtes des mères et des pères</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Noël et fin d'année</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="check">
+    <h3>Avant chaque envoi</h3>
+    <ul>
+      <li>La date d'envoi est notée : vous en aurez besoin pour mesurer</li>
+      <li>L'offre vend un court séjour, avec une date de fin</li>
+      <li>Le lien mène à votre moteur de réservation, pas à l'accueil du site</li>
+      <li>La cible est choisie : anciens clients, mêmes dates l'an dernier, ou tout le fichier</li>
+      <li>La mesure est prévue 28 jours après l'envoi, avec la règle de la partie 7</li>
+      <li>Vous calculez aussi la version prudente, clics seuls</li>
+      <li>Vous vous comparez à votre résultat de l'an dernier, pas seulement à la médiane</li>
+      <li>Votre message avant l'arrivée propose quelque chose à commander</li>
+    </ul>
+  </div>
+  <div class="cta">
+    <h2><span class="num">Passer à l'action</span>Et chez vous, combien rapporte une campagne ?</h2>
+    <p>En 30 minutes, nous regardons vos envois avec vous : les réservations déjà associées à vos campagnes avec la règle de la partie 7, et quelle fête préparer en premier. Gratuit, sans engagement.</p>
+    <a href="https://app.lemcal.com/@trigger-flow/campagnes">Réserver 30 minutes</a>
+  </div>
+  <footer>TriggerFlow · Livre blanc publié en novembre 2026 · Envois de campagnes de janvier 2025 à octobre 2026, données agrégées et anonymisées, aucun hôtel nommé.</footer>
+</section>
+
+</main>
+
+</body>
+</html>

@@ -3079,7 +3079,7 @@
         },
         "holiday": {
           "title": "Choisir la fête qui ne vous laissera pas tomber",
-          "body": "Saint-Valentin, la fête la plus régulière. Noël, Pâques, fêtes des mères et des pères, ponts : le guide les compare.",
+          "body": "Saint-Valentin, la fête la plus régulière. Le guide la compare à Noël et aux autres fêtes et ponts (Pâques, fêtes des mères et des pères).",
           "unit": "pour 1 000 envois"
         },
         "month": {
@@ -3150,7 +3150,7 @@
         },
         "holidays": {
           "title": "Les fêtes qui ratent le moins",
-          "body": "Saint-Valentin en tête, et le classement de toutes les autres."
+          "body": "Saint-Valentin en tête, puis Noël et les autres fêtes et ponts."
         },
         "what": {
           "title": "Quoi envoyer",

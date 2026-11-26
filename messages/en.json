@@ -3071,7 +3071,7 @@
         },
         "holiday": {
           "title": "Pick the holiday that will not let you down",
-          "body": "Valentine's Day, the most consistent holiday. Christmas, Easter, Mother's and Father's Day, long weekends: the guide compares them.",
+          "body": "Valentine's Day, the most consistent holiday. The guide compares it with Christmas and with the other holidays and long weekends (Easter, Mother's and Father's Day).",
           "unit": "per 1,000 sends"
         },
         "month": {
@@ -3142,7 +3142,7 @@
         },
         "holidays": {
           "title": "The holidays that miss the least",
-          "body": "Valentine's Day first, and how all the others rank."
+          "body": "Valentine's Day first, then Christmas and the other holidays and long weekends."
         },
         "what": {
           "title": "What to send",
