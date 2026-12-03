@@ -1,0 +1,115 @@
+<mjml><mj-head><!-- VISIBILITY_STYLES --><mj-style>
+      /* Desktop-first : les clients qui ne supportent pas @media
+         (Outlook Web, Nouveau Outlook) gardent le comportement desktop. */
+      .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+        display: block;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        line-height: inherit;
+      }
+      .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+        display: none;
+        width: 0;
+        max-height: 0;
+        overflow: hidden;
+        line-height: 0;
+      }
+      /* Mobile : afficher mobile-only, masquer desktop-only */
+      @media only screen and (max-width:599px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+      }
+      /* Desktop explicit (pour spécificité) */
+      @media only screen and (min-width:600px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+      /* Fallback : vrais appareils mobiles (Outlook mobile peut avoir un viewport &gt;600px) */
+      @media only screen and (max-device-width:599px) {
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+    </mj-style><!--[if mso | IE]>
+      <style type="text/css">
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        table.desktop-only, table.desktop-only-outlook, table[class*="desktop-only"],
+        tr.desktop-only, tr.desktop-only-outlook, tr[class*="desktop-only"],
+        td.desktop-only, td.desktop-only-outlook, td[class*="desktop-only"] {
+          display: table !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        table.mobile-only, table.mobile-only-outlook, table[class*="mobile-only"],
+        tr.mobile-only, tr.mobile-only-outlook, tr[class*="mobile-only"],
+        td.mobile-only, td.mobile-only-outlook, td[class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      </style>
+    <![endif]--><mj-attributes><mj-all padding="0">
+            </mj-all></mj-attributes><mj-font name="Gloock" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap"></mj-font><mj-style>@media only screen and (max-width:479px){.h1 div{font-size:30px!important;line-height:36px!important;}}</mj-style><mj-preview>Un dîner sans hâte, une chambre à l'étage, un brunch tardif.</mj-preview></mj-head><mj-body background-color="#E9ECF2" width="600px"><mj-section background-color="#141C33" padding="0"><mj-column><mj-image css-class="tf-logo" src="https://api.trigger-flow.com/images/email-library/temps-forts/fetes-logo-blanc.png" alt="{{facility_name}}" align="center" width="140px" padding="30px 30px 10px 30px"></mj-image><mj-text css-class="h1" align="center" font-family="Gloock, Georgia, serif" font-size="38px" line-height="46px" color="#F4EFE6" padding="30px 50px 22px 50px"><div>Pour ceux qui n'aiment pas les réveillons.</div></mj-text><mj-text align="center" font-family="Arial, Helvetica, sans-serif" font-size="17px" line-height="30px" letter-spacing="1px" color="#8E9AC4" padding="0 50px 36px 50px"><p style="margin:0;">Pas de cotillons.<br/>Pas de piste de danse.<br/>Pas de compte à rebours.</p></mj-text><mj-image src="https://api.trigger-flow.com/images/email-library/temps-forts/fetes-reveillon-calme-600.jpg" alt="Une chambre tamisée, le bar et un plateau du matin" padding="0"></mj-image><mj-text font-family="Gloock, Georgia, serif" font-size="19px" line-height="31px" color="#F4EFE6" padding="38px 50px 26px 50px"><p style="margin:0;">Un dîner de [[Nombre de plats|cinq plats]], servi sans hâte. Une chambre à l'étage. Minuit arrive quand il veut. Le lendemain, le brunch est servi jusqu'à [[Heure de fin du brunch|14h]].</p></mj-text></mj-column></mj-section><mj-section background-color="#141C33" padding="0 50px"><mj-column background-color="#F4EFE6"><mj-text align="center" font-family="Gloock, Georgia, serif" font-size="21px" line-height="30px" color="#1B2238" padding="20px 24px"><p style="margin:0;">Dîner, nuit et brunch : [[Prix pour deux|290 €]] pour deux.</p></mj-text></mj-column></mj-section><mj-section background-color="#141C33" padding="0"><mj-column><mj-button href="{{booking_page_url}}" align="center" background-color="#8E9AC4" color="#141C33" border-radius="2px" font-family="Arial, Helvetica, sans-serif" font-size="16px" font-weight="bold" inner-padding="16px 34px" padding="30px 30px 44px 30px">Réserver mon réveillon au calme</mj-button></mj-column></mj-section><mj-section padding="0"><mj-column><mj-text align="center" font-family="Arial, Helvetica, sans-serif" font-size="12px" line-height="19px" color="#4A5068" padding="26px 36px 34px 36px"><p style="margin:0;">{{facility_name}}, {{facility_address}}, {{facility_zip_code}} {{facility_city}}<br/>Vous recevez ce message parce que vous avez déjà échangé avec nous. <a href="{{unsubscribe_link}}" style="color:#141C33;text-decoration:underline;">Se désinscrire</a></p></mj-text></mj-column></mj-section></mj-body></mjml>

@@ -223,7 +223,7 @@ test('fêtes : l’aperçu montre le logo et le nom d’un hôtel fictif, le fic
     assert.ok(preview.includes(`alt="${logo.nom}"`), code);
     for (const format of ['html', 'mjml'] as const) {
       const file = await (await fetchTemplateFile(`/api/calendrier/modele/${code}/${format}?theme=fetes`)).text();
-      assert.match(file, /fetes-logo-(ardoise|prune)\.png/, `${code} ${format}`);
+      assert.match(file, /fetes-logo-(ardoise|prune|blanc)\.png/, `${code} ${format}`);
       assert.doesNotMatch(file, /data:image\/svg/, `${code} ${format}`);
     }
   }
