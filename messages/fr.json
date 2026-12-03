@@ -1078,7 +1078,7 @@
         },
         "templateLibrary": {
           "what": "Des modèles d’e-mails prêts à envoyer, activables en un clic, avec votre logo et vos couleurs, retouchables par l’IA.",
-          "example": "Pour les fêtes, 7 modèles classiques et 3 exclusifs (chambre d’amis du quartier, liste au Père Noël, mêmes dates l’an prochain)."
+          "example": "Pour les fêtes, 12 modèles classiques et 3 exclusifs (chambre d’amis du quartier, liste au Père Noël, mêmes dates l’an prochain)."
         },
         "forms": {
           "what": "Des formulaires envoyés à vos clients ; le chiffre compte ceux actifs en même temps.",
@@ -3510,16 +3510,16 @@
   },
   "campagnesFetes": {
     "meta": {
-      "title": "Campagnes e-mail des fêtes pour hôtels : 7 modèles prêts à envoyer",
-      "description": "Sept campagnes e-mail écrites pour les hôtels, des bons cadeaux de Noël aux vœux de janvier : à copier en HTML ou MJML, ou à activer dans TriggerFlow.",
+      "title": "Campagnes e-mail des fêtes pour hôtels : 15 modèles prêts à envoyer",
+      "description": "Quinze campagnes e-mail écrites pour les hôtels, des bons cadeaux de Noël aux vœux de janvier : à copier en HTML ou MJML, ou à activer dans TriggerFlow.",
       "breadcrumbHome": "Accueil",
       "breadcrumbPage": "Campagnes e-mail des fêtes"
     },
     "hero": {
-      "title": "7 templates <nw>d'e-mails</nw>",
+      "title": "15 templates <nw>d'e-mails</nw>",
       "titleEm": "pour vos campagnes des fêtes",
       "subtitle": "Des bons cadeaux de Noël aux vœux de janvier. À copier tels quels, ou à créer aux couleurs de votre hôtel.",
-      "seeAll": "Voir les 7 templates",
+      "seeAll": "Voir les 15 templates",
       "demo": "Réserver une démo"
     },
     "sept": {

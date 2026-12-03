@@ -1,0 +1,115 @@
+<mjml><mj-head><!-- VISIBILITY_STYLES --><mj-style>
+      /* Desktop-first : les clients qui ne supportent pas @media
+         (Outlook Web, Nouveau Outlook) gardent le comportement desktop. */
+      .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+        display: block;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        line-height: inherit;
+      }
+      .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+        display: none;
+        width: 0;
+        max-height: 0;
+        overflow: hidden;
+        line-height: 0;
+      }
+      /* Mobile : afficher mobile-only, masquer desktop-only */
+      @media only screen and (max-width:599px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+      }
+      /* Desktop explicit (pour spécificité) */
+      @media only screen and (min-width:600px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+      /* Fallback : vrais appareils mobiles (Outlook mobile peut avoir un viewport &gt;600px) */
+      @media only screen and (max-device-width:599px) {
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+    </mj-style><!--[if mso | IE]>
+      <style type="text/css">
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        table.desktop-only, table.desktop-only-outlook, table[class*="desktop-only"],
+        tr.desktop-only, tr.desktop-only-outlook, tr[class*="desktop-only"],
+        td.desktop-only, td.desktop-only-outlook, td[class*="desktop-only"] {
+          display: table !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        table.mobile-only, table.mobile-only-outlook, table[class*="mobile-only"],
+        tr.mobile-only, tr.mobile-only-outlook, tr[class*="mobile-only"],
+        td.mobile-only, td.mobile-only-outlook, td[class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      </style>
+    <![endif]--><mj-attributes><mj-all padding="0">
+            </mj-all></mj-attributes><mj-font name="Bricolage Grotesque" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap"></mj-font><mj-style>@media only screen and (max-width:479px){.h1 div{font-size:30px!important;line-height:36px!important;}.calc td{font-size:16px!important;}}</mj-style><mj-preview>Seul, c'est un gros cadeau. À trois ou quatre, c'est celui dont on parle encore l'été suivant.</mj-preview></mj-head><mj-body background-color="#F6EEF0" width="600px"><mj-section background-color="#FFFFFF" padding="0"><mj-column><mj-image css-class="tf-logo" src="https://api.trigger-flow.com/images/email-library/temps-forts/fetes-logo-ardoise.png" alt="{{facility_name}}" align="center" width="150px" padding="26px 30px 22px 30px"></mj-image></mj-column></mj-section><mj-section background-color="#B8476A" padding="0"><mj-column><mj-text css-class="h1" font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="38px" line-height="44px" font-weight="800" color="#FFFFFF" padding="44px 44px 40px 44px"><div>Ils ne se l'offriraient jamais. À plusieurs, vous pouvez.</div></mj-text></mj-column></mj-section><mj-section background-color="#FFFFFF" padding="0"><mj-column><mj-text font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="17px" line-height="27px" color="#2E1A23" padding="34px 44px 30px 44px"><p style="margin:0;">Un week-end chez nous pour vos parents, votre meilleure amie ou votre parrain. Seul, c'est un gros cadeau. À trois ou quatre, c'est le cadeau dont on parle encore l'été suivant.</p></mj-text></mj-column></mj-section><mj-section background-color="#FFFFFF" padding="0"><mj-column><mj-image src="https://api.trigger-flow.com/images/email-library/temps-forts/gift-600.jpg" alt="Une chambre, un dîner et le spa de l'hôtel" padding="0"></mj-image></mj-column></mj-section><mj-section background-color="#FFFFFF" padding="30px 44px"><mj-column background-color="#3B1F2B" border-radius="8px"><mj-text font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="13px" line-height="18px" font-weight="700" letter-spacing="2px" color="#F6EEF0" padding="24px 28px 4px 28px"><p style="margin:0;text-transform:uppercase;">Le calcul</p></mj-text><mj-table css-class="calc" padding="4px 28px 20px 28px" cellpadding="0" cellspacing="0"><tr><td style="padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;font-weight:700;">Le séjour</td><td align="right" style="padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;font-weight:700;">[[Prix du séjour|360 €]]</td></tr><tr><td style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;">À deux</td><td align="right" style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;font-weight:700;">[[Part de chacun à deux|180 €]] chacun</td></tr><tr><td style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;">À trois</td><td align="right" style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;font-weight:700;">[[Part de chacun à trois|120 €]] chacun</td></tr><tr><td style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;">À quatre</td><td align="right" style="border-top:1px solid #5A3646;padding:12px 0;font-family:'Bricolage Grotesque', Arial, Helvetica, sans-serif;font-size:18px;line-height:24px;color:#F6EEF0;font-weight:700;">[[Part de chacun à quatre|90 €]] chacun</td></tr></mj-table></mj-column></mj-section><mj-section background-color="#FFFFFF" padding="0"><mj-column><mj-text font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="17px" line-height="27px" color="#2E1A23" padding="8px 44px 0 44px"><p style="margin:0;">Transférez cet e-mail à ceux qui participent. Une seule personne commande, le bon arrive par e-mail, prêt à offrir.</p></mj-text><mj-button href="[[Lien de votre boutique de bons cadeaux|{{website_url}}]]" align="left" background-color="#B8476A" color="#FFFFFF" border-radius="999px" font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="17px" font-weight="bold" inner-padding="16px 34px" padding="26px 44px 10px 44px">Offrir ce séjour</mj-button><mj-text font-family="'Bricolage Grotesque', Arial, Helvetica, sans-serif" font-size="17px" line-height="27px" color="#2E1A23" padding="22px 44px 40px 44px"><p style="margin:0;">L'équipe de {{facility_name}}</p></mj-text></mj-column></mj-section><mj-section padding="0"><mj-column><mj-text align="center" font-family="Arial, Helvetica, sans-serif" font-size="12px" line-height="19px" color="#6B5560" padding="26px 36px 34px 36px"><p style="margin:0;">{{facility_name}}, {{facility_address}}, {{facility_zip_code}} {{facility_city}}<br/>Vous recevez ce message parce que vous avez déjà échangé avec nous. <a href="{{unsubscribe_link}}" style="color:#3B1F2B;text-decoration:underline;">Se désinscrire</a></p></mj-text></mj-column></mj-section></mj-body></mjml>
