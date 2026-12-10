@@ -4,7 +4,6 @@ import {
 } from 'lucide-react';
 import { Container, CtaBand, DsButton, Eyebrow, FaqList, ProductFrame, Section, SectionHeader } from '@/components/ds';
 import { PricingReassurance } from '@/components/pricing/PricingReassurance';
-import { DataFlowScenario } from '@/components/visuals';
 import { brand } from '@/data/brand';
 import { clientLogos } from '@/data/clients';
 import { stat } from '@/data/company-stats';
@@ -41,11 +40,12 @@ export function FlowsLanding({ locale }: { locale: string }) {
               <DsButton href="/tarifs" variant="secondary">{l(c.cta.pricing)}</DsButton>
             </div>
           </div>
-          <ProductFrame label="app.trigger-flow.com/flows">
-            <div className="bg-[radial-gradient(#E4E8E7_1px,transparent_1px)] [background-size:16px_16px]">
-              <DataFlowScenario />
-            </div>
-          </ProductFrame>
+          <figure>
+            <ProductFrame label="app.trigger-flow.com/flows">
+              <Image src="/images/app/flow-builder-editor.webp" alt={l(c.hero.imageAlt)} width={1160} height={850} sizes="(min-width: 1024px) 640px, 100vw" priority className="h-auto w-full" />
+            </ProductFrame>
+            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">{l(c.hero.imageCaption)}</figcaption>
+          </figure>
         </Container>
       </section>
 

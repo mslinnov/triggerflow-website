@@ -123,7 +123,7 @@ export const eventsLanding: DedicatedLandingContent & Seo = {
       { fr: 'Participants, accompagnants, régimes et heures d’arrivée', en: 'Attendees, plus-ones, diets and arrival times' },
       { fr: 'Rooming list remplie par les participants eux-mêmes', en: 'Rooming list filled in by attendees themselves' },
     ],
-    image: { src: '/images/app/events.webp', width: 1448, height: 560, label: 'app.trigger-flow.com/commercial/evenements', alt: { fr: 'Événements TriggerFlow : séminaires, mariages et groupes avec leurs participants', en: 'TriggerFlow events: seminars, weddings and groups with their attendees' }, caption: { fr: 'Capture de l’application, compte de démonstration', en: 'App screenshot, demo account' } },
+    image: { src: '/images/app/event-wedding.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/events', alt: { fr: 'Événement TriggerFlow : un mariage avec ses 14 invités, leurs réponses et la rooming list', en: 'TriggerFlow event: a wedding with its 14 guests, their replies and the rooming list' }, caption: { fr: 'Capture de l’application, compte de démonstration', en: 'App screenshot, demo account' } },
   },
   proof: { label: { fr: 'Ils font confiance à TriggerFlow', en: 'They trust TriggerFlow' }, clients: ['AMMI Hôtels', 'Château de Courban', 'Groupe Noemys'] },
   sections: [

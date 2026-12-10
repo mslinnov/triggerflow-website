@@ -16,6 +16,8 @@ export const flowsLanding = {
     },
   },
   hero: {
+    imageAlt: { fr: 'Éditeur de flows TriggerFlow : après le départ, un e-mail de demande d’avis, une attente de 3 jours, puis une relance si le client n’a pas répondu', en: 'TriggerFlow flow editor: after check-out, a review request email, a 3-day wait, then a reminder if the guest has not replied' } as L,
+    imageCaption: { fr: 'Capture de l’application, compte de démonstration', en: 'App screenshot, demo account' } as L,
     eyebrow: { fr: 'Flows', en: 'Flows' } as L,
     title: { fr: 'Vos scénarios, exactement comme votre hôtel fonctionne.', en: 'Your scenarios, exactly the way your hotel works.' } as L,
     subtitle: {

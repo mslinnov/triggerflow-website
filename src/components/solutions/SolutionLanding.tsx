@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { Container, CtaBand, DsButton, Eyebrow, FaqList, ProductFrame, ProofStat, Section, SectionHeader, TestimonialCard, TrustStrip } from '@/components/ds';
-import { HeroScenario } from '@/components/visuals';
+import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { brand } from '@/data/brand';
 import { solutions } from '@/data/solutions';
@@ -15,6 +15,22 @@ const MODULE_TO_LANDING: Record<string, string> = {
   whatsapp: 'inbox',
   email: 'campaigns',
 };
+type HeroShot = { src: string; width: number; height: number; label: string; alt: { fr: string; en: string } };
+
+/** Une vraie capture du compte de démonstration par page segment, choisie pour sa cible. */
+const HERO_SHOTS: Record<string, HeroShot> = {
+  'hotels-independants': { src: '/images/app/dashboard-reception.webp', width: 1400, height: 866, label: 'app.trigger-flow.com/dashboard', alt: { fr: 'Tableau de bord de la réception : arrivées du jour, clients sur place et réservations en temps réel', en: 'Front desk dashboard: today’s arrivals, in-house guests and live bookings' } },
+  'groupes-hoteliers': { src: '/images/app/analytics-distribution.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/bi/distribution', alt: { fr: 'Statistiques de distribution : part du direct, panier direct contre OTA et commissions estimées', en: 'Distribution analytics: direct share, direct vs OTA basket and estimated commissions' } },
+  residences: { src: '/images/app/checkin-desk.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/checkin', alt: { fr: 'Écran Check-in : arrivées du jour et check-in en ligne faits, en cours ou en attente', en: 'Check-in screen: today’s arrivals and online check-ins done, in progress or pending' } },
+  campings: { src: '/images/app/flow-builder.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/flows', alt: { fr: 'Éditeur de flows : après le départ, une demande d’avis puis une relance si le client n’a pas répondu', en: 'Flow editor: after check-out, a review request then a reminder if the guest has not replied' } },
+  'hotels-luxe': { src: '/images/app/crm-guest.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/cardex', alt: { fr: 'Fiche client : coordonnées et tous les séjours de la cliente, avec leurs montants', en: 'Guest profile: contact details and every stay with its amount' } },
+  'automatiser-communication': { src: '/images/app/flow-builder.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/flows', alt: { fr: 'Éditeur de flows : après le départ, une demande d’avis puis une relance si le client n’a pas répondu', en: 'Flow editor: after check-out, a review request then a reminder if the guest has not replied' } },
+  'augmenter-avis': { src: '/images/app/reviews.webp', width: 1400, height: 866, label: 'app.trigger-flow.com/reviews', alt: { fr: 'Avis TriggerFlow : notes par plateforme et réponses', en: 'TriggerFlow reviews: ratings per platform and replies' } },
+  'booster-upsell': { src: '/images/app/upsell-stats.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/products/statistics', alt: { fr: 'Statistiques de ventes : chiffre d’affaires, nombre de ventes et panier moyen sur 30 jours', en: 'Sales statistics: revenue, number of sales and average basket over 30 days' } },
+  'fideliser-clients': { src: '/images/app/loyalty-program.webp', width: 1545, height: 784, label: 'app.trigger-flow.com/loyalty', alt: { fr: 'Programme de fidélité : niveaux, points et aperçu de l’espace client', en: 'Loyalty program: tiers, points and guest space preview' } },
+  'maisons-hotes': { src: '/images/app/campaign-editor.webp', width: 1388, height: 866, label: 'app.trigger-flow.com/email-templates', alt: { fr: 'Éditeur d’e-mail : une offre week-end pour les anciens clients', en: 'Email editor: a weekend offer for past guests' } },
+};
+const HERO_FALLBACK = HERO_SHOTS['hotels-independants'];
 const landingHref = (slug: string) => `/produit/${MODULE_TO_LANDING[slug] ?? slug}`;
 const landingName = (slug: string, lang: 'fr' | 'en') => productLandings[MODULE_TO_LANDING[slug] ?? slug]?.name[lang] ?? slug;
 
@@ -25,6 +41,7 @@ export async function SolutionLanding({ slug, locale }: { slug: string; locale: 
   const lang = locale === 'en' ? 'en' : 'fr';
   const t = await getTranslations({ locale, namespace: 'solutionLanding' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
+  const hero = HERO_SHOTS[slug] ?? HERO_FALLBACK;
 
   return (
     <>
@@ -40,7 +57,12 @@ export async function SolutionLanding({ slug, locale }: { slug: string; locale: 
             </div>
             <TrustStrip className="mt-7" />
           </div>
-          <ProductFrame className="mx-auto mt-14 max-w-[1080px]"><HeroScenario /></ProductFrame>
+          <figure className="mx-auto mt-14 max-w-[1080px]">
+            <ProductFrame label={hero.label}>
+              <Image src={hero.src} alt={hero.alt[lang]} width={hero.width} height={hero.height} sizes="(min-width: 1120px) 1080px, 100vw" priority className="h-auto w-full" />
+            </ProductFrame>
+            <figcaption className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">{lang === 'en' ? 'App screenshot, demo account' : 'Capture de l’application, compte de démonstration'}</figcaption>
+          </figure>
         </Container>
       </section>
 

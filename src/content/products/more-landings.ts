@@ -36,7 +36,7 @@ export const crmLanding: Landing = {
   sections: [
     {
       type: 'cards', tone: 'white', cols: 4,
-      image: { src: '/images/homepage/crm-client-card.webp', width: 1600, height: 913, label: 'app.trigger-flow.com/cardex', alt: { fr: 'Fiche client : résumé IA, préférences et historique des échanges', en: 'Guest profile: AI summary, preferences and message history' } },
+      image: { src: '/images/app/crm-guest.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/cardex', alt: { fr: 'Fiche client TriggerFlow : coordonnées et tous les séjours de la cliente, avec leurs montants', en: 'TriggerFlow guest profile: contact details and every stay with its amount' }, caption: demoCaption },
       eyebrow: { fr: 'La fiche client', en: 'The guest profile' },
       title: { fr: 'Tout le client,', en: 'The whole guest,' }, titleMuted: { fr: 'sur un seul écran.', en: 'on one screen.' },
       items: [
@@ -64,7 +64,7 @@ export const crmLanding: Landing = {
     },
     {
       type: 'band',
-      image: { src: '/images/app/segments.webp', width: 1600, height: 921, label: 'app.trigger-flow.com/segments', alt: { fr: 'Choix des filtres d’un segment : coordonnées, historique, dépenses, réservations', en: 'Segment filter picker: contact details, history, spend, bookings' } },
+      image: { src: '/images/app/segment-builder.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/segments', alt: { fr: 'Segment « Fidèles à relancer cet hiver » : trois filtres combinés et 566 clients trouvés', en: '“Loyal guests to win back this winter” segment: three combined filters and 566 guests found' } },
       eyebrow: { fr: 'Segments', en: 'Segments' },
       title: { fr: 'Plus de 50 filtres, combinables à l’infini.', en: '50+ filters, endlessly combinable.' },
       items: [
@@ -531,7 +531,7 @@ export const analyticsLanding: Landing = {
   sections: [
     {
       type: 'cards', tone: 'white', cols: 3,
-      image: { src: '/images/homepage/analytics-dashboard.webp', width: 1600, height: 999, label: 'app.trigger-flow.com/bi', alt: { fr: 'Statistiques : occupation, prix moyen, RevPAR et calendrier des 90 prochains jours', en: 'Analytics: occupancy, ADR, RevPAR and the next 90 days calendar' } },
+      image: { src: '/images/app/analytics-distribution.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/bi/distribution', alt: { fr: 'Statistiques de distribution : part du direct, panier direct contre OTA, commissions estimées et répartition des canaux', en: 'Distribution analytics: direct share, direct vs OTA basket, estimated commissions and channel mix' } },
       eyebrow: { fr: 'Six tableaux prêts', en: 'Six ready-made views' },
       title: { fr: 'Tout ce qu’un directeur regarde,', en: 'Everything a GM looks at,' }, titleMuted: { fr: 'au même endroit.', en: 'in one place.' },
       items: [

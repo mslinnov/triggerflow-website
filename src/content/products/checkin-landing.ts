@@ -28,7 +28,7 @@ export const checkinLanding: DedicatedLandingContent & { seo: { title: { fr: str
       { fr: 'Les données de la fiche de police écrites dans votre PMS', en: 'Registration card data written to your PMS' },
       { fr: 'Sur le téléphone du client ou sur une borne à la réception', en: 'On the guest’s phone or on a kiosk at the desk' },
     ],
-    image: { src: '/images/app/checkin.webp', width: 1400, height: 866, label: 'app.trigger-flow.com/checkin', alt: { fr: 'Écran Check-in TriggerFlow : arrivées du jour, check-in faits, en cours et en attente', en: 'TriggerFlow check-in screen: today’s arrivals, check-ins done, in progress and pending' }, caption: { fr: 'Capture de l’application, compte de démonstration', en: 'App screenshot, demo account' } },
+    image: { src: '/images/app/checkin-desk.webp', width: 1400, height: 850, label: 'app.trigger-flow.com/checkin', alt: { fr: 'Écran Check-in TriggerFlow : 9 arrivées du jour, 5 check-in faits, 2 en cours, 2 en attente', en: 'TriggerFlow check-in screen: 9 arrivals today, 5 check-ins done, 2 in progress, 2 pending' }, caption: { fr: 'Capture de l’application, compte de démonstration', en: 'App screenshot, demo account' } },
   },
   proof: {
     label: { fr: 'Ils font confiance à TriggerFlow', en: 'They trust TriggerFlow' },
