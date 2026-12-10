@@ -122,7 +122,7 @@ export const campaignsLanding: Landing = {
       { fr: 'Un éditeur d’emails par glisser-déposer, avec l’IA', en: 'A drag-and-drop email editor, with AI' },
       { fr: 'Le chiffre d’affaires attribué à chaque envoi', en: 'Revenue attributed to every send' },
     ],
-    image: { src: '/images/assets/campaigns.webp', width: 1430, height: 864, label: 'app.trigger-flow.com/campagnes', alt: { fr: 'Éditeur d’email d’une campagne TriggerFlow, par glisser-déposer', en: 'TriggerFlow campaign email editor, drag and drop' } },
+    image: { src: '/images/app/campaign-editor.webp', width: 1388, height: 866, label: 'app.trigger-flow.com/email-templates', alt: { fr: 'Éditeur d’e-mail TriggerFlow : campagne « Un week-end rien que pour vous » pour les anciens clients de l’hôtel', en: 'TriggerFlow email editor: “A weekend just for you” campaign for the hotel’s past guests' }, caption: demoCaption },
   },
   proof: { label: { fr: 'Ils font confiance à TriggerFlow', en: 'They trust TriggerFlow' }, clients: ['Urban Bivouac', 'Hôtel Causse Comtal', 'Groupe Noemys'], stat: { key: 'messages', label: { fr: 'messages envoyés par nos hôtels clients', en: 'messages sent by our client hotels' } } },
   sections: [
@@ -294,7 +294,7 @@ export const voiceLanding: Landing = {
       { fr: 'Le client reconnu, avec sa réservation', en: 'The guest recognised, with their booking' },
       { fr: 'Messages vocaux transcrits et traduits', en: 'Voicemails transcribed and translated' },
     ],
-    image: { src: '/images/app/calls.webp', width: 1448, height: 820, label: 'app.trigger-flow.com/appels', alt: { fr: 'Appels TriggerFlow : appels à rappeler, durée, message vocal', en: 'TriggerFlow calls: calls to return, duration, voicemail' }, caption: demoCaption },
+    image: { src: '/images/app/calls-callbacks.webp', width: 1448, height: 840, label: 'app.trigger-flow.com/calls', alt: { fr: 'Appels TriggerFlow : appels à rappeler avec messages vocaux transcrits et traduits en français', en: 'TriggerFlow calls: calls to return with voicemails transcribed and translated' }, caption: demoCaption },
   },
   proof: { label: { fr: 'Ils font confiance à TriggerFlow', en: 'They trust TriggerFlow' }, clients: ['AMMI Hôtels', 'Urban Bivouac', 'Edgar Hôtel & Spa'] },
   sections: [
@@ -558,7 +558,7 @@ export const analyticsLanding: Landing = {
     },
     {
       type: 'band',
-      image: { src: '/images/homepage/personas-dashboard.webp', width: 1600, height: 999, label: 'app.trigger-flow.com', alt: { fr: 'Tableau de bord : arrivées du jour, clients sur place, formulaires et réservations', en: 'Dashboard: today’s arrivals, in-house guests, forms and bookings' } },
+      image: { src: '/images/app/dashboard-reception.webp', width: 1400, height: 866, label: 'app.trigger-flow.com/dashboard', alt: { fr: 'Tableau de bord de la réception : arrivées du jour, clients sur place, messages envoyés et réservations en temps réel', en: 'Front desk dashboard: today’s arrivals, in-house guests, messages sent and live bookings' }, caption: demoCaption },
       eyebrow: { fr: 'Votre tableau de bord', en: 'Your dashboard' },
       title: { fr: 'Un écran d’accueil fait pour chaque poste.', en: 'A home screen built for every role.' },
       items: [

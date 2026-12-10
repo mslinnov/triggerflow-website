@@ -222,7 +222,7 @@ export function UpsellLanding({ locale }: { locale: string }) {
         <Container>
           <SectionHeader eyebrow={l(c.dashboard.eyebrow)} title={l(c.dashboard.title)} subtitle={l(c.dashboard.subtitle)} align="left" />
           <ProductFrame label="app.trigger-flow.com/ventes/statistiques" className="mt-10">
-            <Image src="/images/homepage/upsell-offer.webp" alt={l(c.dashboard.alt)} width={1600} height={999} sizes="(min-width: 1200px) 1200px, 100vw" className="h-auto w-full" />
+            <Image src="/images/app/upsell-stats.webp" alt={l(c.dashboard.alt)} width={1400} height={850} sizes="(min-width: 1200px) 1200px, 100vw" className="h-auto w-full" />
           </ProductFrame>
           <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">{l(c.dashboard.caption)}</p>
         </Container>
