@@ -138,7 +138,7 @@ export const upsellLanding = {
       { title: { fr: 'PMS et paiement', en: 'PMS and payment' }, text: { fr: 'Votre PMS et votre prestataire de paiement sont connectés, les commandes arrivent à l’équipe.', en: 'Your PMS and payment provider are connected; orders reach the team.' } },
     ],
     pricingLabel: { fr: 'Tarif', en: 'Pricing' } as L,
-    pricing: { fr: 'Inclus dans Two Way et All Inclusive, ou comme module au choix avec One Way.', en: 'Included in Two Way and All Inclusive, or as your module of choice with One Way.' } as L,
+    pricing: { fr: 'Inclus dans Conversion et Illimités, ou comme module au choix avec Communication.', en: 'Included in Conversion and Unlimited, or as your module of choice with Communication.' } as L,
     pricingCta: { fr: 'Voir les tarifs', en: 'See pricing' } as L,
   },
   faqTitle: { fr: 'Vos questions sur l’upsell.', en: 'Your questions about upselling.' } as L,

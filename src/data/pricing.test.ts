@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PLANS, getPricingPhase, getDisplayPlans, getDisplayAddons, getEntryPrice, getAddonPricingPhase } from './pricing';
 
-test('la grille One Way / Two Way / All Inclusive est en vigueur depuis le 8 novembre 2026', () => {
+test('la grille Communication / Conversion / Illimités est en vigueur depuis le 8 novembre 2026', () => {
   assert.equal(getPricingPhase(new Date('2026-11-07T23:59:59+01:00')), 'announce');
   assert.equal(getPricingPhase(new Date('2026-11-08T00:00:00+01:00')), 'new');
   assert.equal(getPricingPhase(new Date('2027-06-01T10:00:00+02:00')), 'new');

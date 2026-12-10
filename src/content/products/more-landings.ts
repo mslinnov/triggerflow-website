@@ -348,7 +348,7 @@ export const voiceLanding: Landing = {
       { label: { fr: 'Message vocal', en: 'Voicemail' }, other: { fr: 'À écouter, dans sa langue', en: 'To listen to, in their language' }, us: { fr: 'Transcrit et traduit', en: 'Transcribed and translated' } },
     ],
   },
-  pricing: { fr: 'Module Appel réception : à partir de 39 € par mois, selon le volume. Inclus dans All Inclusive.', en: 'Front desk call module: from €39 per month, depending on volume. Included in All Inclusive.' },
+  pricing: { fr: 'Module Appel réception : à partir de 39 € par mois, selon le volume. Inclus dans Illimités.', en: 'Front desk call module: from €39 per month, depending on volume. Included in Unlimited.' },
   faqTitle: { fr: 'Vos questions sur l’appel réception.', en: 'Your questions about front desk calls.' },
   faq: [
     { q: { fr: 'Le client paie-t-il l’appel ?', en: 'Does the guest pay for the call?' }, a: { fr: 'Non. L’appel passe par internet depuis le navigateur de son téléphone, même depuis l’étranger.', en: 'No. The call goes over the internet from their phone’s browser, even from abroad.' } },
@@ -495,7 +495,7 @@ export const keysLanding: Landing = {
       { label: { fr: 'Aide', en: 'Help' }, other: { fr: 'Un numéro sur un papier', en: 'A number on paper' }, us: { fr: 'Appel gratuit à la réception', en: 'Free call to the front desk' } },
     ],
   },
-  pricing: { fr: 'Module au choix dans vos formules, inclus dans All Inclusive.', en: 'A module of your choice in your plan, included in All Inclusive.' },
+  pricing: { fr: 'Module au choix dans vos formules, inclus dans Illimités.', en: 'A module of your choice in your plan, included in Unlimited.' },
   faqTitle: { fr: 'Vos questions sur les clés digitales.', en: 'Your questions about digital keys.' },
   faq: [
     { q: { fr: 'Quelles serrures sont compatibles ?', en: 'Which locks are compatible?' }, a: { fr: 'Igloohome et Sesame. Contactez-nous pour une autre marque.', en: 'Igloohome and Sesame. Contact us for another brand.' } },

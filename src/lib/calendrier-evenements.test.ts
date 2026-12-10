@@ -5,6 +5,8 @@ import { MJML_THEMES } from '../data/calendrier-marketing';
 import { POST } from '../app/api/calendrier/evenements/route';
 import {
   calendarEventsUrl,
+  FETES_EVENTS_ENABLED,
+  FETES_PAGE,
   EVENTS_LIMIT,
   isBotUserAgent,
   MAX_BODY_BYTES,
@@ -24,6 +26,7 @@ test('événement : ramené au contrat de l’app, champs absents à null, UTM b
       ...copy,
       utm_source: ' flyer ',
       utm_medium: 'x'.repeat(150),
+      utm_content: ' lien-1 ',
       occurred_at: '2026-11-02T09:30:00+01:00',
       ip: '1.2.3.4',
       user_agent: 'Mozilla',
@@ -38,6 +41,7 @@ test('événement : ramené au contrat de l’app, champs absents à null, UTM b
       utm_source: 'flyer',
       utm_medium: 'x'.repeat(100),
       utm_campaign: null,
+      utm_content: 'lien-1',
       occurred_at: '2026-11-02T08:30:00.000Z',
     },
   );
@@ -51,6 +55,7 @@ test('événement : ramené au contrat de l’app, champs absents à null, UTM b
     utm_source: null,
     utm_medium: null,
     utm_campaign: null,
+    utm_content: null,
   });
 });
 
@@ -183,7 +188,7 @@ test('route : lot filtré relayé à l’app avec le jeton, sans IP ni user agen
   const sent = relayed[0].body as { events: Record<string, unknown>[] };
   assert.deepEqual(sent.events.map((e) => e.type), ['copy', 'page_view']);
   for (const event of sent.events) {
-    assert.deepEqual(Object.keys(event).sort(), ['format', 'temps_fort', 'theme', 'type', 'utm_campaign', 'utm_medium', 'utm_source', 'visit_id']);
+    assert.deepEqual(Object.keys(event).sort(), ['format', 'temps_fort', 'theme', 'type', 'utm_campaign', 'utm_content', 'utm_medium', 'utm_source', 'visit_id']);
   }
   // L'app saturée (429) ou en panne : le visiteur n'en sait rien.
   appStatus = 429;
@@ -231,4 +236,49 @@ test('route : limite par IP visiteur, les autres visiteurs passent', async () =>
   assert.equal(relayed.length, EVENTS_LIMIT.limit);
   await POST(request({ events: [copy] }, { ip: '198.51.100.8' }));
   assert.equal(relayed.length, EVENTS_LIMIT.limit + 1);
+});
+
+// Landing des fêtes : contrat de l'app (theme « fetes », codes des fêtes, page), filtré par FETES_EVENTS_ENABLED.
+const feteCopy = { type: 'copy', visit_id: VISIT, temps_fort: 'christmas_gift_voucher', theme: 'fetes', format: 'html', page: FETES_PAGE };
+
+test('fêtes : interrupteur ouvert par défaut (app livrée), écartées s’il est recoupé', () => {
+  assert.equal(FETES_EVENTS_ENABLED, true);
+  assert.deepEqual(parseCalendarEventsBody({ events: [feteCopy, copy] }).map((e) => e.temps_fort), ['christmas_gift_voucher', 'valentines_day']);
+  assert.equal(sanitizeCalendarEvent(feteCopy, { fetes: false }), null);
+  assert.equal(sanitizeCalendarEvent({ type: 'see_all', visit_id: VISIT, page: FETES_PAGE }, { fetes: false }), null);
+  assert.equal(sanitizeCalendarEvent({ type: 'page_view', visit_id: VISIT, page: FETES_PAGE }, { fetes: false }), null);
+});
+
+test('fêtes : interrupteur ouvert, payload du contrat (theme fetes, code de fête, page)', () => {
+  assert.deepEqual(sanitizeCalendarEvent(feteCopy, { fetes: true }), {
+    type: 'copy',
+    visit_id: VISIT,
+    temps_fort: 'christmas_gift_voucher',
+    theme: 'fetes',
+    format: 'html',
+    utm_source: null,
+    utm_medium: null,
+    utm_campaign: null,
+    utm_content: null,
+    page: FETES_PAGE,
+  });
+  assert.equal(sanitizeCalendarEvent({ type: 'page_view', visit_id: VISIT, page: FETES_PAGE }, { fetes: true })?.page, FETES_PAGE);
+  // Codes et thème des fêtes réservés à la page des fêtes ; page inconnue toujours écartée.
+  assert.equal(sanitizeCalendarEvent({ ...feteCopy, page: undefined }, { fetes: true }), null);
+  assert.equal(sanitizeCalendarEvent({ ...feteCopy, page: 'ailleurs' }, { fetes: true }), null);
+  assert.equal(sanitizeCalendarEvent({ ...feteCopy, temps_fort: 'inconnu' }, { fetes: true }), null);
+  // Les 3 modèles exclusifs à la page partent avec leur code (connus du catalogue de l'app), jamais hors de la page.
+  for (const code of ['holidays_family_room', 'holidays_next_year', 'christmas_wishlist']) {
+    assert.equal(sanitizeCalendarEvent({ ...feteCopy, temps_fort: code }, { fetes: true })?.temps_fort, code);
+    assert.equal(sanitizeCalendarEvent({ ...feteCopy, temps_fort: code, theme: 'moderne', page: undefined }, { fetes: true }), null);
+  }
+  // see_all et card_click (contrat de l'app) : seulement sur la page des fêtes.
+  const seeAll = { type: 'see_all', visit_id: VISIT, page: FETES_PAGE };
+  assert.equal(sanitizeCalendarEvent(seeAll, { fetes: false }), null);
+  assert.equal(sanitizeCalendarEvent(seeAll, { fetes: true })?.type, 'see_all');
+  assert.equal(sanitizeCalendarEvent({ ...seeAll, type: 'card_click', temps_fort: 'new_year_wishes_offer' }, { fetes: true })?.temps_fort, 'new_year_wishes_offer');
+  assert.equal(sanitizeCalendarEvent({ ...seeAll, page: undefined }, { fetes: true }), null);
+  assert.equal(sanitizeCalendarEvent({ ...seeAll, type: 'card_click', page: undefined }, { fetes: true }), null);
+  // Le calendrier marketing ne change pas : pas de champ page.
+  assert.equal('page' in (sanitizeCalendarEvent(copy, { fetes: true }) ?? {}), false);
 });

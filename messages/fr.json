@@ -638,7 +638,7 @@
         "features": "10 flows, 15000 emails, Formulaires, Ventes"
       },
       "allInclusive": {
-        "name": "All Inclusive",
+        "name": "Illimités",
         "description": "Tous les modules inclus, sans limites",
         "features": "Illimité, Tous les modules inclus"
       }
@@ -884,7 +884,9 @@
       "terms": "CGV",
       "termsOfUse": "CGU",
       "privacy": "Politique de confidentialité",
-      "dpa": "Accord de sous-traitance (DPA)"
+      "dpa": "Accord de sous-traitance (DPA)",
+      "appPrivacy": "Confidentialité de l'application mobile",
+      "accountDeletion": "Suppression de compte"
     },
     "newsletter": {
       "title": "Newsletter",
@@ -927,7 +929,7 @@
         ]
       },
       "communication": {
-        "name": "One Way",
+        "name": "Communication",
         "description": "Le CRM au complet pour parler à vos clients au bon moment.",
         "includes": [
           "CRM et fiches clients",
@@ -939,11 +941,11 @@
         ]
       },
       "conversion": {
-        "name": "Two Way",
+        "name": "Conversion",
         "badge": "Le plus populaire",
         "description": "Vos clients vous répondent, réservent et achètent.",
         "includes": [
-          "Tout One Way",
+          "Tout le plan Communication",
           "Interactions clients (conditions sur les réponses, clics, achats)",
           "Formulaires",
           "Upsell",
@@ -951,10 +953,10 @@
         ]
       },
       "allInclusive": {
-        "name": "All Inclusive",
+        "name": "Illimités",
         "description": "Toute la plateforme, sans choisir.",
         "includes": [
-          "Tout Two Way",
+          "Tout le plan Conversion",
           "Tous les modules inclus",
           "Avis, Guest App, Fidélité, Paiements, Agent IA",
           "Téléphonie, Ménage et B2B",
@@ -1052,7 +1054,7 @@
       "features": {
         "segments": "Segments clients",
         "flows": "Flows (automatisations)",
-        "emails": "E-mails/mois",
+        "emails": "E-mails compris par mois",
         "sms": "SMS (À partir de 0,06€/sms)",
         "stats": "Statistiques et analyses",
         "hub": "Messagerie unifiée",
@@ -1079,8 +1081,8 @@
         "salesCatalog": "Proposez des services et produits additionnels à vos clients (spa, restaurant, surclassement...).",
         "stats": "Tableaux de bord BI hôteliers : taux d'occupation, RevPAR, ADR, taux d'ouverture, conversions et revenus générés.",
         "groupPortal": "Interface dédiée pour gérer plusieurs établissements depuis un seul compte avec vue consolidée.",
-        "addonsIncluded": "Le plan All Inclusive inclut tous les modules complémentaires (Avis, Agent IA, Paiements, Fidélité, Guest App) sans surcoût.",
-        "modulesIncluded": "Choisissez vos modules parmi le catalogue (Avis, Paiements, Fidélité, Guest App, Appel réception…). All Inclusive les inclut tous.",
+        "addonsIncluded": "Le plan Illimités inclut tous les modules complémentaires (Avis, Agent IA, Paiements, Fidélité, Guest App) sans surcoût.",
+        "modulesIncluded": "Choisissez vos modules parmi le catalogue (Avis, Paiements, Fidélité, Guest App, Appel réception…). Illimités les inclut tous.",
         "upsell": "Proposez des extras avant et pendant le séjour (petit-déjeuner, surclassement, spa…), payés en ligne et inscrits dans le PMS."
       },
       "eyebrow": "Comparatif",
@@ -1117,7 +1119,7 @@
         },
         "modules": {
           "question": "Comment fonctionnent les modules au choix ?",
-          "answer": "One Way inclut 1 module au choix, Two Way inclut les formulaires, l'upsell et 2 modules au choix, All Inclusive inclut tous les modules. Vous pouvez changer de module ou en ajouter à tout moment."
+          "answer": "Communication inclut 1 module au choix, Conversion inclut les formulaires, l'upsell et 2 modules au choix, Illimités inclut tous les modules. Vous pouvez changer de module ou en ajouter à tout moment."
         },
         "connections": {
           "question": "Les connexions à mes outils sont-elles payantes ?",
@@ -3012,6 +3014,200 @@
       "copyright": "© {year} TriggerFlow. Tous droits réservés."
     }
   },
+  "lpCrmHotelier": {
+    "metadata": {
+      "title": "CRM hôtelier connecté à votre PMS",
+      "description": "Le CRM hôtelier connecté à votre PMS : plus de réservations en direct, plus de ventes par séjour et plus d'avis positifs, sans ressaisie. Plan gratuit pour démarrer."
+    },
+    "header": {
+      "pricing": "Tarifs",
+      "callback": "Être rappelé",
+      "demo": "Demander une démo"
+    },
+    "hero": {
+      "line1": "Le CRM hôtelier",
+      "line2": "connecté",
+      "line3": "à",
+      "line4": "votre PMS.",
+      "sub": "Chaque réservation de votre PMS complète la fiche du client, et TriggerFlow lui envoie le bon message au bon moment.",
+      "demo": "Demander une démo",
+      "callback": "Être rappelé"
+    },
+    "story": {
+      "rail": [
+        "Réservation",
+        "Avant l’arrivée",
+        "Paiement",
+        "Avis",
+        "Retour"
+      ],
+      "railLabel": "Étapes du séjour",
+      "pms": {
+        "title": "Branché sur votre PMS, pas à côté",
+        "text": "Clients, réservations, dates de séjour, montants : tout remonte seul de votre PMS.",
+        "figureLabel": "PMS compatibles"
+      },
+      "sales": {
+        "title": "Entre la réservation et l’arrivée, votre hôtel vend sans vous",
+        "text": "Quelques jours avant l’arrivée, le client reçoit les options de votre hôtel et les paie en ligne.",
+        "figureLabel": "des offres envoyées 3 à 7 jours avant l’arrivée sont achetées (36 708 offres étudiées)"
+      },
+      "payment": {
+        "title": "Sophie dit oui. C’est payé.",
+        "text": "72 € de plus sur le séjour.",
+        "badge": "Payé"
+      },
+      "review": {
+        "title": "Plus d’avis positifs, moins de mauvaises surprises",
+        "text": "Après le départ, chaque client reçoit une courte enquête."
+      },
+      "return": {
+        "title": "Vos anciens clients reviennent réserver chez vous, pas sur Booking",
+        "text": "TriggerFlow repère les clients à relancer à partir de leurs séjours passés, puis leur écrit avec un lien vers votre moteur de réservation.",
+        "short": "TriggerFlow repère les clients à relancer, puis leur écrit avec un lien vers votre moteur de réservation.",
+        "figureLabel": "des messages WhatsApp envoyés par TriggerFlow sont lus"
+      },
+      "middle": {
+        "title": "Voyez ces scénarios sur les données de votre hôtel",
+        "text": "Une démo à partir de votre PMS."
+      },
+      "message": {
+        "title": "Le bon message, trois jours avant.",
+        "when": "J-3",
+        "time": "10:00",
+        "from": "Votre hôtel",
+        "subject": "Sophie, votre séjour approche",
+        "body": "Votre chambre vous attend vendredi. Envie du petit-déjeuner en chambre pour vos deux matins ?",
+        "greeting": "Bonjour Sophie,",
+        "short": [
+          "Votre chambre vous attend vendredi.",
+          "Envie du petit-déjeuner en chambre ?"
+        ],
+        "offer": "Petit-déjeuner en chambre",
+        "price": "72 €",
+        "button": "Ajouter à mon séjour"
+      },
+      "offers": [
+        "Surclassement",
+        "Parking",
+        "Petit-déjeuner"
+      ],
+      "chosen": "Petit-déjeuner en chambre, 72 €",
+      "capture": {
+        "alt": "La fiche d’un client dans TriggerFlow : son arrivée, le SMS de bienvenue et les e-mails reçus avant",
+        "caption": "La fiche client dans TriggerFlow, sur un compte de démonstration."
+      },
+      "captureMobile": {
+        "alt": "Le SMS de bienvenue envoyé le jour de l’arrivée, tel qu’il apparaît dans la fiche client de TriggerFlow",
+        "caption": "Dans la fiche, chaque message envoyé, à son heure. Compte de démonstration."
+      },
+      "card": {
+        "kind": "Réservation",
+        "sophieStay": "2 nuits · en couple",
+        "stays": [
+          "1 nuit · affaires",
+          "3 nuits · en famille",
+          "2 nuits · en couple",
+          "4 nuits · en famille",
+          "1 nuit · seul",
+          "2 nuits · affaires"
+        ]
+      }
+    },
+    "pms": {
+      "gridLabel": "{pmsCompatibles} PMS compatibles, dont",
+      "footnote": "Et d'autres en cours d'intégration. Pour vos autres outils : Zapier et n8n. Votre PMS n'est pas dans la liste ? Dites-le-nous pendant la démo."
+    },
+    "testimonials": {
+      "title": "Des hôtels indépendants aux groupes"
+    },
+    "plans": {
+      "sectionTitle": "Commencez gratuitement, passez à la suite quand vous êtes prêt",
+      "popularLabel": "Le plus choisi",
+      "perMonthLabel": "mois",
+      "notes": [
+        "Sans engagement, préavis de 30 jours.",
+        "14 jours d'essai sur les plans payants."
+      ],
+      "ctaLabel": "Demander une démo"
+    },
+    "faq": {
+      "sectionTitle": "Les questions des hôteliers avant de démarrer",
+      "items": [
+        {
+          "question": "J'ai déjà un PMS, pourquoi un CRM ?",
+          "answer": "Votre PMS gère les réservations, les chambres et la facturation. TriggerFlow se sert de ces données pour parler à vos clients : messages avant, pendant et après le séjour, offres, enquêtes, campagnes de retour. Vous gardez votre PMS, TriggerFlow s'y connecte."
+        },
+        {
+          "question": "Mon PMS est-il compatible ?",
+          "answer": "TriggerFlow est compatible avec {pmsCompatibles} PMS, dont {pmsList}, et d'autres sont en cours d'intégration. Si le vôtre n'y figure pas, dites-le-nous pendant la démo."
+        },
+        {
+          "question": "Combien de temps pour démarrer ?",
+          "answer": "TriggerFlow vous est livré clé en main : notre équipe branche votre PMS et configure avec vous vos premiers scénarios."
+        },
+        {
+          "question": "Combien ça coûte ?",
+          "answer": "Le plan Découverte est gratuit. Les plans payants commencent à {entryPrice} € par mois, sans engagement, avec 14 jours d'essai."
+        },
+        {
+          "question": "Faut-il des compétences techniques ?",
+          "answer": "Non. Les scénarios se créent et se modifient depuis l'interface, sans code. Textes, délais et conditions se changent en quelques clics."
+        },
+        {
+          "question": "Et le RGPD ?",
+          "answer": "TriggerFlow est conforme au RGPD. Chaque message marketing porte un lien de désinscription, pris en compte automatiquement pour les envois suivants."
+        },
+        {
+          "question": "J'ai plusieurs hôtels, est-ce adapté ?",
+          "answer": "Oui. Un groupe gère tous ses établissements depuis un seul compte, avec une vue consolidée. Le groupe Noemys utilise TriggerFlow sur ses 15 établissements."
+        },
+        {
+          "question": "Qui m'accompagne ?",
+          "answer": "Notre équipe, basée à Toulouse, vous accompagne à la mise en place puis au quotidien. Le support répond 7j/7."
+        }
+      ]
+    },
+    "final": {
+      "title": "Voyez ce que TriggerFlow ferait pour votre hôtel",
+      "subtitle": "Une démo à partir de votre situation : votre PMS, vos séjours, vos priorités. Vous préférez qu'on vous appelle ? Laissez votre numéro.",
+      "ctaLabel": "Demander une démo",
+      "benefits": [
+        "Plan gratuit pour démarrer",
+        "Livré clé en main",
+        "Support 7j/7",
+        "Équipe basée à Toulouse"
+      ],
+      "callback": {
+        "title": "Être rappelé",
+        "subtitle": "Un conseiller vous appelle au moment qui vous arrange.",
+        "slots": [
+          "Dès que possible",
+          "Le matin",
+          "L'après-midi"
+        ],
+        "labels": {
+          "firstName": "Prénom",
+          "hotelName": "Hôtel",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "slot": "Quand vous appeler ?",
+          "submit": "Être rappelé",
+          "successTitle": "C'est noté.",
+          "successBody": "Nous vous appelons au créneau choisi.",
+          "error": "L'envoi a échoué. Réessayez, ou réservez directement une démo.",
+          "invalidPhone": "Ce numéro ne semble pas valide. Vérifiez-le, avec l'indicatif s'il n'est pas français.",
+          "privacy": "Vos coordonnées servent à vous rappeler au sujet de TriggerFlow. Aucune revente à des tiers.",
+          "privacyLink": "Politique de confidentialité"
+        }
+      }
+    },
+    "footer": {
+      "legal": "Mentions légales",
+      "privacy": "Politique de confidentialité",
+      "terms": "CGV"
+    }
+  },
   "equiphotel": {
     "meta": {
       "title": "Equip'Hotel 2026 : TriggerFlow au stand H006, Pavillon 7.3",
@@ -3254,7 +3450,8 @@
       "title": "Envoyez ces e-mails sans y penser",
       "subtitle": "TriggerFlow cible les bons clients dans votre PMS, programme chaque envoi à votre charte et relance ceux qui n'ont pas cliqué.",
       "demo": "Demander une démo",
-      "login": "Déjà client : se connecter"
+      "login": "Déjà client : se connecter",
+      "fetes": "Pour les fêtes : les 7 campagnes de Noël à janvier, prêtes à envoyer"
     },
     "activatePage": {
       "metaTitle": "{title} : modèle d'e-mail pour hôtel",
@@ -3688,6 +3885,8 @@
         "legalNotice": "Mentions légales",
         "terms": "CGV",
         "termsOfUse": "CGU",
+        "appPrivacy": "Confidentialité de l'app mobile",
+        "accountDeletion": "Suppression de compte",
         "cookies": "Gérer mes cookies",
         "security": "Sécurité",
         "sync": "Synchronisation PMS",
@@ -3938,7 +4137,7 @@
         "description": "Répond à vos clients 24 h/24"
       },
       "plansTitle": "Ensuite, votre formule",
-      "plansText": "Le CRM est dans toutes les formules. De Découverte à All Inclusive, elles se distinguent par les modules inclus.",
+      "plansText": "Le CRM est dans toutes les formules. De Découverte à Illimités, elles se distinguent par les modules inclus.",
       "included": {
         "discovery": "Le CRM, sans module",
         "communication": "CRM + 1 module au choix",
@@ -4477,6 +4676,145 @@
     "unavailable": {
       "title": "Document momentanément indisponible",
       "text": "Réessayez dans quelques minutes."
+    }
+  },
+  "campagnesFetes": {
+    "meta": {
+      "title": "Campagnes e-mail des fêtes pour hôtels : 15 modèles prêts à envoyer",
+      "description": "Quinze campagnes e-mail écrites pour les hôtels, des bons cadeaux de Noël aux vœux de janvier : à copier en HTML ou MJML, ou à activer dans TriggerFlow.",
+      "breadcrumbHome": "Accueil",
+      "breadcrumbPage": "Campagnes e-mail des fêtes"
+    },
+    "hero": {
+      "title": "15 templates <nw>d'e-mails</nw>",
+      "titleEm": "pour vos campagnes des fêtes",
+      "subtitle": "Des bons cadeaux de Noël aux vœux de janvier. À copier tels quels, ou à créer aux couleurs de votre hôtel.",
+      "seeAll": "Voir les 15 templates",
+      "demo": "Demander une démo"
+    },
+    "sept": {
+      "title": "Une campagne pour chaque moment",
+      "titleEm": "des fêtes",
+      "intro": "Dans l'ordre où les envoyer. Remplacez les champs grisés (prix, dates, lien de réservation) et l'e-mail est prêt.",
+      "subject": "Objet",
+      "from": "De : Votre hôtel",
+      "activate": "Activer dans TriggerFlow",
+      "copy": "Copier le modèle",
+      "seeFull": "Voir l'e-mail en entier",
+      "previewTitle": "Aperçu de l'e-mail : {name}",
+      "previewLabel": "Aperçu de l'e-mail",
+      "fallbackTitle": "Aperçu bientôt disponible",
+      "fallbackText": "Le modèle de cette campagne arrive. Activez-le dans TriggerFlow pour le voir à la charte de votre hôtel."
+    },
+    "exclusifs": {
+      "title": "3 modèles exclusifs,",
+      "titleEm": "seulement sur cette page",
+      "intro": "Trois idées que vous ne trouverez pas ailleurs : la famille que vos voisins reçoivent, la lettre au Père Noël que vos fidèles font suivre, et les fêtes de l'an prochain réservées avant de partir.",
+      "badge": "Exclusif à cette page"
+    },
+    "modal": {
+      "title": "Copier le modèle",
+      "tabsLabel": "Format du modèle",
+      "html": "HTML",
+      "mjml": "MJML",
+      "noteHtml": "Le HTML se colle dans la plupart des outils d'e-mailing.",
+      "noteMjml": "Le MJML sert aux outils et aux équipes qui travaillent en MJML.",
+      "copyHtml": "Copier le HTML",
+      "copyMjml": "Copier le MJML",
+      "download": "Télécharger",
+      "downloadHtml": "Télécharger le HTML",
+      "downloadMjml": "Télécharger le MJML",
+      "copied": "Copié dans le presse-papier",
+      "copiedShort": "Copié",
+      "copyFallback": "La copie automatique est bloquée par votre navigateur : le texte est sélectionné ci-dessous, copiez-le avec Ctrl+C ou Cmd+C.",
+      "copyError": "Copie impossible, réessayez.",
+      "close": "Fermer"
+    },
+    "bande": {
+      "title": "Le bon e-mail,",
+      "titleEm": "au bon client",
+      "text": "Dans TriggerFlow, chaque campagne part aux clients qu'elle concerne : ceux venus l'an dernier pour les fêtes, les habitués du restaurant, les entreprises. Sans export ni fichier à préparer.",
+      "demo": "Demander une démo",
+      "sent": "Envoyé",
+      "rows": [
+        {
+          "audience": "Venus l'an dernier pour les fêtes",
+          "campaign": "Dernières chambres des fêtes"
+        },
+        {
+          "audience": "Habitués du restaurant",
+          "campaign": "Tables de Noël et du réveillon"
+        },
+        {
+          "audience": "Entreprises",
+          "campaign": "Bons cadeaux de Noël"
+        }
+      ]
+    },
+    "facons": {
+      "title": "Trois façons",
+      "titleEm": "de s'en servir",
+      "items": [
+        {
+          "who": "Vous êtes client TriggerFlow",
+          "title": "Activer dans TriggerFlow",
+          "text": "Le modèle est créé dans votre compte, avec votre logo et vos couleurs. Vous le retouchez, ou l'assistant IA l'adapte à votre hôtel.",
+          "cta": "Voir les campagnes",
+          "kind": "button"
+        },
+        {
+          "who": "Vous utilisez un autre outil",
+          "title": "Copier le HTML ou le MJML",
+          "text": "Collez-le dans votre outil d'envoi, remplacez les champs grisés, c'est prêt.",
+          "cta": "Copier le modèle",
+          "kind": "link"
+        },
+        {
+          "who": "Vous découvrez TriggerFlow",
+          "title": "Voir comment ça marche",
+          "text": "Une démo pour voir ces campagnes partir au bon moment, aux bons clients, depuis votre PMS.",
+          "cta": "Demander une démo",
+          "kind": "demo"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions",
+      "titleEm": "fréquentes",
+      "items": [
+        {
+          "question": "Quand envoyer les campagnes des fêtes ?",
+          "answer": "Les bons cadeaux dès la fin novembre, les tables du réveillon et le cocooning début décembre, les dernières chambres entre le 18 et le 26, la carte de vœux vers le 20, l'offre de janvier la première semaine de l'année."
+        },
+        {
+          "question": "Les modèles sont-ils gratuits ?",
+          "answer": "Oui. Vous pouvez copier le HTML ou le MJML sans compte. L'activation se fait dans un compte TriggerFlow."
+        },
+        {
+          "question": "Fonctionnent-ils avec mon outil d'envoi ?",
+          "answer": "Le HTML se colle dans la plupart des outils d'e-mailing. Le MJML sert aux outils et aux équipes qui travaillent en MJML."
+        },
+        {
+          "question": "Que deviennent les champs grisés ?",
+          "answer": "Ce sont les informations propres à votre hôtel : prix, dates, lien de réservation, prénom du directeur. Remplacez-les avant l'envoi."
+        },
+        {
+          "question": "Puis-je les adapter à mon hôtel ?",
+          "answer": "Dans TriggerFlow, le modèle prend votre logo et vos couleurs à l'activation. L'assistant IA peut ensuite réécrire le texte pour votre établissement."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Envoyez vos campagnes des fêtes",
+      "titleEm": "depuis TriggerFlow",
+      "text": "Le CRM et le marketing automation des hôtels indépendants, branchés sur votre PMS.",
+      "demo": "Demander une démo",
+      "callback": "Être rappelé"
+    },
+    "related": {
+      "label": "Pour aller plus loin",
+      "calendar": "Calendrier marketing hôtelier",
+      "guide": "Guide du marketing automation hôtelier"
     }
   }
 }

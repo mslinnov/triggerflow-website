@@ -170,7 +170,7 @@ export const flowsLanding = {
       { label: { fr: 'Votre équipe', en: 'Your team' }, other: { fr: 'Rien n’est prévu', en: 'Nothing planned' }, us: { fr: 'Alertes, PMS, caisse, tags', en: 'Alerts, PMS, POS, tags' } },
     ],
   },
-  pricing: { fr: 'Inclus dans toutes les formules, du nombre de flows de Découverte aux flows illimités d’All Inclusive.', en: 'Included in every plan, from Discovery’s flow allowance to All Inclusive’s unlimited flows.' } as L,
+  pricing: { fr: 'Inclus dans toutes les formules, d’un flow avec Découverte à un nombre illimité avec Illimités.', en: 'Included in every plan, from Discovery’s flow allowance to Unlimited’s unlimited flows.' } as L,
   faqTitle: { fr: 'Vos questions sur les flows.', en: 'Your questions about flows.' } as L,
   faq: [
     { q: { fr: 'Faut-il des compétences techniques ?', en: 'Do I need technical skills?' }, a: { fr: 'Non. L’éditeur est visuel, les modèles couvrent les scénarios courants et notre équipe configure les premiers avec vous.', en: 'No. The editor is visual, templates cover common scenarios and our team sets up the first ones with you.' } },

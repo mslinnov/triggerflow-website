@@ -117,7 +117,7 @@ export const formsLanding: DedicatedLandingContent & { seo: { title: { fr: strin
       { label: { fr: 'Suite', en: 'Next step' }, other: { fr: 'Rien ne se passe', en: 'Nothing happens' }, us: { fr: 'Flows, relances et alertes', en: 'Flows, reminders and alerts' } },
     ],
   },
-  pricing: { fr: 'Inclus dans Two Way et All Inclusive, ou comme module au choix avec One Way.', en: 'Included in Two Way and All Inclusive, or as your module of choice with One Way.' },
+  pricing: { fr: 'Inclus dans Conversion et Illimités, ou comme module au choix avec Communication.', en: 'Included in Conversion and Unlimited, or as your module of choice with Communication.' },
   faqTitle: { fr: 'Vos questions sur les formulaires.', en: 'Your questions about forms.' },
   faq: [
     { q: { fr: 'Les réponses remontent-elles dans mon PMS ?', en: 'Do answers flow into my PMS?' }, a: { fr: 'Oui, pour les champs reliés : coordonnées, adresse, nationalité, pièce d’identité, heure d’arrivée… dans Mews, Opera Cloud, Thaïs, Apaleo, Medialog, Misterbooking, Asterio, Lean PMS et Beds24. Les champs disponibles varient selon le PMS.', en: 'Yes, for linked fields: contact details, address, nationality, ID, arrival time… in Mews, Opera Cloud, Thaïs, Apaleo, Medialog, Misterbooking, Asterio, Lean PMS and Beds24. Available fields vary by PMS.' } },

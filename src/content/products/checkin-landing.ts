@@ -126,7 +126,7 @@ export const checkinLanding: DedicatedLandingContent & { seo: { title: { fr: str
       { label: { fr: 'Pièces d’identité', en: 'ID documents' }, other: { fr: 'Photocopies dans un classeur', en: 'Photocopies in a binder' }, us: { fr: 'Non conservées par défaut, ou supprimées automatiquement', en: 'Not stored by default, or deleted automatically' } },
     ],
   },
-  pricing: { fr: 'Inclus dans Two Way et All Inclusive, ou comme module au choix avec One Way.', en: 'Included in Two Way and All Inclusive, or as your module of choice with One Way.' },
+  pricing: { fr: 'Inclus dans Conversion et Illimités, ou comme module au choix avec Communication.', en: 'Included in Conversion and Unlimited, or as your module of choice with Communication.' },
   faqTitle: { fr: 'Vos questions sur le check-in en ligne.', en: 'Your questions about online check-in.' },
   faq: [
     { q: { fr: 'Le client doit-il télécharger une application ?', en: 'Does the guest need an app?' }, a: { fr: 'Non. Le check-in s’ouvre depuis un lien ou un QR code, dans le navigateur du téléphone.', en: 'No. Check-in opens from a link or a QR code, in the phone’s browser.' } },

@@ -157,6 +157,8 @@ export const footerColumns: NavColumn[] = [
       { key: 'legalNotice', href: '/mentions-legales' },
       { key: 'terms', href: '/cgv' },
       { key: 'termsOfUse', href: '/cgu' },
+      { key: 'appPrivacy', href: '/app-mobile-confidentialite' },
+      { key: 'accountDeletion', href: '/suppression-compte' },
     ],
   },
 ];

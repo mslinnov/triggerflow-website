@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { decorateBookingUrl } from '@/lib/attribution';
+import { decorateActivateUrl, decorateBookingUrl } from '@/lib/attribution';
 import { classifyDemoLink } from '@/lib/demo-link';
 
 declare global {
@@ -35,6 +35,14 @@ export function DemoClickTracker() {
       // `link.href` resolves to the absolute URL of the anchor.
       const href = link.href;
       if (!href || typeof window === 'undefined') return;
+
+      // Bouton « Activer » d'un modèle : la campagne de la visite suit jusqu'à l'app.
+      const activate = decorateActivateUrl(href);
+      if (activate !== href) {
+        link.href = activate;
+        return;
+      }
+
       const destination = classifyDemoLink(href, window.location.origin);
       if (!destination) return;
 

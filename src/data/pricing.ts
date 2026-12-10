@@ -22,7 +22,7 @@ export interface Plan {
 
 /**
  * Grille en vigueur depuis le 8 novembre 2026 (décision Soufiane) : Découverte 0 € (remise le 08/11/2026),
- * One Way 99 €, Two Way 179 €, All Inclusive 249 €. Le gratuit n'est pas un argument : CTA « Demander une démo ».
+ * Communication 99 €, Conversion 179 €, Illimités 249 €. Noms des offres repris de Mounir le 10/12/2026. Le gratuit n'est pas un argument : CTA « Demander une démo ».
  * Les clés internes restent `communication` / `conversion` pour ne pas casser les traductions.
  */
 export const PLANS: Plan[] = [
@@ -44,7 +44,7 @@ export const PLANS: Plan[] = [
     nextPrice: '99',
     popular: false,
     includedModules: 1,
-    name: { fr: 'One Way', en: 'One Way' },
+    name: { fr: 'Communication', en: 'Communication' },
     description: {
       fr: 'Le CRM, les segments, les automatisations et la messagerie unifiée, plus 1 module au choix.',
       en: 'The CRM, segments, automations and unified inbox, plus 1 module of your choice.',
@@ -56,10 +56,10 @@ export const PLANS: Plan[] = [
     nextPrice: '179',
     popular: true,
     includedModules: 2,
-    name: { fr: 'Two Way', en: 'Two Way' },
+    name: { fr: 'Conversion', en: 'Conversion' },
     description: {
-      fr: 'One Way, plus les interactions clients, les formulaires et l’upsell, et 2 modules au choix.',
-      en: 'One Way, plus guest interactions, forms and upselling, and 2 modules of your choice.',
+      fr: 'Communication, plus les interactions clients, les formulaires et l’upsell, et 2 modules au choix.',
+      en: 'Communication, plus guest interactions, forms and upselling, and 2 modules of your choice.',
     },
   },
   {
@@ -68,7 +68,7 @@ export const PLANS: Plan[] = [
     nextPrice: '249',
     popular: false,
     includedModules: 'all',
-    name: { fr: 'All Inclusive', en: 'All Inclusive' },
+    name: { fr: 'Illimités', en: 'Unlimited' },
     description: {
       fr: 'Tous les modules inclus.',
       en: 'Every module included.',
@@ -111,7 +111,7 @@ export function getAddonPricingPhase(now: Date = getPricingNow()): PricingPhase 
 }
 
 /**
- * Entrée en vigueur de la grille actuelle (One Way / Two Way / All Inclusive), minuit heure de Paris.
+ * Entrée en vigueur de la grille actuelle (Communication / Conversion / Illimités), minuit heure de Paris.
  * Avant : on affiche la grille actuelle et on annonce la suivante.
  * Après : seule la nouvelle grille est affichée, sans annonce.
  */

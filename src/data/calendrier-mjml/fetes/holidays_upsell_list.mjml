@@ -1,0 +1,115 @@
+<mjml><mj-head><!-- VISIBILITY_STYLES --><mj-style>
+      /* Desktop-first : les clients qui ne supportent pas @media
+         (Outlook Web, Nouveau Outlook) gardent le comportement desktop. */
+      .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+        display: block;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        line-height: inherit;
+      }
+      .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+        display: none;
+        width: 0;
+        max-height: 0;
+        overflow: hidden;
+        line-height: 0;
+      }
+      /* Mobile : afficher mobile-only, masquer desktop-only */
+      @media only screen and (max-width:599px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+      }
+      /* Desktop explicit (pour spécificité) */
+      @media only screen and (min-width:600px) {
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+      /* Fallback : vrais appareils mobiles (Outlook mobile peut avoir un viewport &gt;600px) */
+      @media only screen and (max-device-width:599px) {
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      }
+    </mj-style><!--[if mso | IE]>
+      <style type="text/css">
+        .desktop-only, .desktop-only-outlook, [class*="desktop-only"] {
+          display: block !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        .mobile-only, .mobile-only-outlook, [class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+        table.desktop-only, table.desktop-only-outlook, table[class*="desktop-only"],
+        tr.desktop-only, tr.desktop-only-outlook, tr[class*="desktop-only"],
+        td.desktop-only, td.desktop-only-outlook, td[class*="desktop-only"] {
+          display: table !important;
+          width: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          line-height: inherit !important;
+          mso-hide: none !important;
+        }
+        table.mobile-only, table.mobile-only-outlook, table[class*="mobile-only"],
+        tr.mobile-only, tr.mobile-only-outlook, tr[class*="mobile-only"],
+        td.mobile-only, td.mobile-only-outlook, td[class*="mobile-only"] {
+          display: none !important;
+          width: 0 !important;
+          max-height: 0 !important;
+          overflow: hidden !important;
+          line-height: 0 !important;
+          mso-hide: all !important;
+        }
+      </style>
+    <![endif]--><mj-attributes><mj-all padding="0">
+            </mj-all></mj-attributes><mj-font name="Schibsted Grotesk" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap"></mj-font><mj-style>@media only screen and (max-width:479px){.h1 div{font-size:28px!important;line-height:34px!important;}}</mj-style><mj-preview>Le dîner, le champagne, le départ tardif : nous nous en occupons.</mj-preview></mj-head><mj-body background-color="#F4F0F8" width="600px"><mj-section background-color="#E4DCF0" padding="0"><mj-column><mj-image css-class="tf-logo" src="https://api.trigger-flow.com/images/email-library/temps-forts/fetes-logo-prune.png" alt="{{facility_name}}" align="left" width="130px" padding="26px 40px 8px 40px"></mj-image><mj-text css-class="h1" font-family="'Schibsted Grotesk', Arial, Helvetica, sans-serif" font-size="34px" line-height="40px" font-weight="800" color="#3D1F45" padding="24px 40px 34px 40px"><div>{{firstname}}, voici ce que vous n'aurez pas à faire.</div></mj-text></mj-column></mj-section><mj-section padding="0"><mj-column><mj-image src="https://api.trigger-flow.com/images/email-library/temps-forts/fetes-rien-a-faire-600.jpg" alt="Une table de fête, le bar et un petit-déjeuner servi" padding="0"></mj-image></mj-column></mj-section><mj-section background-color="#FFFFFF" padding="0"><mj-column><mj-text font-family="'Schibsted Grotesk', Arial, Helvetica, sans-serif" font-size="17px" line-height="27px" color="#2A1F2E" padding="34px 40px 6px 40px"><p style="margin:0;">Vous passez les fêtes avec nous. Pour que ce soient vraiment des vacances, nous nous chargeons de quelques corvées.</p></mj-text><mj-table padding="0 40px 10px 40px" cellpadding="0" cellspacing="0"><tr><td style="padding:22px 0;border-bottom:1px solid #E4DCF0;font-family:'Schibsted Grotesk', Arial, Helvetica, sans-serif;color:#2A1F2E;"><p style="margin:0 0 6px 0;font-size:22px;line-height:28px;font-weight:800;color:#9B6FB0;text-decoration:line-through;">Cuisiner le soir du réveillon</p><p style="margin:0 0 8px 0;font-size:17px;line-height:26px;">Le dîner de fête vous attend à [[Heure du dîner|20h]]. [[Prix du dîner|95 €]] par personne.</p><p style="margin:0;font-size:15px;line-height:22px;"><a href="[[Lien de vos options|{{website_url}}]]" style="color:#3D1F45;font-weight:700;text-decoration:underline;">Ajouter cette option</a></p></td></tr><tr><td style="padding:22px 0;border-bottom:1px solid #E4DCF0;font-family:'Schibsted Grotesk', Arial, Helvetica, sans-serif;color:#2A1F2E;"><p style="margin:0 0 6px 0;font-size:22px;line-height:28px;font-weight:800;color:#9B6FB0;text-decoration:line-through;">Chercher le tire-bouchon</p><p style="margin:0 0 8px 0;font-size:17px;line-height:26px;">Une bouteille de champagne vous attend en chambre à votre arrivée. [[Prix du champagne|65 €]].</p><p style="margin:0;font-size:15px;line-height:22px;"><a href="[[Lien de vos options|{{website_url}}]]" style="color:#3D1F45;font-weight:700;text-decoration:underline;">Ajouter cette option</a></p></td></tr><tr><td style="padding:22px 0;border-bottom:1px solid #E4DCF0;font-family:'Schibsted Grotesk', Arial, Helvetica, sans-serif;color:#2A1F2E;"><p style="margin:0 0 6px 0;font-size:22px;line-height:28px;font-weight:800;color:#9B6FB0;text-decoration:line-through;">Rendre la clé au petit matin</p><p style="margin:0 0 8px 0;font-size:17px;line-height:26px;">Départ à [[Heure de départ|16h]], le temps du brunch. [[Prix du départ tardif|40 €]].</p><p style="margin:0;font-size:15px;line-height:22px;"><a href="[[Lien de vos options|{{website_url}}]]" style="color:#3D1F45;font-weight:700;text-decoration:underline;">Ajouter cette option</a></p></td></tr></mj-table></mj-column></mj-section><mj-section background-color="#E4DCF0" padding="0"><mj-column><mj-button href="[[Lien de vos options|{{website_url}}]]" align="left" background-color="#3D1F45" color="#FFFFFF" border-radius="0px" font-family="'Schibsted Grotesk', Arial, Helvetica, sans-serif" font-size="17px" font-weight="bold" inner-padding="16px 34px" padding="32px 40px 12px 40px">Ajouter à mon séjour</mj-button><mj-text font-family="'Schibsted Grotesk', Arial, Helvetica, sans-serif" font-size="15px" line-height="24px" color="#2A1F2E" padding="10px 40px 36px 40px"><p style="margin:0;">À très vite, l'équipe de {{facility_name}}</p></mj-text></mj-column></mj-section><mj-section padding="0"><mj-column><mj-text align="center" font-family="Arial, Helvetica, sans-serif" font-size="12px" line-height="19px" color="#5A4A60" padding="26px 36px 34px 36px"><p style="margin:0;">{{facility_name}}, {{facility_address}}, {{facility_zip_code}} {{facility_city}}<br/>Vous recevez ce message parce que vous avez déjà échangé avec nous. <a href="{{unsubscribe_link}}" style="color:#3D1F45;text-decoration:underline;">Se désinscrire</a></p></mj-text></mj-column></mj-section></mj-body></mjml>

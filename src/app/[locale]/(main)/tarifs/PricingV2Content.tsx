@@ -24,7 +24,7 @@ type Cell = boolean | string;
 const U = 'unlimited';
 const ALL = 'all';
 
-/** Colonnes : Découverte, One Way, Two Way, All Inclusive. Volumes repris des anciens plans Communication et Conversion. */
+/** Colonnes : Découverte, Communication, Conversion, Illimités.  */
 const featureGroups: { key: string; icon: typeof Check; features: { key: string; values: Cell[] }[] }[] = [
   {
     key: 'automation',

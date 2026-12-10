@@ -161,7 +161,7 @@ export const inboxLanding = {
       { label: { fr: 'Langues et nuit', en: 'Languages and night' }, other: { fr: 'Traduction à la main, rien la nuit', en: 'Manual translation, nothing at night' }, us: { fr: 'Traduction automatique et agent IA 24 h/24', en: 'Automatic translation and a 24/7 AI agent' } },
     ],
   },
-  pricing: { fr: 'La messagerie est incluse dès la formule One Way. L’agent IA est un module complémentaire.', en: 'The inbox is included from the One Way plan. The AI agent is an add-on module.' } as L,
+  pricing: { fr: 'La messagerie est incluse dès la formule Communication. L’agent IA est un module complémentaire.', en: 'The inbox is included from the Communication plan. The AI agent is an add-on module.' } as L,
   faqTitle: { fr: 'Vos questions sur la messagerie.', en: 'Your questions about the inbox.' } as L,
   faq: [
     { q: { fr: 'Quels canaux sont pris en charge ?', en: 'Which channels are supported?' }, a: { fr: 'Email (Gmail, Microsoft 365 ou votre serveur), WhatsApp, SMS, chat du site et appels Aircall ou Ringover. Messenger et Instagram sont en bêta. Vos messages partent déjà aux clients venus des OTA ; la réception des réponses Booking.com est en cours.', en: 'Email (Gmail, Microsoft 365 or your server), WhatsApp, SMS, website chat and Aircall or Ringover calls. Messenger and Instagram are in beta. Your messages already reach OTA guests; receiving Booking.com replies is in progress.' } },
