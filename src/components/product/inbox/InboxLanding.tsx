@@ -103,7 +103,7 @@ export function InboxLanding({ locale }: { locale: string }) {
             </ul>
           </div>
           <ProductFrame label="app.trigger-flow.com/messagerie">
-            <Image src="/images/homepage/hub-inbox.webp" alt={l(c.context.alt)} width={1600} height={999} sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
+            <Image src="/images/app/inbox-stay.webp" alt={l(c.context.alt)} width={802} height={770} sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
           </ProductFrame>
         </Container>
       </Section>
@@ -219,7 +219,7 @@ export function InboxLanding({ locale }: { locale: string }) {
             </div>
           </div>
           <ProductFrame label="app.trigger-flow.com/messagerie" className="mx-auto mt-14 max-w-[1000px]">
-            <Image src="/images/homepage/chatbot-ia.webp" alt={l(c.agent.alt)} width={1600} height={999} sizes="(min-width: 1000px) 1000px, 100vw" className="h-auto w-full" />
+            <Image src="/images/app/inbox-ai-agent.webp" alt={l(c.agent.alt)} width={1400} height={850} sizes="(min-width: 1000px) 1000px, 100vw" className="h-auto w-full" />
           </ProductFrame>
         </Container>
       </Section>

@@ -65,7 +65,7 @@ export const inboxLanding = {
       { fr: 'Messages automatiques envoyés', en: 'Automated messages sent' },
       { fr: 'Statut de chaque envoi : délivré, ouvert, cliqué', en: 'Status of every send: delivered, opened, clicked' },
     ] as L[],
-    alt: { fr: 'Fil d’une conversation : arrivée du client, check-in, enquête de satisfaction et avis, avec les messages automatiques', en: 'A conversation thread: guest arrival, check-in, satisfaction survey and review, with the automated messages' } as L,
+    alt: { fr: 'Fil d’une conversation : arrivée du client, échange WhatsApp avec la réception, départ, e-mail après séjour et enquête de satisfaction', en: 'A conversation thread: guest arrival, WhatsApp exchange with the front desk, departure, post-stay email and satisfaction survey' } as L,
   },
   // Fonctions vérifiées dans frontend/src/pages/messaging (origin/main, 12/11/2026) : AddToPipelineAction,
   // CreateCustomerFromEmailModal, MoveWhatsappMessagesModal, ForwardEmailModal, sendErrors/*, emailAi/*.
@@ -129,7 +129,7 @@ export const inboxLanding = {
     question: 'Gibt es morgen schon ab 6 Uhr Frühstück?',
     answer: 'Guten Morgen! Das Frühstück wird ab 6:30 Uhr serviert. Möchten Sie es aufs Zimmer bestellen?',
     meta: { fr: 'Répondu en allemand · 02:14', en: 'Answered in German · 02:14' } as L,
-    alt: { fr: 'Conversation où l’agent IA répond au client, avec une suggestion de réponse pour l’équipe', en: 'Conversation where the AI agent answers the guest, with a reply suggestion for the team' } as L,
+    alt: { fr: 'Chat du site à 23h41 : l’agent IA répond en anglais à une cliente, avec la traduction française de ses messages pour l’équipe', en: 'Website chat at 11:41pm: the AI agent answers a guest in English, with French translations of her messages for the team' } as L,
   },
   aiFigures: [
     { value: '90 %', label: { fr: 'des conversations courantes traitées sans l’équipe, au mieux', en: 'of routine conversations handled without the team, at best' } as L },
