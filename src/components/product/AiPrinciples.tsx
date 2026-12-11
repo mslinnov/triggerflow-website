@@ -7,11 +7,13 @@ interface AiPrinciplesProps {
   onDark?: boolean;
   /** Colonne étroite : liste et lien l'un sous l'autre. */
   stacked?: boolean;
+  /** Sans la ligne des fournisseurs (dernier engagement), pour tenir sur une ligne. */
+  short?: boolean;
   className?: string;
 }
 
 /** Bande « engagements IA » (textes repris de /plateforme/ia), avec le lien vers la page détaillée. */
-export function AiPrinciples({ onDark, stacked, className }: AiPrinciplesProps) {
+export function AiPrinciples({ onDark, stacked, short, className }: AiPrinciplesProps) {
   const t = useTranslations('home2.ai');
   return (
     <div
@@ -23,7 +25,7 @@ export function AiPrinciples({ onDark, stacked, className }: AiPrinciplesProps) 
       )}
     >
       <ul className={cn('flex gap-x-6 gap-y-2 text-[13.5px]', stacked ? 'flex-col' : 'flex-wrap', onDark ? 'text-white/80' : 'text-ink-2')}>
-        {(t.raw('principles') as string[]).map((p) => (
+        {(t.raw('principles') as string[]).slice(0, short ? 3 : undefined).map((p) => (
           <li key={p} className="flex items-center gap-1.5">
             <ShieldCheck aria-hidden className={cn('h-4 w-4', onDark ? 'text-mint' : 'text-accent')} />
             {p}

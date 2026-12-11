@@ -90,7 +90,7 @@ export function HomeAI() {
           </div>
         </div>
 
-        <AiPrinciples className="mt-8" />
+        <AiPrinciples short className="mt-8" />
       </Container>
     </section>
   );
