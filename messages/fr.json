@@ -4282,7 +4282,8 @@
         "Zapier & n8n",
         "API & webhooks"
       ],
-      "free": "Toutes les connexions sont incluses, sans surcoût."
+      "free": "Toutes les connexions sont incluses, sans surcoût.",
+      "families": ["PMS", "Serrures connectées", "Paiement en ligne", "Plateformes d'avis", "Messagerie", "Automatisation & API"]
     },
     "team": {
       "eyebrow": "Accompagnement",

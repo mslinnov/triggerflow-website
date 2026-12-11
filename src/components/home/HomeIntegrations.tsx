@@ -1,18 +1,14 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { BadgeCheck } from 'lucide-react';
+import { BadgeCheck, CreditCard, KeyRound, MessagesSquare, Server, Star, Workflow } from 'lucide-react';
 import { DsButton } from '@/components/ds';
-import { cn } from '@/lib/utils';
-import { integrationLogos } from '@/data/integration-logos';
 
+/**
+ * Les familles d'intégrations, dans l'ordre de `home2.integrations.families`. Des icônes, pas des logos : un prospect
+ * équipé d'un autre outil ne doit pas croire qu'il lui faut l'un de ceux-là. La liste complète est sur /integrations.
+ */
+const ICONES = [Server, KeyRound, CreditCard, Star, MessagesSquare, Workflow] as const;
 
-/** Échantillon affiché sur l'accueil (12 logos, toutes familles confondues) : un aperçu, pas la liste complète. */
-/** Logos dont le dessin est petit dans le fichier : affichés plus grands pour un poids visuel égal. */
-const BIGGER = new Set(['Opera Cloud', 'Sesame', 'Misterbooking']);
-
-const FEATURED = ['Mews', 'Thaïs', 'Opera Cloud', 'Apaleo', 'Medialog', 'Misterbooking', 'Stripe', 'Igloohome', 'Sesame', 'Booking.com', 'Airbnb', 'Zapier'];
-
-/** Intégrations : texte à gauche, grille de logos en niveaux de gris à droite, lien vers la liste complète. */
+/** Intégrations : texte à gauche, familles d'intégrations en icônes à droite, lien vers la liste complète. */
 export function HomeIntegrations() {
   const t = useTranslations('home2.integrations');
   return (
@@ -36,23 +32,15 @@ export function HomeIntegrations() {
           {t('more')}
         </DsButton>
       </div>
-      <ul className="grid auto-rows-fr grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
-        {FEATURED.map((name) => {
-          const logo = integrationLogos[name];
-          if (!logo) return null;
-          const square = logo.w / logo.h < 1.6;
+      <ul className="grid auto-rows-fr grid-cols-2 md:grid-cols-3">
+        {(t.raw('families') as string[]).map((label, i) => {
+          const Icone = ICONES[i % ICONES.length];
           return (
-            <li key={name} className="group flex min-h-24 items-center justify-center border-b border-l border-line px-6 py-6">
-              <span className="flex items-center gap-2 opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0">
-                <Image
-                  src={`/images/integrations/${logo.src}`}
-                  alt={square ? '' : name}
-                  width={logo.w}
-                  height={logo.h}
-                  className={square ? 'h-7 w-7 object-contain' : cn(BIGGER.has(name) ? 'h-10' : 'h-7', 'w-auto max-w-[130px] object-contain')}
-                />
-                {square && <span className="text-[15px] font-semibold text-ink">{name}</span>}
+            <li key={label} className="flex min-h-32 flex-col items-center justify-center gap-3 border-b border-l border-line px-4 py-6 text-center">
+              <span aria-hidden className="flex size-11 items-center justify-center rounded-[12px] bg-mint/60">
+                <Icone className="size-5 text-accent" strokeWidth={1.75} />
               </span>
+              <span className="text-[15px] font-medium text-ink">{label}</span>
             </li>
           );
         })}

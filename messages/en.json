@@ -4004,7 +4004,8 @@
         "Zapier & n8n",
         "API & webhooks"
       ],
-      "free": "Every connection is included, at no extra cost."
+      "free": "Every connection is included, at no extra cost.",
+      "families": ["PMS", "Smart locks", "Online payment", "Review platforms", "Messaging", "Automation & API"]
     },
     "team": {
       "eyebrow": "Support",
