@@ -16,6 +16,7 @@ export interface Chiffres {
   pms: string;
   whatsapp: string;
   upsell: string;
+  paid: string;
 }
 
 interface TexteEtape {
@@ -30,14 +31,14 @@ export interface TextesRecit {
   pms: TexteEtape & { figureLabel: string };
   sales: TexteEtape & { figureLabel: string };
   /** `badge` : le mot de la carte bancaire 3D, devant le montant (« ✓ Payé · 72 € »). */
-  payment: TexteEtape & { badge: string };
+  payment: TexteEtape & { badge: string; figureLabel: string };
   review: TexteEtape;
   return: TexteEtape & { short: string; figureLabel: string };
   middle: TexteEtape;
   /** `greeting` et `short` : la lettre de l'enveloppe 3D, plus courte que le message lu. */
   message: { title: string; when: string; time: string; from: string; subject: string; body: string; greeting: string; short: readonly string[]; offer: string; offerDetail: string; price: string; button: string };
   /** Le check-in en ligne que Sophie a rempli : ce que l'hôtel récupère (moment H). */
-  checkin: { title: string; kind: string; status: string; when: string; rows: readonly (readonly [string, string])[]; footer: string };
+  checkin: { title: string; kind: string; status: string; when: string; rows: readonly (readonly [string, string])[]; sale: { label: string; offer: string; detail: string }; footer: string };
   offers: readonly string[];
   chosen: string;
   capture: { alt: string; caption: string };
@@ -155,7 +156,7 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
   // 4. Le paiement : sans la 3D, le texte traverse la carte de points (J).
   const traverse = !trois;
   vers('carte', traverse ? 'centre' : face('left'));
-  blocs.push({ id: 'paiement', kind: traverse ? 'cross' : 'calm', side: traverse ? null : 'left', title: t.payment.title, text: t.payment.text, at: s + 0.21, forme: 'carte' });
+  blocs.push({ id: 'paiement', kind: traverse ? 'cross' : 'calm', side: traverse ? null : 'left', title: t.payment.title, text: t.payment.text, chiffre: [c.paid, t.payment.figureLabel], at: s + 0.21, forme: 'carte' });
   tenir(0.42);
 
   // 5. L'avis.

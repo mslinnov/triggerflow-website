@@ -3053,8 +3053,9 @@
         "figureLabel": "des offres envoyées 3 à 7 jours avant l’arrivée sont achetées (36 708 offres étudiées)"
       },
       "payment": {
+          "figureLabel": "des liens de paiement sont réglés dans les 2 heures",
         "title": "Sophie dit oui. C’est payé.",
-        "text": "72 € de plus sur le séjour.",
+        "text": "72 € encaissés en ligne, et ajoutés à sa réservation dans votre PMS.",
         "badge": "Payé"
       },
       "review": {
@@ -3062,9 +3063,9 @@
         "text": "Après le départ, chaque client reçoit une courte enquête."
       },
       "return": {
-        "title": "Vos anciens clients reviennent réserver chez vous, pas sur Booking",
-        "text": "TriggerFlow repère les clients à relancer à partir de leurs séjours passés, puis leur écrit avec un lien vers votre moteur de réservation.",
-        "short": "TriggerFlow repère les clients à relancer, puis leur écrit avec un lien vers votre moteur de réservation.",
+        "title": "Vos clients reviennent en direct, pas sur Booking",
+        "text": "TriggerFlow repère les clients à relancer, leur propose une offre réservée aux habitués et un lien vers votre moteur de réservation. Ils réservent en direct et cumulent leurs points de fidélité.",
+        "short": "TriggerFlow relance vos anciens clients avec une offre d'habitué : ils réservent en direct et cumulent leurs points de fidélité.",
         "figureLabel": "des messages WhatsApp envoyés par TriggerFlow sont lus"
       },
       "middle": {
@@ -3085,7 +3086,8 @@
         "price": "72 €",
         "button": "Préparer mon arrivée"
       },
-      "checkin": {"title": "Sophie prépare son arrivée. Sa fiche se remplit.", "kind": "Check-in en ligne", "status": "Rempli", "when": "J-2", "rows": [["Heure d'arrivée", "18 h 30"], ["E-mail personnel", "sophie.martin@exemple.fr"], ["Voyageurs", "2 adultes"], ["Chambre", "Calme, lit double"], ["Occasion", "Anniversaire de Sophie"]], "footer": "Enregistré sur la fiche de Sophie et dans votre PMS."},
+      "checkin": {
+          "sale": {"label": "Option ajoutée", "offer": "Petit-déjeuner pour deux", "detail": "2 pers. · 2 matins · 18 € par personne"},"title": "Sophie prépare son arrivée. Sa fiche se remplit.", "kind": "Check-in en ligne", "status": "Rempli", "when": "J-2", "rows": [["Heure d'arrivée", "18 h 30"], ["E-mail personnel", "sophie.martin@exemple.fr"], ["Voyageurs", "2 adultes"], ["Chambre", "Calme, lit double"], ["Occasion", "Anniversaire de Sophie"]], "footer": "Enregistré sur la fiche de Sophie et dans votre PMS."},
       "offers": [
         "Surclassement",
         "Parking",

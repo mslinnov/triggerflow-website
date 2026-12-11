@@ -3053,8 +3053,9 @@
         "figureLabel": "of offers sent 3 to 7 days before arrival are bought (36,708 offers analysed)"
       },
       "payment": {
+          "figureLabel": "of payment links are paid within 2 hours",
         "title": "Sophie says yes. It's paid.",
-        "text": "€72 more on this stay.",
+        "text": "€72 collected online and added to her booking in your PMS.",
         "badge": "Paid"
       },
       "review": {
@@ -3062,9 +3063,9 @@
         "text": "After check-out, every guest gets a short survey."
       },
       "return": {
-        "title": "Past guests come back and book direct, not through Booking.com",
-        "text": "TriggerFlow spots which guests to win back from their past stays, then emails them a link to your booking engine.",
-        "short": "TriggerFlow spots which guests to win back, then emails them a link to your booking engine.",
+        "title": "Guests come back direct, not through Booking.com",
+        "text": "TriggerFlow spots which guests to win back, offers them a returning-guest deal and a link to your booking engine. They book direct and earn loyalty points.",
+        "short": "TriggerFlow wins back past guests with a returning-guest offer: they book direct and earn loyalty points.",
         "figureLabel": "of WhatsApp messages sent by TriggerFlow are read"
       },
       "middle": {
@@ -3085,7 +3086,8 @@
         "price": "€72",
         "button": "Prepare my arrival"
       },
-      "checkin": {"title": "Sophie gets ready to arrive. Her profile fills in.", "kind": "Online check-in", "status": "Completed", "when": "Wed", "rows": [["Arrival time", "6:30 pm"], ["Personal email", "sophie.martin@example.com"], ["Guests", "2 adults"], ["Room", "Quiet, double bed"], ["Occasion", "Sophie's birthday"]], "footer": "Saved on Sophie's profile and in your PMS."},
+      "checkin": {
+          "sale": {"label": "Extra added", "offer": "Breakfast for two", "detail": "2 guests · 2 mornings · €18 per guest"},"title": "Sophie gets ready to arrive. Her profile fills in.", "kind": "Online check-in", "status": "Completed", "when": "Wed", "rows": [["Arrival time", "6:30 pm"], ["Personal email", "sophie.martin@example.com"], ["Guests", "2 adults"], ["Room", "Quiet, double bed"], ["Occasion", "Sophie's birthday"]], "footer": "Saved on Sophie's profile and in your PMS."},
       "offers": [
         "Room upgrade",
         "Parking",

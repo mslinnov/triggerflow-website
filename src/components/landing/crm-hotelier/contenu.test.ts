@@ -87,7 +87,7 @@ test('crm-hotelier : la cliente du récit est Sophie, comme sur la capture de la
 });
 
 test('crm-hotelier : les montants du récit sont repérés dans les deux écritures (72 € et €72)', () => {
-  assert.deepEqual(montants(fr.lpCrmHotelier.story.payment.text), ['', '72 €', ' de plus sur le séjour.']);
+  assert.deepEqual(montants(fr.lpCrmHotelier.story.payment.text), ['', '72 €', ' encaissés en ligne, et ajoutés à sa réservation dans votre PMS.']);
   assert.deepEqual(montants(en.lpCrmHotelier.story.payment.text).filter((_, i) => i % 2), ['€72']);
 });
 
@@ -185,7 +185,17 @@ test('crm-hotelier : tout chiffre affiché vient du dépôt, avec son unité, au
     '72 €',
     '€72',
     // Le check-in en ligne de Sophie, rempli deux jours avant (exemple) : son heure d'arrivée, deux adultes.
+    // Le délai du chiffre officiel des paiements (company-stats.ts, paidWithin2h).
+    '2 heures',
+    '2 hours',
     'J-2',
+    // L'option ajoutée au check-in : 2 personnes, 2 matins, 18 € par personne et par matin (72 € au total).
+    '2 pers.',
+    '2 matins',
+    '18 € par personne',
+    '2 guests',
+    '2 mornings',
+    '€18 per guest',
     '18 h 30',
     '2 adultes',
     '6:30 pm',

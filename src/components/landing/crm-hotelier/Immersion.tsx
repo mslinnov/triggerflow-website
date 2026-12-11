@@ -45,6 +45,8 @@ export interface TextesHero extends LignesTitre {
   /** Liens propres à une page (l'accueil) ; sinon la démo suivie de la page d'atterrissage et l'ancre du rappel. */
   demoHref?: string;
   callbackHref?: string;
+  /** Appel du milieu du récit sans action secondaire (l'accueil : « Voir le produit » n'y mène à rien de neuf). */
+  milieuSansSecondaire?: boolean;
 }
 
 export interface TextesImmersion {
@@ -103,15 +105,18 @@ const lie = (text: string) => text.replace(/ (\S+)$/, ' $1');
 const hautPanneau = (stageH: number) => clamp(0.4 * stageH, 200, 330);
 
 function Actions({ hero, placement, center }: { hero: TextesHero; placement: Placement; center?: boolean }) {
+  const secondaire = !(placement === 'milieu' && hero.milieuSansSecondaire);
   const demo = hero.demoHref ?? demoHref(placement);
   return (
     <div className={cn('mt-7 flex flex-col items-center gap-4 sm:flex-row sm:gap-7 lg:mt-9', center && 'justify-center')}>
       <ButtonLink href={demo} variant="accent" size="lg" className="whitespace-nowrap" {...lpLinkProps(demo)}>
         {hero.demo}
       </ButtonLink>
-      <a href={hero.callbackHref ?? `#${RAPPEL}`} className={cn(CLAIR, 'whitespace-nowrap text-[17px] font-medium underline decoration-current/30 underline-offset-[6px] transition-colors hover:decoration-current')}>
-        {hero.callback}
-      </a>
+      {secondaire && (
+        <a href={hero.callbackHref ?? `#${RAPPEL}`} className={cn(CLAIR, 'whitespace-nowrap text-[17px] font-medium underline decoration-current/30 underline-offset-[6px] transition-colors hover:decoration-current')}>
+          {hero.callback}
+        </a>
+      )}
     </div>
   );
 }
@@ -239,7 +244,7 @@ function PmsCompatibles({ chiffre }: { chiffre: readonly [string, string] }) {
  * Le check-in en ligne que Sophie a rempli, tel que l'hôtel le reçoit : la caméra vient le lire (H). La forme reprend
  * la carte de réponse de TriggerFlow : le nom du formulaire, son statut, les réponses ligne à ligne.
  */
-function Checkin({ c }: { c: TextesRecit['checkin'] }) {
+function Checkin({ c, prix }: { c: TextesRecit['checkin']; prix: string }) {
   return (
     <div className="w-[min(88vw,420px)] overflow-hidden rounded-[16px] bg-white text-left text-ink shadow-[0_30px_70px_-30px_rgba(0,14,12,0.9)]">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
@@ -257,6 +262,15 @@ function Checkin({ c }: { c: TextesRecit['checkin'] }) {
           </div>
         ))}
       </dl>
+      {/* La vente faite dans le même formulaire : l'option choisie, son détail, le montant en pêche foncée. */}
+      <div className="mx-3 mb-3 flex items-center justify-between gap-4 rounded-[12px] border border-[#F3D9C2] bg-[#FFF6EE] px-4 py-3">
+        <p>
+          <span className="block text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#B2541C]">{c.sale.label}</span>
+          <span className="mt-0.5 block text-[15px] font-medium">{c.sale.offer}</span>
+          <span className="block text-[12.5px] text-ink-3">{c.sale.detail}</span>
+        </p>
+        <span className={cn(CONDENSE, 'whitespace-nowrap text-[24px] text-[#B2541C]')}>{prix}</span>
+      </div>
       <p className="flex items-center gap-2 bg-[#EEF5F3] px-5 py-3 text-[13.5px] text-[#257A6C]">
         <span aria-hidden>✓</span>
         {c.footer}
@@ -734,7 +748,7 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
             >
               {story.checkin.title}
             </h2>
-            <Checkin c={story.checkin} />
+            <Checkin c={story.checkin} prix={story.message.price} />
         </div>
 
         {/* Les textes épinglés : sur téléphone ils tiennent sous la nuée ; l'appel à la démo se pose sur la scène calmée. */}
@@ -842,7 +856,7 @@ function Fixe({ textes, chiffres, logos, classe, inerte, sousActions }: PropsVer
               {b.id === 'pms' && (
                 <div className="mt-8 flex flex-col items-start lg:col-span-2 lg:mt-10 lg:items-center">
                   <h2 className={cn(CLAIR, 'mb-5 text-[24px] font-normal tracking-[-0.03em] lg:text-[34px] lg:font-light')}>{story.checkin.title}</h2>
-                  <Checkin c={story.checkin} />
+                  <Checkin c={story.checkin} prix={story.message.price} />
                 </div>
               )}
             </li>

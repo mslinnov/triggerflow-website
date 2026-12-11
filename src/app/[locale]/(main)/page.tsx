@@ -73,10 +73,11 @@ export default async function HomePage({ params }: HomePageProps) {
       callback: nav('seeProduct'),
       demoHref: brand.demoPage,
       callbackHref: '#produit',
+      milieuSansSecondaire: true,
     },
     story: lp.raw('story') as TextesImmersion['story'],
   };
-  const chiffres = { pms: brand.pmsCompatibles[lang], whatsapp: stat('whatsappRead', lang), upsell: stat('upsellAccepted', lang) };
+  const chiffres = { pms: brand.pmsCompatibles[lang], whatsapp: stat('whatsappRead', lang), upsell: stat('upsellAccepted', lang), paid: stat('paidWithin2h', lang) };
   const logos: Logo[] = homeClients
     .flatMap((name) => {
       const logo = clientLogos[name];

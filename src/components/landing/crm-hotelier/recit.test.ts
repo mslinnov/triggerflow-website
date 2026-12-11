@@ -9,7 +9,7 @@ import { avancer, fermerRendu } from './objets3d';
 import { QUEUE, rideau, versions } from './versions';
 
 const TEXTES = fr.lpCrmHotelier.story as unknown as TextesRecit;
-const CHIFFRES = { pms: '+20', whatsapp: '84 %', upsell: '5 %' };
+const CHIFFRES = { pms: '+20', whatsapp: '84 %', upsell: '5 %', paid: '91 %' };
 /** Les quatre récits servis : ordinateur et téléphone, animé (3D) et fixe. */
 const RECITS = [true, false].flatMap((wide) => [true, false].map((trois) => ({ wide, trois, recit: histoire(TEXTES, CHIFFRES, wide, trois) })));
 const ORDRE = ['pms', 'fiche', 'ventes', 'paiement', 'avis', 'retour', 'cta'];

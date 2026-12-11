@@ -43,7 +43,7 @@ export default async function Page({ params }: PageProps) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'lpCrmHotelier' });
   const textes: TextesImmersion = { hero: t.raw('hero') as TextesImmersion['hero'], story: t.raw('story') as TextesImmersion['story'] };
-  const chiffres = { pms: brand.pmsCompatibles[locale], whatsapp: stat('whatsappRead', locale), upsell: stat('upsellAccepted', locale) };
+  const chiffres = { pms: brand.pmsCompatibles[locale], whatsapp: stat('whatsappRead', locale), upsell: stat('upsellAccepted', locale), paid: stat('paidWithin2h', locale) };
   // Les vrais clients du héros, sur une ligne : huit au plus.
   const logos: Logo[] = homeClients
     .flatMap((name) => {
