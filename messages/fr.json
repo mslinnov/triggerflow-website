@@ -4252,7 +4252,8 @@
       "principles": [
         "Activée à la demande",
         "Vos données n'entraînent pas les modèles",
-        "Aucune décision automatisée au sens du RGPD"
+        "Aucune décision automatisée au sens du RGPD",
+        "Fournisseurs nommés : Anthropic et OpenAI"
       ],
       "more": "L'IA dans TriggerFlow"
     },

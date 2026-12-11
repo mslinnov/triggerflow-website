@@ -5,6 +5,7 @@ import { PricingReassurance } from '@/components/pricing/PricingReassurance';
 import { brand } from '@/data/brand';
 import { clientLogos } from '@/data/clients';
 import { reviewsLanding as c } from '@/content/products/reviews-landing';
+import { AiPrinciples } from '@/components/product/AiPrinciples';
 
 const WATCH_ICONS = [BellRing, MailCheck, Inbox, UserRound];
 const SOURCE_COLORS: Record<string, string> = {
@@ -110,6 +111,7 @@ export function ReviewsLanding({ locale }: { locale: string }) {
               ))}
             </ul>
             <p className="mt-6 rounded-xl bg-paper px-4 py-3 text-[14px] leading-relaxed text-ink-2">{l(c.reply.note)}</p>
+            <AiPrinciples stacked className="mt-4" />
           </div>
           <div className="space-y-3">
             <div className="rounded-2xl border border-line bg-white p-5">

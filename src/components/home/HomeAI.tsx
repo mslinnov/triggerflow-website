@@ -1,10 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Bot, Languages, MessageSquareText, Mic, ShieldCheck, Sparkles, Star, UserRound } from 'lucide-react';
-import { Container, DsButton, SectionHeader } from '@/components/ds';
+import { Bot, Languages, MessageSquareText, Mic, Sparkles, Star, UserRound } from 'lucide-react';
+import { Container, SectionHeader } from '@/components/ds';
 import { useScenario } from '@/components/ds/useScenario';
 import { cn } from '@/lib/utils';
+import { AiPrinciples } from '@/components/product/AiPrinciples';
 
 /** Étapes : 0 repos · 1 question de nuit · 2 réponse de l'agent · 3 brouillon d'avis · 4 résumé CRM · 5 vocal traduit · 6 fin. */
 const DURATIONS = [500, 1100, 1300, 1300, 1300, 1300, 1];
@@ -89,19 +90,7 @@ export function HomeAI() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-paper px-5 py-4 md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px] text-ink-2">
-            {(t.raw('principles') as string[]).map((p) => (
-              <li key={p} className="flex items-center gap-1.5">
-                <ShieldCheck aria-hidden className="h-4 w-4 text-accent" />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <DsButton href="/plateforme/ia" variant="link" arrow>
-            {t('more')}
-          </DsButton>
-        </div>
+        <AiPrinciples className="mt-8" />
       </Container>
     </section>
   );

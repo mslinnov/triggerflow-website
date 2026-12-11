@@ -10,6 +10,7 @@ import { clientLogos } from '@/data/clients';
 import { stat } from '@/data/company-stats';
 import { inboxLanding as c } from '@/content/products/inbox-landing';
 import { cn } from '@/lib/utils';
+import { AiPrinciples } from '@/components/product/AiPrinciples';
 
 const CHANNEL_ICONS: Record<string, typeof Mail> = { email: Mail, whatsapp: MessageCircle, sms: MessageSquareText, chat: Globe, calls: Phone, meta: MessagesSquare, ota: Zap };
 const TEAM_ICONS = [UserCheck, Folder, Filter, StickyNote, Zap, Users];
@@ -221,6 +222,7 @@ export function InboxLanding({ locale }: { locale: string }) {
           <ProductFrame label="app.trigger-flow.com/messagerie" className="mx-auto mt-14 max-w-[1000px]">
             <Image src="/images/app/inbox-ai-agent.webp" alt={l(c.agent.alt)} width={1400} height={850} sizes="(min-width: 1000px) 1000px, 100vw" className="h-auto w-full" />
           </ProductFrame>
+          <AiPrinciples onDark className="mx-auto mt-8 max-w-[1000px]" />
         </Container>
       </Section>
 

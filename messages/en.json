@@ -3974,7 +3974,8 @@
       "principles": [
         "Activated on demand",
         "Your data doesn't train the models",
-        "No automated decisions under GDPR"
+        "No automated decisions under GDPR",
+        "Named providers: Anthropic and OpenAI"
       ],
       "more": "AI in TriggerFlow"
     },
