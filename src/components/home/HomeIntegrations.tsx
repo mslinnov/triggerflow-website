@@ -32,15 +32,18 @@ export function HomeIntegrations() {
           {t('more')}
         </DsButton>
       </div>
-      <ul className="grid auto-rows-fr grid-cols-2 md:grid-cols-3">
-        {(t.raw('families') as string[]).map((label, i) => {
+      <ul className="grid auto-rows-fr sm:grid-cols-2">
+        {(t.raw('families') as { title: string; text: string }[]).map((f, i) => {
           const Icone = ICONES[i % ICONES.length];
           return (
-            <li key={label} className="flex min-h-32 flex-col items-center justify-center gap-3 border-b border-l border-line px-4 py-6 text-center">
-              <span aria-hidden className="flex size-11 items-center justify-center rounded-[12px] bg-mint/60">
+            <li key={f.title} className="flex items-center gap-4 border-b border-line px-6 py-6 sm:border-l md:px-8">
+              <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-mint/60">
                 <Icone className="size-5 text-accent" strokeWidth={1.75} />
               </span>
-              <span className="text-[15px] font-medium text-ink">{label}</span>
+              <span>
+                <span className="block text-[16px] font-medium text-ink">{f.title}</span>
+                <span className="mt-1 block text-[14px] leading-snug text-ink-2">{f.text}</span>
+              </span>
             </li>
           );
         })}

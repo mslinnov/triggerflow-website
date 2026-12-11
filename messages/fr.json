@@ -4283,7 +4283,7 @@
         "API & webhooks"
       ],
       "free": "Toutes les connexions sont incluses, sans surcoût.",
-      "families": ["PMS", "Serrures connectées", "Paiement en ligne", "Plateformes d'avis", "Messagerie", "Automatisation & API"]
+      "families": [{"title": "PMS", "text": "Réservations, clients et séjours synchronisés dans les deux sens."}, {"title": "Serrures connectées", "text": "Les codes d'accès envoyés au client, sans intervention."}, {"title": "Paiement en ligne", "text": "Extras, upsells et prépaiements encaissés en ligne."}, {"title": "Plateformes d'avis", "text": "Les avis de vos clients collectés et suivis au même endroit."}, {"title": "Messagerie", "text": "E-mail, SMS et WhatsApp, sur le canal que le client préfère."}, {"title": "Automatisation & API", "text": "Webhooks et connecteurs vers vos autres outils."}]
     },
     "team": {
       "eyebrow": "Accompagnement",

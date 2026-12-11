@@ -4005,7 +4005,7 @@
         "API & webhooks"
       ],
       "free": "Every connection is included, at no extra cost.",
-      "families": ["PMS", "Smart locks", "Online payment", "Review platforms", "Messaging", "Automation & API"]
+      "families": [{"title": "PMS", "text": "Bookings, guests and stays synced both ways."}, {"title": "Smart locks", "text": "Access codes sent to the guest automatically."}, {"title": "Online payment", "text": "Extras, upsells and prepayments collected online."}, {"title": "Review platforms", "text": "Guest reviews collected and tracked in one place."}, {"title": "Messaging", "text": "Email, SMS and WhatsApp, on the channel the guest prefers."}, {"title": "Automation & API", "text": "Webhooks and connectors to the rest of your tools."}]
     },
     "team": {
       "eyebrow": "Support",
