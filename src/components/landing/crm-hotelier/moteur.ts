@@ -11,6 +11,21 @@ import { lerp } from '@/lib/how-it-works/math';
 
 export const HEADER = 61;
 
+/**
+ * Hauteur de l'en-tête au-dessus du récit : 61 px sur la page d'atterrissage, mesurée sur l'accueil (bandeau d'annonce
+ * + menu du site). Gardée en mémoire pour les calculs du défilement, et en variable CSS `--recit-hdr` pour la scène.
+ */
+let enTete = HEADER;
+export const hauteurEnTete = (): number => enTete;
+export function poserEnTete(px: number | null) {
+  enTete = px ?? HEADER;
+  if (px === null) document.documentElement.style.removeProperty('--recit-hdr');
+  else document.documentElement.style.setProperty('--recit-hdr', `${px}px`);
+}
+
+/** Écrans de défilement par « écran » du récit : plus grand, le récit avance plus lentement sous la molette. */
+export const RYTHME = 1.6;
+
 export const timeOf = (p: number): JourneyTime => toJourneyTime(p * (1 - INTRO_SHARE) + INTRO_SHARE);
 /** La carte de Sophie en grand : le départ des fiches. */
 export const CARD = -0.205;

@@ -1,11 +1,15 @@
 import { Metadata } from 'next';
 import { brand } from '@/data/brand';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { HomeHero, HomeProof, HomeResults, HomeProduct, HomeReliability, HomeSecurity, HomePricing, HomeGuestView, HomeAI, HomeTeam } from '@/components/home';
+import { HomeRecit, HomeProof, HomeResults, HomeProduct, HomeReliability, HomeSecurity, HomePricing, HomeGuestView, HomeAI, HomeTeam } from '@/components/home';
 import { Container, CtaBand, FaqList, Section, SectionHeader } from '@/components/ds';
 import { HOME_FAQ_KEYS } from '@/data/home-faq';
 import { HomePageJsonLd } from '@/components/seo';
 import { getDisplayPlans, getPricingPhase } from '@/data/pricing';
+import { clientLogos, homeClients } from '@/data/clients';
+import { stat } from '@/data/company-stats';
+import type { TextesImmersion } from '@/components/landing/crm-hotelier/Immersion';
+import type { Logo } from '@/components/landing/crm-hotelier/Logos';
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -51,12 +55,27 @@ export default async function HomePage({ params }: HomePageProps) {
   const t = await getTranslations({ locale, namespace: 'home2.cta' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const faq = await getTranslations({ locale, namespace: 'faq' });
+  // Intro animée : le récit de la page d'atterrissage CRM hôtelier, avec les boutons de l'accueil.
+  const lp = await getTranslations({ locale, namespace: 'lpCrmHotelier' });
+  const lang = locale === 'en' ? 'en' : 'fr';
+  const heroLp = lp.raw('hero') as TextesImmersion['hero'];
+  const recit: TextesImmersion = {
+    hero: { ...heroLp, demo: nav('startFree'), callback: nav('seeProduct'), demoHref: brand.demoPage, callbackHref: '#produit' },
+    story: lp.raw('story') as TextesImmersion['story'],
+  };
+  const chiffres = { pms: brand.pmsCompatibles[lang], whatsapp: stat('whatsappRead', lang), upsell: stat('upsellAccepted', lang) };
+  const logos: Logo[] = homeClients
+    .flatMap((name) => {
+      const logo = clientLogos[name];
+      return logo ? [{ alt: name, ...logo }] : [];
+    })
+    .slice(0, 8);
   const faqItems = HOME_FAQ_KEYS.map((key) => ({ question: faq(`items.${key}.question`), answer: faq(`items.${key}.answer`) }));
 
   return (
     <>
       <HomePageJsonLd locale={locale} />
-      <HomeHero />
+      <HomeRecit textes={recit} chiffres={chiffres} logos={logos}>
       <HomeProof />
       <HomeProduct />
       <HomeGuestView />
@@ -80,6 +99,7 @@ export default async function HomePage({ params }: HomePageProps) {
         primary={{ label: nav('startFree'), href: brand.demoPage }}
         secondary={{ label: nav('seeProduct'), href: '#produit' }}
       />
+      </HomeRecit>
     </>
   );
 }

@@ -20,7 +20,7 @@ import { lpLinkProps } from '@/components/landing/shared/lp-links';
 import { useSide } from '@/components/how-it-works/useSide';
 import { useStaticMode } from '@/components/how-it-works/useStaticMode';
 import { RAPPEL, demoHref, type Placement } from './liens';
-import { CARD, HEADER, at, timeOf, useWide, type Keys } from './moteur';
+import { CARD, HEADER, RYTHME, at, hauteurEnTete, timeOf, useWide, type Keys } from './moteur';
 import Figee from './Figee';
 import { Logos, type Logo } from './Logos';
 import { QUEUE, versions } from './versions';
@@ -42,6 +42,9 @@ export interface TextesHero extends LignesTitre {
   sub: string;
   demo: string;
   callback: string;
+  /** Liens propres à une page (l'accueil) ; sinon la démo suivie de la page d'atterrissage et l'ancre du rappel. */
+  demoHref?: string;
+  callbackHref?: string;
 }
 
 export interface TextesImmersion {
@@ -98,13 +101,13 @@ const lie = (text: string) => text.replace(/ (\S+)$/, ' $1');
 const hautPanneau = (stageH: number) => clamp(0.4 * stageH, 200, 330);
 
 function Actions({ hero, placement, center }: { hero: TextesHero; placement: Placement; center?: boolean }) {
-  const demo = demoHref(placement);
+  const demo = hero.demoHref ?? demoHref(placement);
   return (
     <div className={cn('mt-7 flex flex-col items-center gap-4 sm:flex-row sm:gap-7 lg:mt-9', center && 'justify-center')}>
       <ButtonLink href={demo} variant="accent" size="lg" className="whitespace-nowrap" {...lpLinkProps(demo)}>
         {hero.demo}
       </ButtonLink>
-      <a href={`#${RAPPEL}`} className="whitespace-nowrap text-[17px] font-medium text-[#EEF6F4] underline decoration-white/30 underline-offset-[6px] transition-colors hover:decoration-white">
+      <a href={hero.callbackHref ?? `#${RAPPEL}`} className={cn(CLAIR, 'whitespace-nowrap text-[17px] font-medium underline decoration-current/30 underline-offset-[6px] transition-colors hover:decoration-current')}>
         {hero.callback}
       </a>
     </div>
@@ -333,24 +336,51 @@ function useRecit(section: RefObject<HTMLElement | null>, stage: RefObject<HTMLE
   const { scrollY } = useScroll();
   const [etat, setEtat] = useState({ unit: 0, stageH: 0, stageW: 0 });
   const recit = useRef(0);
+  const cible = useRef(0);
+  const image = useRef(0);
   const time: MotionValue<JourneyTime> = useMotionValue(timeOf(CARD));
-  const update = () => {
+  /** Pose la position `s` : horloge des fiches et styles de la scène. */
+  const poser = (s: number) => {
+    recit.current = s;
+    time.set(timeOf(at(FICHES, s)));
+    ecrire.current?.(s);
+  };
+  /** La scène rejoint la position du défilement en douceur : la molette avance par crans, l'animation suit sans à-coups. */
+  const suivre = () => {
+    const ecart = cible.current - recit.current;
+    if (Math.abs(ecart) < 0.0005) {
+      image.current = 0;
+      poser(cible.current);
+      return;
+    }
+    poser(recit.current + ecart * 0.16);
+    image.current = requestAnimationFrame(suivre);
+  };
+  const update = (instant = false) => {
     const el = section.current;
     const st = stage.current;
     if (!el || !st) return;
-    const reste = queue * (st.offsetHeight + HEADER);
+    const hdr = hauteurEnTete();
+    const reste = queue * (st.offsetHeight + hdr);
     const unit = (el.offsetHeight - st.offsetHeight - reste) / ecrans;
-    const s = clamp((HEADER - el.getBoundingClientRect().top) / Math.max(1, unit), 0, ecrans);
-    recit.current = s;
-    time.set(timeOf(at(FICHES, s)));
+    cible.current = clamp((hdr - el.getBoundingClientRect().top) / Math.max(1, unit), 0, ecrans);
     setEtat((prev) => (prev.unit === unit && prev.stageW === st.offsetWidth && prev.stageH === st.offsetHeight ? prev : { unit, stageH: st.offsetHeight, stageW: st.offsetWidth }));
-    ecrire.current?.(s);
+    if (instant) {
+      cancelAnimationFrame(image.current);
+      image.current = 0;
+      poser(cible.current);
+    } else if (!image.current) image.current = requestAnimationFrame(suivre);
   };
-  useMotionValueEvent(scrollY, 'change', update);
+  useMotionValueEvent(scrollY, 'change', () => update());
   useEffect(() => {
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    const auRedimensionnement = () => update(true);
+    update(true);
+    window.addEventListener('resize', auRedimensionnement);
+    return () => {
+      window.removeEventListener('resize', auRedimensionnement);
+      cancelAnimationFrame(image.current);
+      image.current = 0;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ecrans, queue]);
   return { ...etat, recit, time };
@@ -385,7 +415,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const recit = useMemo(() => histoire(story, chiffres, wide, true), [story, chiffres, wide]);
   /** Hauteur de la section aux deux largeurs : `wide` est faux au serveur, le CSS prend la bonne sans attendre. */
   const hauteurs = useMemo(() => {
-    const h = (wideH: boolean) => `calc(${histoire(story, chiffres, wideH, true).ecrans * 100}svh + 100svh - ${HEADER}px + ${QUEUE * 100}svh)`;
+    const h = (wideH: boolean) => `calc(${histoire(story, chiffres, wideH, true).ecrans * RYTHME * 100}svh + 100svh - var(--recit-hdr, ${HEADER}px) + ${QUEUE * 100}svh)`;
     return { '--h-recit': h(false), '--h-recit-lg': h(true) };
   }, [story, chiffres]);
   /** Les blocs épinglés, dans l'ordre : chacun finit son fondu à mi-chemin de ses voisins. */
@@ -525,7 +555,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const aller = (cible: number) => {
     const el = section.current;
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - HEADER + cible * unit, behavior: 'smooth' });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hauteurEnTete() + cible * unit, behavior: 'smooth' });
   };
 
   // Un objet Three.js prend la main quand la nuée a fini sa forme ; la nuée reste en accompagnement.
@@ -608,7 +638,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
 
   return (
     <section ref={section} className={cn('relative h-(--h-recit) lg:h-(--h-recit-lg)', classe)} style={{ ...hauteurs, backgroundColor: 'var(--fd)' }}>
-      <div ref={stage} className="pointer-events-none sticky top-[61px] z-20 h-[calc(100svh_-_61px)] overflow-hidden" style={{ backgroundColor: PAPIER }}>
+      <div ref={stage} className="pointer-events-none sticky top-[var(--recit-hdr,61px)] z-20 h-[calc(100svh_-_var(--recit-hdr,61px))] overflow-hidden" style={{ backgroundColor: PAPIER }}>
         {/* La nuit de l'ouverture ; pendant le dézoom, un iris de papier s'ouvre depuis la carte de Sophie (échelle posée
             par `ecrire`, sur le compositeur). Un fondu enchaîné passait par un gris sale à mi-chemin. */}
         <div ref={nuit} aria-hidden className="absolute inset-0" style={{ backgroundColor: NUIT.couleur, backgroundImage: NUIT.image }} />
@@ -620,7 +650,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
         />
         <div className="relative flex justify-center pt-[2px] lg:absolute lg:inset-0 lg:items-center lg:pt-0">
           <div ref={holder} className="relative">
-            <div ref={visual} className="relative aspect-square w-[min(100vw,42svh)] opacity-0 lg:w-[min(60vw,860px,calc(118svh_-_61px))]">
+            <div ref={visual} className="relative aspect-square w-[min(100vw,42svh)] opacity-0 lg:w-[min(60vw,860px,calc(118svh_-_var(--recit-hdr,61px)))]">
               <Fiches libelles={story.card} side={side} time={time} />
             </div>
           </div>

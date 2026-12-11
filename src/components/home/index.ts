@@ -9,3 +9,4 @@ export { HomePricing } from './HomePricing';
 export { HomeGuestView } from './HomeGuestView';
 export { HomeAI } from './HomeAI';
 export { HomeTeam } from './HomeTeam';
+export { HomeRecit } from './HomeRecit';
