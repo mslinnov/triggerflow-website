@@ -212,11 +212,17 @@ export function poseEpingle(b: Pick<Bloc, 'at' | 'kind'>, s: number, avant = -In
  * Pauses de lecture : à chaque étape (texte et illustration), le défilement continue mais le récit s'arrête le temps
  * de `PALIER` écrans du récit. `p` = écrans défilés (pauses comprises), `s` = écrans du récit.
  */
-export const PALIER = 0.5;
+export const PALIER = 0.6;
 
-/** Les moments où le récit marque une pause : chaque texte calme, et la lecture du message de Sophie. */
+/**
+ * Les moments où le récit marque une pause : chaque texte calme, la lettre sortie de l'enveloppe (juste avant que la
+ * caméra y entre), la lecture du message de Sophie, et l'offre qu'elle choisit.
+ */
 export function paliersDe(h: Histoire): number[] {
-  return [...h.blocs.filter((b) => b.kind === 'calm').map((b) => b.at), (h.h.lu0 + h.h.lu1) / 2].sort((a, b) => a - b);
+  const choix = h.cles.filter((c) => c.forme === 'choix').map((c) => c.s);
+  const moments = [...h.blocs.filter((b) => b.kind === 'calm').map((b) => b.at), h.h.debut - 0.03, (h.h.lu0 + h.h.lu1) / 2];
+  if (choix.length) moments.push(choix[choix.length - 1]);
+  return moments.sort((a, b) => a - b);
 }
 
 /** Écrans défilés, pauses comprises. */

@@ -177,10 +177,10 @@ test('rideau : avant l’hydratation, la tenue de la version animée sous motion
 test('récit : pendant une pause de lecture, le défilement avance et le récit reste sur son étape', () => {
   for (const { recit } of RECITS) {
     const paliers = paliersDe(recit);
-    assert.ok(paliers.length >= 5, 'une pause par texte et pour le message');
+    assert.ok(paliers.length >= 7, 'une pause par texte, pour la lettre, le message et le choix de l’offre');
     // Aller-retour : chaque pause ramène à son étape, et le récit finit au même endroit qu'avant.
-    paliers.forEach((a) => assert.equal(versRecit(versDefilement(a, paliers), paliers), a));
-    assert.equal(versRecit(ecransDefiles(recit), paliers), recit.ecrans);
+    paliers.forEach((a) => assert.ok(Math.abs(versRecit(versDefilement(a, paliers), paliers) - a) < 1e-9));
+    assert.ok(Math.abs(versRecit(ecransDefiles(recit), paliers) - recit.ecrans) < 1e-9);
     // Le récit ne recule jamais quand on descend.
     let avant = -1;
     for (let p = 0; p <= ecransDefiles(recit); p += 0.01) {
