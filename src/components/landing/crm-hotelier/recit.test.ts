@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import gsap from 'gsap';
 import fr from '../../../../messages/fr.json';
 import { poserStyle } from './defilement';
-import { DEPART, estEpingle, histoire, poseEpingle, presence, segment, type NomForme, type TextesRecit } from './histoire';
+import { DEPART, PALIER, ecransDefiles, estEpingle, histoire, paliersDe, poseEpingle, presence, segment, versDefilement, versRecit, type NomForme, type TextesRecit } from './histoire';
 import { jourDe } from './jour';
 import { avancer, fermerRendu } from './objets3d';
 import { QUEUE, rideau, versions } from './versions';
@@ -82,8 +82,8 @@ test('récit : poserStyle n’écrit dans le DOM que si la valeur change', () =>
 test('récit : deux textes épinglés ne sont jamais visibles ensemble, chacun pleinement lisible en son milieu', () => {
   for (const { wide, trois, recit } of RECITS) {
     const ep = recit.blocs.filter((b) => estEpingle(b, wide));
-    // Sur téléphone, tous les textes calmes et l'appel sont épinglés ; sur ordinateur, l'appel seul.
-    assert.deepEqual(ep.map((b) => b.id), recit.blocs.filter((b) => (wide ? b.kind === 'cta' : b.kind !== 'cross')).map((b) => b.id));
+    // Tous les textes calmes et l'appel sont épinglés, sur téléphone comme sur ordinateur.
+    assert.deepEqual(ep.map((b) => b.id), recit.blocs.filter((b) => b.kind !== 'cross').map((b) => b.id));
     const vu = (i: number, s: number) => poseEpingle(ep[i], s, ep[i - 1]?.at, ep[i + 1]?.at).opacity;
     for (let s = 0; s <= recit.ecrans + 0.5; s += 0.005) {
       const ensemble = ep.filter((_, i) => vu(i, s) > 0.01).map((b) => b.id);
@@ -172,4 +172,25 @@ test('rideau : avant l’hydratation, la tenue de la version animée sous motion
   assert.ok(anime.includes(`-mt-[${QUEUE * 100}svh]`));
   assert.deepEqual(rideau(null).split(' '), anime.map((c) => `motion-safe:${c}`));
   assert.equal(rideau(true), '');
+});
+
+test('récit : pendant une pause de lecture, le défilement avance et le récit reste sur son étape', () => {
+  for (const { recit } of RECITS) {
+    const paliers = paliersDe(recit);
+    assert.ok(paliers.length >= 5, 'une pause par texte et pour le message');
+    // Aller-retour : chaque pause ramène à son étape, et le récit finit au même endroit qu'avant.
+    paliers.forEach((a) => assert.equal(versRecit(versDefilement(a, paliers), paliers), a));
+    assert.equal(versRecit(ecransDefiles(recit), paliers), recit.ecrans);
+    // Le récit ne recule jamais quand on descend.
+    let avant = -1;
+    for (let p = 0; p <= ecransDefiles(recit); p += 0.01) {
+      const s = versRecit(p, paliers);
+      assert.ok(s >= avant - 1e-9, `p = ${p.toFixed(2)}`);
+      avant = s;
+    }
+    // Au milieu d'une pause, une demi-pause de défilement ne bouge pas le récit.
+    const milieu = versDefilement(paliers[1], paliers);
+    assert.equal(versRecit(milieu - PALIER / 2, paliers), paliers[1]);
+    assert.equal(versRecit(milieu + PALIER / 2, paliers), paliers[1]);
+  }
 });

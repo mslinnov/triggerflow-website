@@ -180,8 +180,12 @@ export function presence(cles: readonly Cle[], nom: NomForme, s: number, entree 
   return 0;
 }
 
-/** Épinglé dans la scène : les textes calmes sur téléphone (ils tiennent sous la nuée) et l'appel à la démo partout. */
-export const estEpingle = (b: Bloc, wide: boolean): boolean => (b.kind === 'calm' && !wide) || b.kind === 'cta';
+/**
+ * Épinglé dans la scène : les textes calmes (sous la nuée sur téléphone, à côté sur ordinateur) et l'appel à la démo.
+ * Ils restent à l'écran pendant les pauses de lecture au lieu de défiler avec la page.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const estEpingle = (b: Bloc, wide: boolean): boolean => b.kind === 'calm' || b.kind === 'cta';
 
 /** Durée du fondu d'un bloc épinglé, en écrans défilés. */
 const FONDU_EPINGLE = 0.12;
@@ -202,4 +206,41 @@ export function poseEpingle(b: Pick<Bloc, 'at' | 'kind'>, s: number, avant = -In
   const opacity = 1 - clamp(hors / FONDU_EPINGLE);
   const glisse = -Math.sign(d) * (Math.min(Math.abs(d), tenu) * 70 + Math.pow(hors / FONDU_EPINGLE, 2) * 46);
   return { opacity, glisse };
+}
+
+/**
+ * Pauses de lecture : à chaque étape (texte et illustration), le défilement continue mais le récit s'arrête le temps
+ * de `PALIER` écrans du récit. `p` = écrans défilés (pauses comprises), `s` = écrans du récit.
+ */
+export const PALIER = 0.5;
+
+/** Les moments où le récit marque une pause : chaque texte calme, et la lecture du message de Sophie. */
+export function paliersDe(h: Histoire): number[] {
+  return [...h.blocs.filter((b) => b.kind === 'calm').map((b) => b.at), (h.h.lu0 + h.h.lu1) / 2].sort((a, b) => a - b);
+}
+
+/** Écrans défilés, pauses comprises. */
+export const ecransDefiles = (h: Histoire): number => h.ecrans + paliersDe(h).length * PALIER;
+
+/** Position du récit pour `p` écrans défilés. */
+export function versRecit(p: number, paliers: readonly number[]): number {
+  let decale = 0;
+  for (const a of paliers) {
+    const debut = a + decale;
+    if (p < debut) return p - decale;
+    if (p <= debut + PALIER) return a;
+    decale += PALIER;
+  }
+  return p - decale;
+}
+
+/** Écrans à défiler pour amener le récit à `s` (au milieu de la pause quand `s` en est une). */
+export function versDefilement(s: number, paliers: readonly number[]): number {
+  let decale = 0;
+  for (const a of paliers) {
+    if (s < a - 1e-6) break;
+    if (Math.abs(s - a) <= 1e-6) return a + decale + PALIER / 2;
+    decale += PALIER;
+  }
+  return s + decale;
 }

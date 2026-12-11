@@ -28,7 +28,7 @@ import { Titre, titreEntier, type LignesTitre } from './Titre';
 import { poserStyle, useOuvertureImperative } from './defilement';
 import { CENTRES, FICHE, OFFRE, RECUL, type Forme } from './formes';
 import { PAPIER, jourDe, poserJour, retirerJour, suivreOuvertureFixe, varsJour } from './jour';
-import { DEPART, ENTRY, estEpingle, histoire, montants, poseEpingle, presence, segment, type Bloc, type Chiffres, type Histoire, type NomForme, type Place, type TextesRecit } from './histoire';
+import { DEPART, ENTRY, ecransDefiles, estEpingle, histoire, montants, paliersDe, poseEpingle, presence, segment, versDefilement, versRecit, type Bloc, type Chiffres, type Histoire, type NomForme, type Place, type TextesRecit } from './histoire';
 import type { Cadre, Trou } from './Nuee';
 import type { EtatScene } from './Scene3D';
 import type { NomObjet } from './objets3d';
@@ -98,8 +98,6 @@ const VOILE = '[text-shadow:0_0_18px_var(--fd,#002B28),0_0_8px_var(--fd,#002B28)
 
 /** Dernier mot jamais seul sur sa ligne. */
 const lie = (text: string) => text.replace(/ (\S+)$/, ' $1');
-/** Fondu d'un texte qui défile, avant et après son temps de lecture (en écrans du récit). */
-const FONDU_TEXTE = 0.13;
 const hautPanneau = (stageH: number) => clamp(0.4 * stageH, 200, 330);
 
 function Actions({ hero, placement, center }: { hero: TextesHero; placement: Placement; center?: boolean }) {
@@ -334,14 +332,14 @@ function Rail({ recit, label, poserRef, aller, wide }: { recit: Histoire; label:
  * Défilement de la section épinglée : `s` en écrans défilés, l'horloge des fiches, et le passage au clair.
  * `s` vit dans une ref et `ecrire` pose les styles à chaque défilement : React ne se rend qu'au changement de taille.
  */
+/** `ecrans` : écrans défilés, pauses comprises ; `paliers` : les pauses de lecture (histoire.ts). */
 function useRecit(
   section: RefObject<HTMLElement | null>,
   stage: RefObject<HTMLElement | null>,
   ecrans: number,
+  paliers: readonly number[],
   queue: number,
   ecrire: RefObject<((s: number) => void) | null>,
-  /** Pose ce qui suit le défilement natif (les textes qui défilent), sans lissage pour ne pas trembler. */
-  tenir: RefObject<((s: number) => void) | null>,
 ) {
   const { scrollY } = useScroll();
   const [etat, setEtat] = useState({ unit: 0, stageH: 0, stageW: 0 });
@@ -373,8 +371,7 @@ function useRecit(
     const hdr = hauteurEnTete();
     const reste = queue * (st.offsetHeight + hdr);
     const unit = (el.offsetHeight - st.offsetHeight - reste) / ecrans;
-    cible.current = clamp((hdr - el.getBoundingClientRect().top) / Math.max(1, unit), 0, ecrans);
-    tenir.current?.(cible.current);
+    cible.current = versRecit(clamp((hdr - el.getBoundingClientRect().top) / Math.max(1, unit), 0, ecrans), paliers);
     setEtat((prev) => (prev.unit === unit && prev.stageW === st.offsetWidth && prev.stageH === st.offsetHeight ? prev : { unit, stageH: st.offsetHeight, stageW: st.offsetWidth }));
     if (instant) {
       cancelAnimationFrame(image.current);
@@ -393,8 +390,8 @@ function useRecit(
       image.current = 0;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ecrans, queue]);
-  return { ...etat, recit, time, cible };
+  }, [ecrans, paliers, queue]);
+  return { ...etat, recit, time };
 }
 
 /**
@@ -426,7 +423,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const recit = useMemo(() => histoire(story, chiffres, wide, true), [story, chiffres, wide]);
   /** Hauteur de la section aux deux largeurs : `wide` est faux au serveur, le CSS prend la bonne sans attendre. */
   const hauteurs = useMemo(() => {
-    const h = (wideH: boolean) => `calc(${histoire(story, chiffres, wideH, true).ecrans * RYTHME * 100}svh + 100svh - var(--recit-hdr, ${HEADER}px) + ${QUEUE * 100}svh)`;
+    const h = (wideH: boolean) => `calc(${ecransDefiles(histoire(story, chiffres, wideH, true)) * RYTHME * 100}svh + 100svh - var(--recit-hdr, ${HEADER}px) + ${QUEUE * 100}svh)`;
     return { '--h-recit': h(false), '--h-recit-lg': h(true) };
   }, [story, chiffres]);
   /** Les blocs épinglés, dans l'ordre : chacun finit son fondu à mi-chemin de ses voisins. */
@@ -444,21 +441,8 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const trous = useRef<(() => Trou[]) | null>(null);
   const queue = QUEUE;
   const ecrire = useRef<((s: number) => void) | null>(null);
-  const tenir = useRef<((s: number) => void) | null>(null);
-  const { unit, stageH, stageW, recit: instant, time, cible } = useRecit(section, stage, recit.ecrans, queue, ecrire, tenir);
-  /**
-   * Temps de lecture de chaque texte qui défile (en écrans) : arrivé au milieu de l'écran, il y reste le temps que le
-   * récit avance, puis repart. Il s'arrête avant d'atteindre la moitié de l'écart avec ses voisins.
-   */
-  const tenues = useMemo(() => {
-    const defilants = recit.blocs.map((b, j) => ({ b, j })).filter(({ b }) => !estEpingle(b, wide));
-    const t: number[] = recit.blocs.map(() => 0);
-    defilants.forEach(({ b, j }, i) => {
-      const ecart = Math.min(b.at - (defilants[i - 1]?.b.at ?? -Infinity), (defilants[i + 1]?.b.at ?? Infinity) - b.at);
-      t[j] = clamp(ecart / 2 - FONDU_TEXTE, 0, 0.5);
-    });
-    return t;
-  }, [recit, wide]);
+  const paliers = useMemo(() => paliersDe(recit), [recit]);
+  const { unit, stageH, stageW, recit: instant, time } = useRecit(section, stage, ecransDefiles(recit), paliers, queue, ecrire);
   const [visual, side] = useSide();
   const ouverture = useOuvertureImperative(side, { stage, holder, visual, bloc, gap });
   const calqueNuee = useRef<HTMLDivElement>(null);
@@ -580,7 +564,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const aller = (cible: number) => {
     const el = section.current;
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hauteurEnTete() + cible * unit, behavior: 'smooth' });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hauteurEnTete() + versDefilement(cible, paliers) * unit, behavior: 'smooth' });
   };
 
   // Un objet Three.js prend la main quand la nuée a fini sa forme ; la nuée reste en accompagnement.
@@ -650,25 +634,15 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
     poserStyle(calqueNuee.current, 'opacity', String(1 - 0.7 * poser3d(s)));
     blocsEpingles.forEach((_, i) => pose(i, s));
     recit.blocs.forEach((b, j) => {
-      if (b.kind === 'calm' && !estEpingle(b, wide)) poserStyle(calmes.current[j], 'opacity', String(1 - clamp((Math.abs(s - b.at) - tenues[j]) / FONDU_TEXTE)));
+      if (b.kind === 'calm' && !estEpingle(b, wide)) poserStyle(calmes.current[j], 'opacity', String(1 - clamp((Math.abs(s - b.at) - 0.2) / 0.13)));
     });
     rail.current?.(s);
   };
   // Après chaque rendu (taille, chargement des formes ou de la 3D) : le défilement prend l'écrivain à jour, les styles repartent de la position courante.
   useEffect(() => retirerJour, []);
-  /** Les textes qui défilent : décalés du défilement pendant leur temps de lecture, ils restent au milieu de l'écran. */
-  const tenirTextes = (s: number) => {
-    recit.blocs.forEach((b, j) => {
-      if (estEpingle(b, wide)) return;
-      const decale = clamp(s - b.at, -tenues[j], tenues[j]) * unit;
-      poserStyle(calmes.current[j], 'transform', `translateY(${decale.toFixed(1)}px)`);
-    });
-  };
   useLayoutEffect(() => {
     ecrire.current = ecrireTout;
-    tenir.current = tenirTextes;
     ecrireTout(instant.current);
-    tenirTextes(cible.current);
   });
 
   return (
@@ -740,9 +714,13 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
             }}
             className={cn(
               'invisible absolute z-20 opacity-0',
-              b.kind === 'cta' ? 'inset-x-0 mx-auto w-[min(88vw,340px)] -translate-y-1/2 text-center sm:w-[480px] lg:w-[520px]' : 'inset-x-5 -translate-y-1/2',
+              b.kind === 'cta'
+                ? 'inset-x-0 mx-auto w-[min(88vw,340px)] -translate-y-1/2 text-center sm:w-[480px] lg:w-[520px]'
+                : wide
+                  ? cn('w-[min(42vw,620px)] -translate-y-1/2', b.side === 'right' ? 'right-[max(5vw,calc(50vw_-_620px))]' : 'left-[max(5vw,calc(50vw_-_620px))]')
+                  : 'inset-x-5 -translate-y-1/2',
             )}
-            style={{ top: b.kind === 'cta' ? (wide ? 0.44 : 0.42) * stageH : panneau + (stageH - panneau) / 2 - 4 }}
+            style={{ top: b.kind === 'cta' ? (wide ? 0.44 : 0.42) * stageH : wide ? stageH / 2 : panneau + (stageH - panneau) / 2 - 4 }}
           >
             {b.id === 'fiche' ? <FicheTelephone capture={story.captureMobile} /> : <Texte bloc={b} wide={wide} hero={hero} />}
           </div>

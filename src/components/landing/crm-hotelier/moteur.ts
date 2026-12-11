@@ -24,7 +24,7 @@ export function poserEnTete(px: number | null) {
 }
 
 /** Écrans de défilement par « écran » du récit : plus grand, le récit avance plus lentement sous la molette. */
-export const RYTHME = 1.6;
+export const RYTHME = 1.2;
 
 export const timeOf = (p: number): JourneyTime => toJourneyTime(p * (1 - INTRO_SHARE) + INTRO_SHARE);
 /** La carte de Sophie en grand : le départ des fiches. */
