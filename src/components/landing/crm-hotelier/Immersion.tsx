@@ -724,10 +724,10 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
         {/* La vraie fiche client de TriggerFlow, dans le cadre que les points dessinent. */}
         <figure ref={capture} className="invisible absolute left-0 top-0 z-10 opacity-0">
             <Image
-              src="/images/lp/crm-hotelier/fiche-client-fil-2x.webp"
+              src="/images/lp/crm-hotelier/fiche-client-sejours-2x.webp"
               alt={story.capture.alt}
-              width={1360}
-              height={840}
+              width={1400}
+              height={864}
               sizes="(min-width: 1024px) 640px, 60vw"
               className="h-auto w-full rounded-[12px] lg:rounded-[16px]"
             />

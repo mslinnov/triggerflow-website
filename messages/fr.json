@@ -3095,7 +3095,7 @@
       ],
       "chosen": "Petit-déjeuner pour deux, deux matins : +72 €",
       "capture": {
-        "alt": "La fiche d’un client dans TriggerFlow : son arrivée, le SMS de bienvenue et les e-mails reçus avant",
+        "alt": "La fiche d’un client dans TriggerFlow : ses coordonnées et ses séjours, avec dates et montants, remontés du PMS",
         "caption": "La fiche client dans TriggerFlow, sur un compte de démonstration."
       },
       "captureMobile": {

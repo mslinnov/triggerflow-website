@@ -3095,7 +3095,7 @@
       ],
       "chosen": "Breakfast for two, two mornings: +€72",
       "capture": {
-        "alt": "A guest profile in TriggerFlow: their arrival, the welcome SMS and the emails sent beforehand",
+        "alt": "A guest profile in TriggerFlow: contact details and stays, with dates and amounts, synced from the PMS",
         "caption": "The guest profile in TriggerFlow, on a demo account."
       },
       "captureMobile": {
