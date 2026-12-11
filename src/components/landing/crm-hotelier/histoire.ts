@@ -36,6 +36,8 @@ export interface TextesRecit {
   middle: TexteEtape;
   /** `greeting` et `short` : la lettre de l'enveloppe 3D, plus courte que le message lu. */
   message: { title: string; when: string; time: string; from: string; subject: string; body: string; greeting: string; short: readonly string[]; offer: string; offerDetail: string; price: string; button: string };
+  /** Le check-in en ligne que Sophie a rempli : ce que l'hôtel récupère (moment H). */
+  checkin: { title: string; kind: string; status: string; when: string; rows: readonly (readonly [string, string])[]; footer: string };
   offers: readonly string[];
   chosen: string;
   capture: { alt: string; caption: string };
@@ -123,9 +125,8 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
     tenir(0.44);
   }
 
-  // 2. Avant l'arrivée. Sur ordinateur avec la 3D, la lettre de l'enveloppe se lit : le titre de l'étape s'y pose.
-  // Ailleurs (téléphone, où la lettre est petite, et version sans 3D), la caméra va lire le message (H).
-  const lecture = !(trois && wide);
+  // 2. Avant l'arrivée : la lettre invite Sophie au check-in en ligne, puis la caméra va lire ce qu'elle a rempli (H).
+  const lecture = true;
   vers('enveloppe', 'centre');
   const e0 = s;
   tenir(trois ? 0.9 : 0.08);

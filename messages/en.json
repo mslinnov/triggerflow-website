@@ -3079,21 +3079,19 @@
         "subject": "Sophie, your stay is coming up",
         "body": "Your room will be ready on Friday. How about breakfast in your room on both mornings?",
         "greeting": "Hello Sophie,",
-        "short": [
-          "Your room will be ready on Friday.",
-          "How about breakfast in your room?"
-        ],
-        "offer": "In-room breakfast",
-        "offerDetail": "2 guests · 2 mornings · €18 per guest",
+        "short": ["Your room will be ready on Friday.", "Get your arrival ready online."],
+        "offer": "Online check-in",
+        "offerDetail": "Arrival time, contact details, preferences",
         "price": "€72",
-        "button": "Add to my stay"
+        "button": "Prepare my arrival"
       },
+      "checkin": {"title": "Sophie gets ready to arrive. Her profile fills in.", "kind": "Online check-in", "status": "Completed", "when": "Wed", "rows": [["Arrival time", "6:30 pm"], ["Personal email", "sophie.martin@example.com"], ["Guests", "2 adults"], ["Room", "Quiet, double bed"], ["Occasion", "Sophie's birthday"]], "footer": "Saved on Sophie's profile and in your PMS."},
       "offers": [
         "Room upgrade",
         "Parking",
         "Breakfast"
       ],
-      "chosen": "In-room breakfast, €72",
+      "chosen": "Breakfast for two, two mornings: €72",
       "capture": {
         "alt": "A guest profile in TriggerFlow: their arrival, the welcome SMS and the emails sent beforehand",
         "caption": "The guest profile in TriggerFlow, on a demo account."

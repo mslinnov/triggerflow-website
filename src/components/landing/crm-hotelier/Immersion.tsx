@@ -236,35 +236,31 @@ function PmsCompatibles({ chiffre }: { chiffre: readonly [string, string] }) {
 }
 
 /**
- * Le message que Sophie reçoit avant son arrivée : la caméra vient le lire (H). La forme reprend les gabarits
- * d'e-mail de TriggerFlow (src/data/calendrier-mjml/) : fond gris, corps blanc, nom de l'hôtel centré sur un filet,
- * texte centré, bouton pilule en capitales. Au-dessus, la ligne de la boîte de réception.
+ * Le check-in en ligne que Sophie a rempli, tel que l'hôtel le reçoit : la caméra vient le lire (H). La forme reprend
+ * la carte de réponse de TriggerFlow : le nom du formulaire, son statut, les réponses ligne à ligne.
  */
-function Message({ m }: { m: TextesRecit['message'] }) {
+function Checkin({ c }: { c: TextesRecit['checkin'] }) {
   return (
-    <div className="w-[min(88vw,392px)] overflow-hidden rounded-[16px] bg-[#F4F4F4] text-left text-[#2B2B2B] shadow-[0_30px_70px_-30px_rgba(0,14,12,0.9)]">
-      <div className="border-b border-[#E2E2E2] bg-white px-5 py-3.5">
-        <p className="flex items-baseline justify-between gap-3 text-[13px] text-ink-3">
-          <span className="font-medium text-ink">{m.from}</span>
-          <span className={cn(CONDENSE, 'whitespace-nowrap text-[14px] tracking-[0.01em]')}>
-            {m.when}, {m.time}
-          </span>
+    <div className="w-[min(88vw,420px)] overflow-hidden rounded-[16px] bg-white text-left text-ink shadow-[0_30px_70px_-30px_rgba(0,14,12,0.9)]">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+        <p className="flex items-center gap-2 text-[15px] font-medium">
+          {c.kind}
+          <span className="rounded-full bg-[#E2F3E8] px-2 py-0.5 text-[11.5px] font-medium text-[#1D7845]">{c.status}</span>
         </p>
-        <p className="mt-1 text-[15.5px] font-medium leading-[1.3] text-ink">{m.subject}</p>
+        <span className={cn(CONDENSE, 'text-[14px] text-ink-3')}>{c.when}</span>
       </div>
-      <div className="m-3 rounded-[4px] bg-white px-6 pb-6 pt-5 text-center lg:px-8">
-        <p className="text-[19px] tracking-[0.01em]">{m.from}</p>
-        <div aria-hidden className="mx-14 mt-3 h-px bg-[#E2E2E2]" />
-        <p className="mt-5 text-pretty text-[15px] leading-[1.55]">{m.body}</p>
-        <div className="mt-5 flex items-center justify-between gap-3 rounded-[12px] bg-[#EEF5F3] px-4 py-3 text-left">
-          <p>
-            <span className="block text-[15px] font-medium">{m.offer}</span>
-            <span className="mt-0.5 block text-[12.5px] text-ink-3">{m.offerDetail}</span>
-          </p>
-          <span className={cn(CONDENSE, 'whitespace-nowrap rounded-full bg-peach px-2.5 py-0.5 text-[16.5px]')}>{m.price}</span>
-        </div>
-        <p className="mx-auto mt-5 w-fit rounded-full bg-[#2B2B2B] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-white">{m.button}</p>
-      </div>
+      <dl className="divide-y divide-line px-5">
+        {c.rows.map(([label, valeur]) => (
+          <div key={label} className="flex items-baseline justify-between gap-4 py-2.5 text-[14.5px]">
+            <dt className="text-ink-3">{label}</dt>
+            <dd className="text-right font-medium">{valeur}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="flex items-center gap-2 bg-[#EEF5F3] px-5 py-3 text-[13.5px] text-[#257A6C]">
+        <span aria-hidden>✓</span>
+        {c.footer}
+      </p>
     </div>
   );
 }
@@ -736,9 +732,9 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
             <h2
               className={cn(CLAIR, VOILE, 'mb-5 font-medium text-center text-[length:23px] leading-[1.1] tracking-[-0.03em] lg:mb-7 lg:text-[length:34px]')}
             >
-              {story.message.title}
+              {story.checkin.title}
             </h2>
-            {recit.lecture && <Message m={story.message} />}
+            <Checkin c={story.checkin} />
         </div>
 
         {/* Les textes épinglés : sur téléphone ils tiennent sous la nuée ; l'appel à la démo se pose sur la scène calmée. */}
@@ -845,8 +841,8 @@ function Fixe({ textes, chiffres, logos, classe, inerte, sousActions }: PropsVer
               {b.kind === 'calm' && <Figee forme={b.id === 'ventes' ? 'choix' : b.forme} />}
               {b.id === 'pms' && (
                 <div className="mt-8 flex flex-col items-start lg:col-span-2 lg:mt-10 lg:items-center">
-                  <h2 className={cn(CLAIR, 'mb-5 text-[24px] font-normal tracking-[-0.03em] lg:text-[34px] lg:font-light')}>{story.message.title}</h2>
-                  <Message m={story.message} />
+                  <h2 className={cn(CLAIR, 'mb-5 text-[24px] font-normal tracking-[-0.03em] lg:text-[34px] lg:font-light')}>{story.checkin.title}</h2>
+                  <Checkin c={story.checkin} />
                 </div>
               )}
             </li>

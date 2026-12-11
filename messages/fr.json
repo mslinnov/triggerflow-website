@@ -3079,21 +3079,19 @@
         "subject": "Sophie, votre séjour approche",
         "body": "Votre chambre vous attend vendredi. Envie du petit-déjeuner en chambre pour vos deux matins ?",
         "greeting": "Bonjour Sophie,",
-        "short": [
-          "Votre chambre vous attend vendredi.",
-          "Envie du petit-déjeuner en chambre ?"
-        ],
-        "offer": "Petit-déjeuner en chambre",
-        "offerDetail": "2 pers. · 2 matins · 18 € par personne",
+        "short": ["Votre chambre vous attend vendredi.", "Préparez votre arrivée en ligne."],
+        "offer": "Check-in en ligne",
+        "offerDetail": "Heure d'arrivée, coordonnées, préférences",
         "price": "72 €",
-        "button": "Ajouter à mon séjour"
+        "button": "Préparer mon arrivée"
       },
+      "checkin": {"title": "Sophie prépare son arrivée. Sa fiche se remplit.", "kind": "Check-in en ligne", "status": "Rempli", "when": "J-2", "rows": [["Heure d'arrivée", "18 h 30"], ["E-mail personnel", "sophie.martin@exemple.fr"], ["Voyageurs", "2 adultes"], ["Chambre", "Calme, lit double"], ["Occasion", "Anniversaire de Sophie"]], "footer": "Enregistré sur la fiche de Sophie et dans votre PMS."},
       "offers": [
         "Surclassement",
         "Parking",
         "Petit-déjeuner"
       ],
-      "chosen": "Petit-déjeuner en chambre, 72 €",
+      "chosen": "Petit-déjeuner pour deux, deux matins : 72 €",
       "capture": {
         "alt": "La fiche d’un client dans TriggerFlow : son arrivée, le SMS de bienvenue et les e-mails reçus avant",
         "caption": "La fiche client dans TriggerFlow, sur un compte de démonstration."

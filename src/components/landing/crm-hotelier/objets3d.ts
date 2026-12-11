@@ -337,7 +337,7 @@ function enveloppe(a: Atelier, b: Boite, { message: m }: TextesObjets): Objet {
     corps.add(m);
   }
 
-  /** La lettre : blanche, l'en-tête de l'hôtel, « Bonjour Sophie », l'offre et son détail, le bouton pêche. */
+  /** La lettre : blanche, l'en-tête de l'hôtel, « Bonjour Sophie », l'invitation au check-in en ligne, le bouton pêche. */
   const LW = W * 0.88;
   const LH = H * 0.9;
   // 2048 px de large : la lettre reste nette sur un écran Retina quand elle vient au premier plan.
@@ -373,7 +373,7 @@ function enveloppe(a: Atelier, b: Boite, { message: m }: TextesObjets): Objet {
       ctx.fillStyle = '#344E4A';
       ctx.font = police(400, h * 0.05);
       m.short.slice(0, 2).forEach((ligne, i) => ctx.fillText(ligne, x0, h * (0.39 + i * 0.07)));
-      // L'offre : son nom, son détail (pour qui, combien de matins, le prix unitaire), le total en pêche foncée.
+      // La case du check-in en ligne : son nom et ce qu'il demande.
       ctx.fillStyle = '#EEF5F3';
       ctx.beginPath();
       ctx.roundRect(x0, h * 0.53, x1 - x0, h * 0.19, h * 0.03);
@@ -384,10 +384,15 @@ function enveloppe(a: Atelier, b: Boite, { message: m }: TextesObjets): Objet {
       ctx.fillStyle = '#5B6B68';
       ctx.font = police(400, h * 0.038);
       ctx.fillText(m.offerDetail, w * 0.11, h * 0.675);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#B2541C';
-      ctx.font = police(600, h * 0.066);
-      ctx.fillText(m.price, w * 0.89, h * 0.652);
+      // Une flèche à droite : la case mène au formulaire (le prix vient plus tard, avec l'offre choisie).
+      ctx.strokeStyle = '#257A6C';
+      ctx.lineWidth = h * 0.009;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.86, h * 0.6);
+      ctx.lineTo(w * 0.885, h * 0.625);
+      ctx.lineTo(w * 0.86, h * 0.65);
+      ctx.stroke();
       // Le bouton : pêche, texte vert nuit (l'action, comme sur le site).
       ctx.textAlign = 'center';
       ctx.fillStyle = '#FFCFA2';
