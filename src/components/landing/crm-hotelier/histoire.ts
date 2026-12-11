@@ -151,7 +151,8 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
   blocs.push({ id: 'ventes', kind: 'calm', side: 'right', title: t.sales.title, text: t.sales.text, chiffre: [c.upsell, t.sales.figureLabel], at: s + 0.24, forme: 'offres' });
   tenir(0.26);
   vers('choix', face('right'), 0.1);
-  tenir(0.14);
+  // Sur téléphone, le texte des ventes tient sous l'offre choisie : le choix dure le temps que ce texte parte.
+  tenir(wide ? 0.14 : 0.3);
 
   // 4. Le paiement : sans la 3D, le texte traverse la carte de points (J).
   const traverse = !trois;

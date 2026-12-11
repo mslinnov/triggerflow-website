@@ -582,7 +582,10 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
       };
       const o1 = presence(recit.cles, 'offres', sl, 0.62, 0.3);
       CENTRES.forEach(([x, y], g) => place(etiquettes.current[g], x, y + OFFRE / 2 + 0.06, o1));
-      place(etiquettes.current[3], RECUL[2][0], RECUL[2][1] + OFFRE * 0.75 + 0.16, presence(recit.cles, 'choix', sl, 0.62, 0.3));
+      // Sur téléphone, l'étiquette du choix tombe sur le texte des ventes : elle attend qu'il soit parti.
+      const ventes = recit.blocs.find((b) => b.id === 'ventes');
+      const libre = wide || !ventes ? 1 : clamp(1 - 2 * poseEpingle(ventes, sl).opacity);
+      place(etiquettes.current[3], RECUL[2][0], RECUL[2][1] + OFFRE * 0.75 + 0.16, presence(recit.cles, 'choix', sl, 0.62, 0.3) * libre);
       const msg = message.current;
       if (msg) {
         const entre = clamp((sl - recit.h.debut) / (recit.h.lu0 - recit.h.debut));
@@ -596,7 +599,7 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
         msg.style.setProperty('transform', recit.lecture ? `translate(-50%, -50%) scale(${scale})` : 'translateX(-50%)');
       }
     },
-    [recit],
+    [recit, wide],
   );
 
   const aller = (cible: number) => {
