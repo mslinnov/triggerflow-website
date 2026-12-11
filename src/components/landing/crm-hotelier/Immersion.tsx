@@ -98,6 +98,8 @@ const VOILE = '[text-shadow:0_0_18px_var(--fd,#002B28),0_0_8px_var(--fd,#002B28)
 
 /** Dernier mot jamais seul sur sa ligne. */
 const lie = (text: string) => text.replace(/ (\S+)$/, ' $1');
+/** Fondu d'un texte qui défile, avant et après son temps de lecture (en écrans du récit). */
+const FONDU_TEXTE = 0.13;
 const hautPanneau = (stageH: number) => clamp(0.4 * stageH, 200, 330);
 
 function Actions({ hero, placement, center }: { hero: TextesHero; placement: Placement; center?: boolean }) {
@@ -332,7 +334,15 @@ function Rail({ recit, label, poserRef, aller, wide }: { recit: Histoire; label:
  * Défilement de la section épinglée : `s` en écrans défilés, l'horloge des fiches, et le passage au clair.
  * `s` vit dans une ref et `ecrire` pose les styles à chaque défilement : React ne se rend qu'au changement de taille.
  */
-function useRecit(section: RefObject<HTMLElement | null>, stage: RefObject<HTMLElement | null>, ecrans: number, queue: number, ecrire: RefObject<((s: number) => void) | null>) {
+function useRecit(
+  section: RefObject<HTMLElement | null>,
+  stage: RefObject<HTMLElement | null>,
+  ecrans: number,
+  queue: number,
+  ecrire: RefObject<((s: number) => void) | null>,
+  /** Pose ce qui suit le défilement natif (les textes qui défilent), sans lissage pour ne pas trembler. */
+  tenir: RefObject<((s: number) => void) | null>,
+) {
   const { scrollY } = useScroll();
   const [etat, setEtat] = useState({ unit: 0, stageH: 0, stageW: 0 });
   const recit = useRef(0);
@@ -364,6 +374,7 @@ function useRecit(section: RefObject<HTMLElement | null>, stage: RefObject<HTMLE
     const reste = queue * (st.offsetHeight + hdr);
     const unit = (el.offsetHeight - st.offsetHeight - reste) / ecrans;
     cible.current = clamp((hdr - el.getBoundingClientRect().top) / Math.max(1, unit), 0, ecrans);
+    tenir.current?.(cible.current);
     setEtat((prev) => (prev.unit === unit && prev.stageW === st.offsetWidth && prev.stageH === st.offsetHeight ? prev : { unit, stageH: st.offsetHeight, stageW: st.offsetWidth }));
     if (instant) {
       cancelAnimationFrame(image.current);
@@ -383,7 +394,7 @@ function useRecit(section: RefObject<HTMLElement | null>, stage: RefObject<HTMLE
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ecrans, queue]);
-  return { ...etat, recit, time };
+  return { ...etat, recit, time, cible };
 }
 
 /**
@@ -433,7 +444,21 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
   const trous = useRef<(() => Trou[]) | null>(null);
   const queue = QUEUE;
   const ecrire = useRef<((s: number) => void) | null>(null);
-  const { unit, stageH, stageW, recit: instant, time } = useRecit(section, stage, recit.ecrans, queue, ecrire);
+  const tenir = useRef<((s: number) => void) | null>(null);
+  const { unit, stageH, stageW, recit: instant, time, cible } = useRecit(section, stage, recit.ecrans, queue, ecrire, tenir);
+  /**
+   * Temps de lecture de chaque texte qui défile (en écrans) : arrivé au milieu de l'écran, il y reste le temps que le
+   * récit avance, puis repart. Il s'arrête avant d'atteindre la moitié de l'écart avec ses voisins.
+   */
+  const tenues = useMemo(() => {
+    const defilants = recit.blocs.map((b, j) => ({ b, j })).filter(({ b }) => !estEpingle(b, wide));
+    const t: number[] = recit.blocs.map(() => 0);
+    defilants.forEach(({ b, j }, i) => {
+      const ecart = Math.min(b.at - (defilants[i - 1]?.b.at ?? -Infinity), (defilants[i + 1]?.b.at ?? Infinity) - b.at);
+      t[j] = clamp(ecart / 2 - FONDU_TEXTE, 0, 0.5);
+    });
+    return t;
+  }, [recit, wide]);
   const [visual, side] = useSide();
   const ouverture = useOuvertureImperative(side, { stage, holder, visual, bloc, gap });
   const calqueNuee = useRef<HTMLDivElement>(null);
@@ -625,15 +650,25 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
     poserStyle(calqueNuee.current, 'opacity', String(1 - 0.7 * poser3d(s)));
     blocsEpingles.forEach((_, i) => pose(i, s));
     recit.blocs.forEach((b, j) => {
-      if (b.kind === 'calm' && !estEpingle(b, wide)) poserStyle(calmes.current[j], 'opacity', String(1 - clamp((Math.abs(s - b.at) - 0.2) / 0.13)));
+      if (b.kind === 'calm' && !estEpingle(b, wide)) poserStyle(calmes.current[j], 'opacity', String(1 - clamp((Math.abs(s - b.at) - tenues[j]) / FONDU_TEXTE)));
     });
     rail.current?.(s);
   };
   // Après chaque rendu (taille, chargement des formes ou de la 3D) : le défilement prend l'écrivain à jour, les styles repartent de la position courante.
   useEffect(() => retirerJour, []);
+  /** Les textes qui défilent : décalés du défilement pendant leur temps de lecture, ils restent au milieu de l'écran. */
+  const tenirTextes = (s: number) => {
+    recit.blocs.forEach((b, j) => {
+      if (estEpingle(b, wide)) return;
+      const decale = clamp(s - b.at, -tenues[j], tenues[j]) * unit;
+      poserStyle(calmes.current[j], 'transform', `translateY(${decale.toFixed(1)}px)`);
+    });
+  };
   useLayoutEffect(() => {
     ecrire.current = ecrireTout;
+    tenir.current = tenirTextes;
     ecrireTout(instant.current);
+    tenirTextes(cible.current);
   });
 
   return (
