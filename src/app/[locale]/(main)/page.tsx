@@ -55,12 +55,25 @@ export default async function HomePage({ params }: HomePageProps) {
   const t = await getTranslations({ locale, namespace: 'home2.cta' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const faq = await getTranslations({ locale, namespace: 'faq' });
-  // Intro animée : le récit de la page d'atterrissage CRM hôtelier, avec les boutons de l'accueil.
+  // Intro animée : le récit de la page d'atterrissage CRM hôtelier, avec le titre et les boutons de l'accueil.
   const lp = await getTranslations({ locale, namespace: 'lpCrmHotelier' });
   const lang = locale === 'en' ? 'en' : 'fr';
+  const intro = await getTranslations({ locale, namespace: 'home2' });
   const heroLp = lp.raw('hero') as TextesImmersion['hero'];
   const recit: TextesImmersion = {
-    hero: { ...heroLp, demo: nav('startFree'), callback: nav('seeProduct'), demoHref: brand.demoPage, callbackHref: '#produit' },
+    // La promesse de l'accueil (« qui s'adapte à votre hôtel »), le récit de la page d'atterrissage.
+    hero: {
+      ...heroLp,
+      line1: intro('intro.line1'),
+      line2: intro('intro.line2'),
+      line3: intro('intro.line3'),
+      line4: intro('intro.line4'),
+      sub: intro('hero.subtitle'),
+      demo: nav('startFree'),
+      callback: nav('seeProduct'),
+      demoHref: brand.demoPage,
+      callbackHref: '#produit',
+    },
     story: lp.raw('story') as TextesImmersion['story'],
   };
   const chiffres = { pms: brand.pmsCompatibles[lang], whatsapp: stat('whatsappRead', lang), upsell: stat('upsellAccepted', lang) };

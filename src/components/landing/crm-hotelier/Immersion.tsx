@@ -9,7 +9,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from 'framer-motion';
 import { dotRadius } from '@/lib/how-it-works/intro';
 import { clamp, easeInOut, lerp, smooth } from '@/lib/how-it-works/math';
@@ -56,6 +56,8 @@ interface Props {
   textes: TextesImmersion;
   chiffres: Chiffres;
   logos: readonly Logo[];
+  /** Sous les boutons du héros (l'accueil : réassurance et lien pour passer l'intro). */
+  sousActions?: ReactNode;
 }
 
 interface PropsVersion extends Props {
@@ -417,7 +419,7 @@ function useScene3DPrete(): boolean {
   return prete;
 }
 
-function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
+function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) {
   const { hero, story } = textes;
   const wide = useWide();
   const recit = useMemo(() => histoire(story, chiffres, wide, true), [story, chiffres, wide]);
@@ -733,6 +735,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
           <Titre lignes={hero} gap={gap} className={cn(CLAIR, 'font-normal tracking-[-0.035em] lg:font-light', 'text-[10.8vw] leading-[1.04] sm:text-[60px] lg:text-[min(6vw,92px)] lg:leading-[1.02]')} />
           <p className={cn(CORPS, 'mx-auto mt-6 max-w-[34ch] text-pretty text-[17px] leading-[1.45] lg:mt-8 lg:max-w-[50ch] lg:text-[21px]')}>{hero.sub}</p>
           <Actions hero={hero} placement="hero" center />
+          {sousActions}
           <div className="absolute inset-x-0 bottom-5 mx-auto max-w-[1240px] px-4 lg:bottom-8 lg:px-8">
             <Logos logos={logos} dark />
           </div>
@@ -783,7 +786,7 @@ function Animee({ textes, chiffres, logos, classe }: PropsVersion) {
 }
 
 /** `inerte` : servie avant l'hydratation à côté de la version animée, elle ne touche pas encore à l'en-tête. */
-function Fixe({ textes, chiffres, logos, classe, inerte }: PropsVersion & { inerte: boolean }) {
+function Fixe({ textes, chiffres, logos, classe, inerte, sousActions }: PropsVersion & { inerte: boolean }) {
   const { hero, story } = textes;
   const recit = useMemo(() => histoire(story, chiffres), [story, chiffres]);
   const ouverture = useRef<HTMLDivElement>(null);
@@ -794,6 +797,7 @@ function Fixe({ textes, chiffres, logos, classe, inerte }: PropsVersion & { iner
         <h1 className={cn(CLAIR, 'max-w-[14ch] text-[42px] font-normal leading-[1.04] tracking-[-0.035em] lg:text-[92px] lg:font-light lg:leading-[1.02]')}>{titreEntier(hero)}</h1>
         <p className={cn(CORPS, 'mt-6 max-w-[50ch] text-[17px] leading-[1.45] lg:text-[21px]')}>{hero.sub}</p>
         <Actions hero={hero} placement="hero" />
+        {sousActions}
         <Logos logos={logos} dark className="mt-12" />
       </div>
       {/* Le récit sur le papier, comme la version animée. */}

@@ -3656,6 +3656,13 @@
     "demoShort": "Demo"
   },
   "home2": {
+    "intro": {
+      "line1": "The hotel CRM",
+      "line2": "that adapts",
+      "line3": "to",
+      "line4": "your hotel.",
+      "skip": "Skip the intro"
+    },
     "meta": {
       "title": "TriggerFlow | The hotel CRM that fits your hotel",
       "description": "Flows, segments, messages, forms, offers: build the exact guest journey your property needs, synced with your PMS. Hosted in France, delivered turnkey."

@@ -3934,6 +3934,13 @@
     "demoShort": "Démo"
   },
   "home2": {
+    "intro": {
+      "line1": "Le CRM hôtelier",
+      "line2": "qui s'adapte",
+      "line3": "à",
+      "line4": "votre hôtel.",
+      "skip": "Passer l'intro"
+    },
     "meta": {
       "title": "TriggerFlow | Le CRM hôtelier qui s'adapte à votre hôtel",
       "description": "Flows, segments, messages, formulaires, offres : construisez le parcours client exact de votre hôtel, synchronisé avec votre PMS. Hébergé en France, livré clé en main."
