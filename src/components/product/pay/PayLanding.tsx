@@ -4,7 +4,6 @@ import { Container, CtaBand, DsButton, Eyebrow, FaqList, ProductFrame, Section, 
 import { PricingReassurance } from '@/components/pricing/PricingReassurance';
 import { brand } from '@/data/brand';
 import { clientLogos } from '@/data/clients';
-import { stat } from '@/data/company-stats';
 import { payLanding as c } from '@/content/products/pay-landing';
 
 const TYPE_ICONS = [CreditCard, Lock, Wallet];
@@ -40,25 +39,6 @@ export function PayLanding({ locale }: { locale: string }) {
           <ProductFrame label="app.trigger-flow.com/paiements" className="mx-auto mt-14 max-w-[1100px]">
             <Image src="/images/app/payments.webp" alt={l(c.hero.alt)} width={1448} height={820} priority sizes="(min-width: 1100px) 1100px, 100vw" className="h-auto w-full" />
           </ProductFrame>
-        </Container>
-      </section>
-
-      {/* 2. Preuves */}
-      <section className="border-y border-line bg-white py-10">
-        <Container className="flex flex-col items-center gap-8 lg:flex-row lg:justify-between">
-          <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
-            <span className="font-mono text-eyebrow uppercase text-ink-3">{l(c.proof.label)}</span>
-            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-              {c.proof.clients.map((name) => {
-                const logo = clientLogos[name];
-                return logo ? <li key={name}><Image src={logo.src} alt={name} width={logo.width} height={logo.height} className="h-8 w-auto max-w-[130px] object-contain opacity-80" /></li> : null;
-              })}
-            </ul>
-          </div>
-          <p className="flex items-baseline gap-3">
-            <span className="whitespace-nowrap text-[2rem] font-medium tabular-nums tracking-[-0.03em] text-ink">{stat('paidWithin2h', locale)}</span>
-            <span className="max-w-[260px] text-[14px] text-ink-2">{l(c.proof.stat)}</span>
-          </p>
         </Container>
       </section>
 

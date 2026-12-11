@@ -78,15 +78,6 @@ export default async function PmsRoute({ params }: Props) {
         </Container>
       </section>
 
-      {page.clients.length > 0 && (
-        <section className="border-y border-line bg-white py-10">
-          <Container className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            <span className="font-mono text-eyebrow uppercase text-ink-3">{t('usedBy', v)}</span>
-            {page.clients.map((c) => <span key={c} className="text-[15px] font-semibold text-ink/70">{c}</span>)}
-          </Container>
-        </section>
-      )}
-
       <Section tone="paper">
         <Container>
           <SectionHeader eyebrow={t('usesEyebrow')} title={t('usesTitle', v)} align="left" />

@@ -8,7 +8,6 @@ import { PricingReassurance } from '@/components/pricing/PricingReassurance';
 import { Link } from '@/i18n/navigation';
 import { brand } from '@/data/brand';
 import { clientLogos } from '@/data/clients';
-import { stat } from '@/data/company-stats';
 import { integrationLogos } from '@/data/integration-logos';
 import { upsellLanding as c } from '@/content/products/upsell-landing';
 
@@ -57,27 +56,6 @@ export function UpsellLanding({ locale }: { locale: string }) {
               <figcaption className="border-t border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-2">{l(c.hero.emailCaption)}</figcaption>
             </figure>
           </div>
-        </Container>
-      </section>
-
-      {/* 2. Preuves */}
-      <section className="border-y border-line bg-white py-10">
-        <Container className="flex flex-col items-center gap-8 lg:flex-row lg:justify-between">
-          <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
-            <span className="font-mono text-eyebrow uppercase text-ink-3">{l(c.proof.label)}</span>
-            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-              {c.proof.clients.map((name) => {
-                const logo = clientLogos[name];
-                return logo ? (
-                  <li key={name}><Image src={logo.src} alt={name} width={logo.width} height={logo.height} className="h-8 w-auto max-w-[130px] object-contain opacity-80" /></li>
-                ) : null;
-              })}
-            </ul>
-          </div>
-          <p className="flex items-baseline gap-3">
-            <span className="text-[2rem] font-medium tabular-nums tracking-[-0.03em] text-ink">{stat('paidWithin2h', locale)}</span>
-            <span className="max-w-[280px] text-[14px] text-ink-2">{l(c.proof.stat)}</span>
-          </p>
         </Container>
       </section>
 

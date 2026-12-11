@@ -1,4 +1,3 @@
-import { clientLogos } from '@/data/clients';
 import { integrationLogos } from '@/data/integration-logos';
 import { PricingReassurance } from '@/components/pricing/PricingReassurance';
 import Image from 'next/image';
@@ -17,8 +16,6 @@ import { getAddonPricingPhase, getDisplayAddons } from '@/data/pricing';
 import { FromPriceStar } from '@/components/pricing/FromPriceStar';
 import type { IconKey } from '@/content/products/types';
 
-/** Clients TriggerFlow affichés quand le module n'a pas encore de client cité (libellé « Ils ont choisi TriggerFlow »). */
-const FALLBACK_CLIENTS = ['Saint James Paris', 'Groupe Noemys', 'AMMI Hôtels', 'Edgar Hôtel & Spa', 'Sezz Saint-Tropez'];
 import type { ProductLanding, L } from '@/content/products';
 
 const ICONS: Record<IconKey, LucideIcon> = {
@@ -61,37 +58,6 @@ export async function ProductLandingPage({ product, locale }: { product: Product
               <Visual />
             </div>
           </ProductFrame>
-        </Container>
-      </section>
-
-      {/* 2. Preuves : clients du module (logos), sinon une sélection de clients TriggerFlow ; chiffre mesuré si disponible */}
-      <section className="border-y border-line bg-white py-10 md:py-12">
-        <Container className="flex flex-col items-center gap-8 lg:flex-row lg:justify-between">
-          <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
-            <span className="shrink-0 font-mono text-eyebrow uppercase text-ink-3">
-              {product.proof.clients.length > 0 ? t('usedBy') : t('chosenBy')}
-            </span>
-            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-start">
-              {(product.proof.clients.length > 0 ? product.proof.clients : FALLBACK_CLIENTS).map((c) => {
-                const logo = clientLogos[c as keyof typeof clientLogos];
-                return (
-                  <li key={c} className="flex h-10 items-center">
-                    {logo ? (
-                      <Image src={logo.src} alt={c} width={logo.width} height={logo.height} className="h-8 w-auto max-w-[130px] object-contain opacity-80" />
-                    ) : (
-                      <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink/70">{c}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          {product.proof.stat && product.proof.statLabel && (
-            <p className="flex items-baseline gap-3 text-center lg:text-right">
-              <span className="text-[2rem] font-medium tabular-nums tracking-[-0.03em] text-ink">{stat(product.proof.stat, locale)}</span>
-              <span className="max-w-[260px] text-[14px] text-ink-2">{l(product.proof.statLabel)}</span>
-            </p>
-          )}
         </Container>
       </section>
 

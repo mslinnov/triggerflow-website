@@ -10,7 +10,7 @@ import { PricingReassurance } from '@/components/pricing/PricingReassurance';
 import { Link } from '@/i18n/navigation';
 import { brand } from '@/data/brand';
 import { clientLogos } from '@/data/clients';
-import { stat, type StatId } from '@/data/company-stats';
+import type { StatId } from '@/data/company-stats';
 import { cn } from '@/lib/utils';
 
 export type L = { fr: string; en: string };
@@ -109,27 +109,6 @@ export function DedicatedLanding({ content: c, locale }: { content: DedicatedLan
             </div>
           </div>
           {c.hero.image && <Frame lang={lang} img={c.hero.image} priority className="mx-auto mt-14 max-w-[1100px]" />}
-        </Container>
-      </section>
-
-      {/* Preuves */}
-      <section className="border-y border-line bg-white py-10">
-        <Container className={cn('flex flex-col items-center gap-8', c.proof.stat ? 'lg:flex-row lg:justify-between' : 'lg:flex-row lg:gap-10')}>
-          <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
-            <span className="font-mono text-eyebrow uppercase text-ink-3">{l(c.proof.label)}</span>
-            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-              {c.proof.clients.map((n) => {
-                const logo = clientLogos[n];
-                return logo ? <li key={n}><Image src={logo.src} alt={n} width={logo.width} height={logo.height} className="h-8 w-auto max-w-[130px] object-contain opacity-80" /></li> : null;
-              })}
-            </ul>
-          </div>
-          {c.proof.stat && (
-            <p className="flex items-baseline gap-3">
-              <span className="whitespace-nowrap text-[2rem] font-medium tabular-nums tracking-[-0.03em] text-ink">{stat(c.proof.stat.key, locale)}</span>
-              <span className="max-w-[260px] text-[14px] text-ink-2">{l(c.proof.stat.label)}</span>
-            </p>
-          )}
         </Container>
       </section>
 
