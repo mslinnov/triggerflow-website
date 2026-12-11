@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Container, DsButton, ProductFrame, Section, SectionHeader } from '@/components/ds';
 import { DataFlowScenario } from '@/components/visuals';
 import { Link } from '@/i18n/navigation';
 import { productMenu } from '@/data/navigation';
+import { clientLogos } from '@/data/clients';
 import { navIcons } from '@/data/nav-icons';
 import { BedDouble, CalendarClock, Crown, Repeat } from 'lucide-react';
 
@@ -133,12 +135,16 @@ export function HomeProduct() {
         <div className="mt-28 md:mt-36">
           <SectionHeader title={t('tailoredTitle')} titleMuted={t('tailoredMuted')} subtitle={t('tailoredText')} align="left" />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {tailored.map((ex) => (
+            {tailored.map((ex) => {
+              const logo = clientLogos[ex.client];
+              return (
               <figure key={ex.client} className="rounded-xl border border-line bg-paper p-7">
+                {logo ? <Image src={logo.src} alt="" width={logo.width} height={logo.height} className="mb-5 h-14 w-auto max-w-[170px] object-contain" /> : <div aria-hidden className="mb-5 h-14" />}
                 <figcaption className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">{ex.client}</figcaption>
                 <p className="mt-4 text-[16px] leading-relaxed text-ink">{ex.text}</p>
               </figure>
-            ))}
+              );
+            })}
           </div>
         </div>
       </Container>
