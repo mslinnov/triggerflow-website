@@ -248,8 +248,8 @@ export const TASSE = ['M10 2v2', 'M14 2v2', 'M6 2v2', 'M16 8a1 1 0 0 1 1 1v8a4 4
 export const PARKING = ['M9 17V7h4a3 3 0 0 1 0 6H9'];
 
 export const OFFRE = 0.94;
-/** Centres des trois offres, dans l'ordre : surclassement, parking, petit-déjeuner. Deux en haut, une en bas. */
-export const CENTRES = [[-0.56, -0.5], [0.56, -0.5], [0.02, 0.56]] as const;
+/** Centres des trois offres, dans l’ordre : surclassement, parking, petit-déjeuner. Deux en haut, une en bas, assez bas pour laisser les libellés du haut. */
+export const CENTRES = [[-0.56, -0.5], [0.56, -0.5], [0.02, 0.66]] as const;
 /** Après le choix : les deux offres écartées reculent dans les coins, le petit-déjeuner prend la scène. */
 export const RECUL = [[-0.9, -0.92], [0.9, -0.92], [0, 0.14]] as const;
 const PAR_OFFRE = N / 3;

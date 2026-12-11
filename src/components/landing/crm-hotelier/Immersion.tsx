@@ -152,11 +152,10 @@ function DeuxTemps({ title }: { title: string }) {
 
 const LEGENDE = cn(CORPS, 'text-balance text-[14.5px] leading-[1.4] lg:text-[15px]');
 
-/** Une composition par étape : PMS et ventes posent le chiffre sous le texte, l'avis est une phrase forte, le retour ouvre sur son chiffre. */
+/** Une composition par étape : PMS, ventes, paiement et retour posent le chiffre sous le texte, l'avis est une phrase forte. */
 /** `wide` nul : largeur laissée au CSS (`lg`, le seuil de `useWide`), les deux textes sont servis. */
 function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: TextesHero }) {
   const cross = bloc.kind !== 'calm';
-  const enTete = bloc.id === 'retour' ? bloc.chiffre : undefined;
   const taille =
     bloc.kind === 'cta'
       ? 'text-[length:28px] leading-[1.08] lg:text-[length:44px] lg:leading-[1.05]'
@@ -167,12 +166,6 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
           : 'text-[length:26px] leading-[1.1] lg:text-[length:clamp(32px,2.6vw,42px)] lg:leading-[1.08]';
   return (
     <>
-      {enTete && (
-        <div className="mb-5 lg:mb-8">
-          <p className={cn(CLAIR, CONDENSE, 'text-[76px] font-light leading-[0.88] tracking-[-0.02em] lg:text-[164px]')}>{enTete[0]}</p>
-          <p className={cn(LEGENDE, 'mt-2 max-w-[34ch] lg:mt-3')}>{lie(enTete[1])}</p>
-        </div>
-      )}
       <h2 className={cn(CLAIR, 'text-balance font-medium tracking-[-0.03em]', taille)}>
         <DeuxTemps title={bloc.title} />
       </h2>
@@ -191,7 +184,7 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
         )}
       </p>
       {bloc.id === 'pms' && bloc.chiffre && <PmsCompatibles chiffre={bloc.chiffre} />}
-      {bloc.chiffre && !enTete && bloc.id !== 'pms' && (
+      {bloc.chiffre && bloc.id !== 'pms' && (
         // Le chiffre et sa légende l'un sous l'autre, sous un filet : la légende se lit comme une phrase, pas en note.
         <div className="mt-7 max-w-[440px] border-t border-[color:rgb(12_42_38/0.14)] pt-5 lg:mt-9 lg:pt-7">
           <p className={cn(CLAIR, CONDENSE, 'whitespace-nowrap text-[52px] font-light leading-[0.9] tracking-[-0.015em] lg:text-[96px]')}>{bloc.chiffre[0]}</p>
@@ -276,10 +269,10 @@ function FicheTelephone({ capture }: { capture: TextesRecit['captureMobile'] }) 
   return (
     <figure>
       <Image
-        src="/images/lp/crm-hotelier/fiche-client-fil-m.webp"
+        src="/images/lp/crm-hotelier/fiche-client-fil-mobile.webp"
         alt={capture.alt}
-        width={474}
-        height={160}
+        width={1105}
+        height={1092}
         sizes="92vw"
         className="h-auto w-full rounded-[16px]"
       />

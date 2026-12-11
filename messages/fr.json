@@ -3099,7 +3099,7 @@
         "caption": "La fiche client dans TriggerFlow, sur un compte de démonstration."
       },
       "captureMobile": {
-        "alt": "Le SMS de bienvenue envoyé le jour de l’arrivée, tel qu’il apparaît dans la fiche client de TriggerFlow",
+        "alt": "Le fil du séjour de Sophie dans la fiche client de TriggerFlow : e-mail de check-in, check-in en ligne rempli, réponse WhatsApp, arrivée",
         "caption": "Dans la fiche, chaque message envoyé, à son heure. Compte de démonstration."
       },
       "card": {
