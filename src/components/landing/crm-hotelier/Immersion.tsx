@@ -586,11 +586,12 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
         const entre = clamp((sl - recit.h.debut) / (recit.h.lu0 - recit.h.debut));
         const sort = clamp((sl - recit.h.lu1) / (recit.h.fin - recit.h.lu1));
         const o = clamp((entre - 0.3) / 0.45) * (1 - clamp(sort / 0.5));
-        const scale = lerp(0.3, 1, 1 - Math.pow(1 - entre, 3)) * lerp(1, 0.7, sort * sort);
+        // Sans lecture (ordinateur), seul le titre se pose sous l'enveloppe : il ne grandit pas, il apparaît.
+        const scale = recit.lecture ? lerp(0.3, 1, 1 - Math.pow(1 - entre, 3)) * lerp(1, 0.7, sort * sort) : 1;
         lu.current = o > 0.04;
         msg.style.setProperty('opacity', String(o));
         msg.style.setProperty('visibility', o > 0.01 ? 'visible' : 'hidden');
-        msg.style.setProperty('transform', `translate(-50%, -50%) scale(${scale})`);
+        msg.style.setProperty('transform', recit.lecture ? `translate(-50%, -50%) scale(${scale})` : 'translateX(-50%)');
       }
     },
     [recit],
@@ -731,13 +732,13 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
             <figcaption className={cn(CORPS, 'mt-3 hidden text-[13px] lg:block')}>{story.capture.caption}</figcaption>
         </figure>
 
-        <div ref={message} className="pointer-events-none invisible absolute left-1/2 top-1/2 z-20 flex flex-col items-center opacity-0">
+        <div ref={message} className={cn('pointer-events-none invisible absolute left-1/2 z-20 flex flex-col items-center opacity-0', recit.lecture ? 'top-1/2' : 'bottom-[150px] w-max')}>
             <h2
               className={cn(CLAIR, VOILE, 'mb-5 font-medium text-center text-[length:23px] leading-[1.1] tracking-[-0.03em] lg:mb-7 lg:text-[length:34px]')}
             >
               {story.message.title}
             </h2>
-            <Message m={story.message} />
+            {recit.lecture && <Message m={story.message} />}
         </div>
 
         {/* Les textes épinglés : sur téléphone ils tiennent sous la nuée ; l'appel à la démo se pose sur la scène calmée. */}

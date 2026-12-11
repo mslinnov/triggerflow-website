@@ -70,8 +70,14 @@ export interface Cle {
 export interface Histoire {
   blocs: Bloc[];
   cles: Cle[];
-  /** Le moment H : la caméra entre dans l'enveloppe, lit le message, recule. */
+  /**
+   * Le moment H : la caméra entre dans l'enveloppe, lit le message, recule (`lecture`). Sur ordinateur, la lettre de
+   * l'enveloppe montre déjà tout le message : pas de lecture, et `h` règle seulement le titre posé sous l'enveloppe.
+   */
   h: { debut: number; lu0: number; lu1: number; fin: number };
+  lecture: boolean;
+  /** La pause sur la lettre sortie de l'enveloppe. */
+  pauseLettre: number;
   rail: { label: string; s: number; de: number }[];
   ecrans: number;
 }
@@ -117,14 +123,26 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
     tenir(0.44);
   }
 
-  // 2. Avant l'arrivée : la caméra va lire le message (H).
+  // 2. Avant l'arrivée. Sur ordinateur avec la 3D, la lettre de l'enveloppe se lit : le titre de l'étape s'y pose.
+  // Ailleurs (téléphone, où la lettre est petite, et version sans 3D), la caméra va lire le message (H).
+  const lecture = !(trois && wide);
   vers('enveloppe', 'centre');
+  const e0 = s;
   tenir(trois ? 0.9 : 0.08);
-  const debut = s;
-  vers('champ', 'lecture', 0.28);
-  const lu0 = s;
-  tenir(0.38);
-  const h = { debut, lu0, lu1: s, fin: s + M };
+  let h: Histoire['h'];
+  let pauseLettre: number;
+  if (lecture) {
+    const debut = s;
+    vers('champ', 'lecture', 0.28);
+    const lu0 = s;
+    tenir(0.38);
+    h = { debut, lu0, lu1: s, fin: s + M };
+    pauseLettre = debut - 0.03;
+  } else {
+    // La lettre est sortie à 87 % de la tenue de l'enveloppe (timeline de objets3d.ts) : le titre arrive avec elle.
+    pauseLettre = e0 + 0.87;
+    h = { debut: e0 + 0.55, lu0: e0 + 0.75, lu1: s, fin: s + M * 0.6 };
+  }
 
   // 3. Les offres : trois, puis celle que Sophie choisit.
   vers('offres', face('right'));
@@ -155,9 +173,9 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
   tenir(0.42);
 
   const bloc = (id: Bloc['id']) => blocs.find((b) => b.id === id)!;
-  const cibles = [bloc('pms').at, (h.lu0 + h.lu1) / 2, bloc('paiement').at, bloc('avis').at, bloc('retour').at];
+  const cibles = [bloc('pms').at, lecture ? (h.lu0 + h.lu1) / 2 : pauseLettre, bloc('paiement').at, bloc('avis').at, bloc('retour').at];
   const debuts = [DEPART, h.debut - M, bloc('paiement').at - 0.36, bloc('avis').at - 0.4, bloc('retour').at - 0.4];
-  return { blocs, cles, h, rail: t.rail.map((label, i) => ({ label, s: cibles[i], de: debuts[i] })), ecrans: s };
+  return { blocs, cles, h, lecture, pauseLettre, rail: t.rail.map((label, i) => ({ label, s: cibles[i], de: debuts[i] })), ecrans: s };
 }
 
 /** Indice du segment de `cles` qui contient `s`. */
@@ -220,7 +238,8 @@ export const PALIER = 0.6;
  */
 export function paliersDe(h: Histoire): number[] {
   const choix = h.cles.filter((c) => c.forme === 'choix').map((c) => c.s);
-  const moments = [...h.blocs.filter((b) => b.kind === 'calm').map((b) => b.at), h.h.debut - 0.03, (h.h.lu0 + h.h.lu1) / 2];
+  const moments = [...h.blocs.filter((b) => b.kind === 'calm').map((b) => b.at), h.pauseLettre];
+  if (h.lecture) moments.push((h.h.lu0 + h.h.lu1) / 2);
   if (choix.length) moments.push(choix[choix.length - 1]);
   return moments.sort((a, b) => a - b);
 }
