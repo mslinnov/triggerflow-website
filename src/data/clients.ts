@@ -33,6 +33,7 @@ export const clientLogos: Partial<Record<string, { src: string; width: number; h
   'Urban Bivouac': { src: '/images/clients/urban-bivouac.webp', width: 401, height: 96 },
   'Hôtel Arc en Ciel': { src: '/images/clients/arc-en-ciel.webp', width: 125, height: 96 },
   'Le Vieux Pressoir': { src: '/images/clients/vieux-pressoir.webp', width: 83, height: 96 },
+  'Hôtel Estrimont': { src: '/images/clients/estrimont.webp', width: 99, height: 96 },
   'Sofitel Marrakech': { src: '/images/clients/sofitel-marrakech.webp', width: 276, height: 96 },
   'Maisons du Monde Hôtel & Suites': { src: '/images/clients/maisons-du-monde-hotel.webp', width: 133, height: 96 },
   'Sezz Saint-Tropez': { src: '/images/clients/sezz-saint-tropez.webp', width: 181, height: 96 },
