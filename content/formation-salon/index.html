@@ -566,7 +566,7 @@ h2 { font-size: 26px; line-height: 1.12; }
     { q: "Quand part l'enquête de satisfaction dans l'exemple de Julie ?", o: ["Le jour de la réservation", "Pendant le séjour", "Le lendemain du départ"], a: 2, e: "Déclencheur « date de départ » + 1 jour : le séjour est encore frais.", step: 5 },
     { q: "Comment Julie entre-t-elle à 23 h, réception fermée ?", o: ["Avec un code reçu automatiquement (serrure connectée)", "Elle dort dans sa voiture", "Elle appelle un numéro d'urgence"], a: 0, e: "Avec Sesame ou Igloohome, le code est envoyé automatiquement.", step: 2 },
     { q: "Un hôtelier demande le prix. Tu réponds…", o: ["« Je n'ai pas le droit de le dire »", "« Autour de 180 € par mois, et si vous signez sur le salon : 10 % de moins à vie et 2 mois offerts »", "« Regardez sur internet, je ne sais pas »"], a: 1, e: "Les prix sont publics. On les donne, et on met en avant l'offre salon." },
-    { q: "L'offre du stand, c'est…", o: ["10 % de moins, tarif bloqué à vie, et 2 mois offerts", "Un mois gratuit", "50 % la première année"], a: 0, e: "Réservée aux signatures pendant le salon. Ensuite : 2 mois offerts jusqu'au 30/11." },
+    { q: "L'offre du stand, c'est…", o: ["10 % de moins, tarif bloqué à vie, et 2 mois offerts", "Un mois gratuit", "50 % la première année"], a: 0, e: "Réservée aux signatures pendant le salon." },
     { q: "Un visiteur dit « j'ai déjà un CRM ». Tu…", o: ["le remercies et passes au suivant", "lui demandes s'il en est content et ce qui lui manque", "critiques son outil"], a: 1, e: "La plupart de nos clients avaient déjà un CRM : ils connaissent le besoin." },
     { q: "Un prospect utilise un PMS que tu ne connais pas. Tu dis…", o: ["« Non, ça ne marchera pas »", "« Je le note, Soufiane vous dira ce qui est possible »", "« Oui, bien sûr, ça marche »"], a: 1, e: "Ni non, ni oui au hasard : on note et on passe le relais." },
     { q: "Quel est le cœur de cible de TriggerFlow ?", o: ["Les grandes chaînes internationales", "Les hôtels indépendants et les groupes de 10 à 30 hôtels", "Les campings"], a: 1, e: "Les grandes marques ont souvent leurs outils maison et passent par des centrales d'achat." },
@@ -748,8 +748,8 @@ h2 { font-size: 26px; line-height: 1.12; }
           court: "hébergées en France, conformes au RGPD, et elles restent à l'hôtel.",
           detail: ["l'hôtel reste propriétaire de ses données et peut tout exporter à tout moment. Les clients peuvent se désinscrire en un clic. Chaque hôtel ne voit que ses propres clients."] },
         { q: "Les e-mails arrivent vraiment ? Pas en spam ?",
-          court: "oui : 94 % des e-mails sont délivrés, et ils partent depuis l'adresse de l'hôtel.",
-          detail: ["mesuré sur 12 mois dans 117 établissements. Les messages WhatsApp sont lus à 84 %."] }
+          court: "oui : ils partent depuis l'adresse de l'hôtel.",
+          detail: ["et sur WhatsApp, 84 % des messages sont lus (mesuré sur 12 mois)."] }
       ] },
       { title: "Questions sur le prix et l'engagement", items: [
         { q: "Ça coûte combien ?",
@@ -766,7 +766,6 @@ h2 { font-size: 26px; line-height: 1.12; }
           court: "oui, et elle vaut le détour au stand.",
           detail: [{ ul: [
             "signé pendant le salon : -10 %, tarif bloqué tant que le contrat dure, plus 2 mois offerts ;",
-            "signé après le salon : 2 mois offerts jusqu'au 30 novembre.",
             "Le tarif bloqué concerne l'abonnement, pas les SMS ni WhatsApp. Pour un groupe, les 2 mois sont offerts par hôtel."
           ] }] },
         { q: "Je suis engagé combien de temps ?",
@@ -783,7 +782,7 @@ h2 { font-size: 26px; line-height: 1.12; }
           detail: [
             { ul: [
               "environ 1 client Booking sur 4 laisse sa vraie adresse via notre formulaire, dans les hôtels équipés ;",
-              "94 % des e-mails sont délivrés, et 84 % des WhatsApp sont lus ;",
+              "84 % des WhatsApp sont lus ;",
               "91 % des liens de paiement sont réglés dans les 2 heures ;",
               "5 % des offres envoyées 3 à 7 jours avant l'arrivée sont achetées ;",
               "plus de 2 500 hôtels, plus de 2 millions de messages envoyés."
@@ -1197,7 +1196,7 @@ h2 { font-size: 26px; line-height: 1.12; }
       '<section class="stack"><p class="label">Par mois · tarif public, puis signé sur le stand</p><div class="prices">' + rows + "</div></section>" +
       '<section class="side"><p class="label">À savoir</p><div class="prose">' +
         "<p><b>Réponse simple :</b> « Autour de 180 € par mois pour l'essentiel. Et si vous signez pendant le salon, c'est 10 % de moins, à vie, plus 2 mois offerts. »</p>" +
-        "<p><b>Après le salon :</b> 2 mois offerts pour toute signature jusqu'au 30 novembre. Les 10 % sont réservés au stand.</p>" +
+        "<p>Les 10 % et les 2 mois offerts sont réservés au stand.</p>" +
         "<p><b>Sans engagement.</b> Pour un groupe, les 2 mois sont offerts par hôtel. Le tarif bloqué concerne l'abonnement : les crédits SMS, WhatsApp et IA restent au tarif en vigueur.</p>" +
         "<p><b>Un groupe de plusieurs hôtels ?</b> « Ça dépend du nombre d'hôtels » : tu passes la main à Soufiane ou Mounir.</p>" +
       "</div></section>"
