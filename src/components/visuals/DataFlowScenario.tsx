@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, Check, ClipboardList, Clock, Filter, Mail, MessageCircle, UserRound, X } from 'lucide-react';
+import { ArrowRight, Check, ClipboardList, Clock, CreditCard, Filter, Globe, KeyRound, Mail, MessageCircle, Server, UserRound, X } from 'lucide-react';
 import { useScenario } from '@/components/ds/useScenario';
 import { cn } from '@/lib/utils';
 import { FlowNode, Reveal } from './shared';
@@ -12,12 +11,13 @@ import { FlowNode, Reveal } from './shared';
  */
 const DURATIONS = [700, 1100, 900, 1000, 700, 700, 900, 1000, 900, 1];
 
+/** Des icônes, pas des logos : un prospect équipé d'autres outils ne doit pas croire qu'il lui faut ceux-là. */
 const SOURCES = [
-  { key: 'pms', logo: '/images/integrations/thais.svg', w: 53, h: 16, size: 'h-4' },
-  { key: 'ota', logo: '/images/integrations/booking.svg', w: 16, h: 16, size: 'h-4' },
-  { key: 'pay', logo: '/images/integrations/stripe.svg', w: 38, h: 16, size: 'h-4' },
-  { key: 'lock', logo: '/images/integrations/salto.svg', w: 35, h: 16, size: 'h-4' },
-  { key: 'form', logo: null, w: 0, h: 0, size: '' },
+  { key: 'pms', Icone: Server },
+  { key: 'ota', Icone: Globe },
+  { key: 'pay', Icone: CreditCard },
+  { key: 'lock', Icone: KeyRound },
+  { key: 'form', Icone: ClipboardList },
 ] as const;
 
 /** Trajets des données : 5 sources (x = 10, 30, 50, 70, 90) qui convergent vers le filtre. */
@@ -42,11 +42,7 @@ export function DataFlowScenario() {
             )}
           >
             <span className="flex h-4 items-center">
-              {s.logo ? (
-                <Image src={s.logo} alt="" width={s.w} height={s.h} className={cn(s.size, 'w-auto max-w-full')} />
-              ) : (
-                <ClipboardList aria-hidden className="h-4 w-4 text-accent" />
-              )}
+              <s.Icone aria-hidden className="h-4 w-4 text-accent" />
             </span>
             <span className="text-center font-mono text-[8px] uppercase leading-tight text-ink-3 sm:text-[10px] sm:tracking-[0.04em]">{t(`sources.${s.key}`)}</span>
           </li>
