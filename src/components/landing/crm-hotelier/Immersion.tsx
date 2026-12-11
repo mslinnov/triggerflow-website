@@ -314,6 +314,8 @@ function Rail({ recit, label, poserRef, aller, wide }: { recit: Histoire; label:
   if (!wide) {
     return (
       <div ref={racine} aria-hidden className="absolute inset-x-4 top-2 z-30 flex gap-1 opacity-0">
+        {/* Un bord de papier sous le rail : un objet qui dépasse en haut de la scène (le planning) s'y efface. */}
+        <span className="absolute -inset-x-4 -top-2 -z-10 h-10 bg-gradient-to-b from-[#F5F1EA] from-40% to-transparent" />
         {recit.rail.map((step, i) => (
           <span key={step.label} className="h-[2px] flex-1 overflow-hidden rounded-full bg-[color:var(--tr,rgb(255_255_255/0.12))]">
             <span
@@ -530,6 +532,13 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
       }
       if (place === 'bas') return { cx: stageW / 2, cy: Math.min(stageH - 44, stageH * 0.42 + 200), u: (stageW * 1.1) / 2.6, zoom: 1 };
       if (place === 'centre') return dans(10, stageH * 0.1, stageW - 10, stageH * 0.9, u0 * 1.6);
+      if (nom === 'planning') {
+        // La fiche prend toute la largeur du téléphone, un peu sous le panneau (le texte du PMS laisse cette marge) pour
+        // que le planning tienne sous le rail.
+        const u = (stageW - 24) / (FICHE.w + 0.04);
+        const bas = hautPanneau(stageH) + 0.08 * (stageH - hautPanneau(stageH));
+        return { cx: stageW / 2 - (FICHE.x + FICHE.w / 2) * u, cy: bas - (FICHE.y + FICHE.h) * u, u, zoom: 1 };
+      }
       return dans(18, 16, stageW - 18, hautPanneau(stageH), u0 * 1.3);
     },
     [side, stageW, stageH, wide, formes],
