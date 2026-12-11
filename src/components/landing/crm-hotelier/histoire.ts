@@ -47,7 +47,7 @@ export interface TextesRecit {
 }
 
 /** Le texte coupé autour de ses montants (« 72 € » en français, « €72 » en anglais) : rangs impairs = montants. */
-export const montants = (text: string): string[] => text.split(/(\d+\s€|€\d+)/);
+export const montants = (text: string): string[] => text.split(/(\+?\d+\s€|\+?€\d+)/);
 
 export interface Bloc {
   id: 'pms' | 'fiche' | 'ventes' | 'paiement' | 'avis' | 'retour' | 'cta';

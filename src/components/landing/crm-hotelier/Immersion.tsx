@@ -192,19 +192,11 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
       </p>
       {bloc.id === 'pms' && bloc.chiffre && <PmsCompatibles chiffre={bloc.chiffre} />}
       {bloc.chiffre && !enTete && bloc.id !== 'pms' && (
-        <p className="mt-6 flex items-end gap-4 lg:mt-9 lg:gap-6">
-          <span
-            className={cn(
-              CLAIR,
-              'shrink-0 whitespace-nowrap leading-[0.86]',
-              CONDENSE,
-              'text-[56px] font-light tracking-[-0.015em] lg:text-[112px]',
-            )}
-          >
-            {bloc.chiffre[0]}
-          </span>
-          <span className={cn(LEGENDE, 'max-w-[28ch] pb-1 lg:max-w-[30ch] lg:pb-2')}>{lie(bloc.chiffre[1])}</span>
-        </p>
+        // Le chiffre et sa légende l'un sous l'autre, sous un filet : la légende se lit comme une phrase, pas en note.
+        <div className="mt-7 max-w-[440px] border-t border-[color:rgb(12_42_38/0.14)] pt-5 lg:mt-9 lg:pt-7">
+          <p className={cn(CLAIR, CONDENSE, 'whitespace-nowrap text-[52px] font-light leading-[0.9] tracking-[-0.015em] lg:text-[96px]')}>{bloc.chiffre[0]}</p>
+          <p className={cn(CORPS, 'mt-3 max-w-[34ch] text-pretty text-[15.5px] leading-[1.45] lg:mt-4 lg:text-[17px]')}>{lie(bloc.chiffre[1])}</p>
+        </div>
       )}
       {bloc.kind === 'cta' && <Actions hero={hero} placement="milieu" center />}
     </>
@@ -263,13 +255,13 @@ function Checkin({ c, prix }: { c: TextesRecit['checkin']; prix: string }) {
         ))}
       </dl>
       {/* La vente faite dans le même formulaire : l'option choisie, son détail, le montant en pêche foncée. */}
-      <div className="mx-3 mb-3 flex items-center justify-between gap-4 rounded-[12px] border border-[#F3D9C2] bg-[#FFF6EE] px-4 py-3">
+      <div className="mx-3 mb-3 flex items-center justify-between gap-4 rounded-[12px] border border-[#CFE3DD] bg-[#EEF5F3] px-4 py-3">
         <p>
-          <span className="block text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#B2541C]">{c.sale.label}</span>
+          <span className="block text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#257A6C]">{c.sale.label}</span>
           <span className="mt-0.5 block text-[15px] font-medium">{c.sale.offer}</span>
           <span className="block text-[12.5px] text-ink-3">{c.sale.detail}</span>
         </p>
-        <span className={cn(CONDENSE, 'whitespace-nowrap text-[24px] text-[#B2541C]')}>{prix}</span>
+        <span className={cn(CONDENSE, 'whitespace-nowrap text-[26px] text-[#B2541C]')}>+{prix}</span>
       </div>
       <p className="flex items-center gap-2 bg-[#EEF5F3] px-5 py-3 text-[13.5px] text-[#257A6C]">
         <span aria-hidden>✓</span>
@@ -590,7 +582,7 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
       };
       const o1 = presence(recit.cles, 'offres', sl, 0.62, 0.3);
       CENTRES.forEach(([x, y], g) => place(etiquettes.current[g], x, y + OFFRE / 2 + 0.06, o1));
-      place(etiquettes.current[3], RECUL[2][0], RECUL[2][1] + OFFRE * 0.75 + 0.06, presence(recit.cles, 'choix', sl, 0.62, 0.3));
+      place(etiquettes.current[3], RECUL[2][0], RECUL[2][1] + OFFRE * 0.75 + 0.16, presence(recit.cles, 'choix', sl, 0.62, 0.3));
       const msg = message.current;
       if (msg) {
         const entre = clamp((sl - recit.h.debut) / (recit.h.lu0 - recit.h.debut));
@@ -723,7 +715,7 @@ function Animee({ textes, chiffres, logos, classe, sousActions }: PropsVersion) 
             ref={(el) => {
               etiquettes.current[i] = el;
             }}
-            className={cn('invisible absolute left-0 top-0 z-10 whitespace-nowrap opacity-0', i < 3 ? cn(CORPS, 'text-[13.5px] lg:text-[15px]') : cn(CLAIR, 'text-[15px] font-medium lg:text-[18px]'))}
+            className={cn('invisible absolute left-0 top-0 z-10 whitespace-nowrap opacity-0', i < 3 ? cn(CORPS, 'text-[13.5px] lg:text-[15px]') : cn(CLAIR, 'rounded-full bg-white px-4 py-1.5 text-[15px] font-medium shadow-[0_8px_24px_-12px_rgba(0,40,36,0.35)] lg:text-[17px]'))}
           >
             {i < 3 ? label : <Montants text={label} />}
           </p>

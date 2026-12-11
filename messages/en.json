@@ -3093,7 +3093,7 @@
         "Parking",
         "Breakfast"
       ],
-      "chosen": "Breakfast for two, two mornings: €72",
+      "chosen": "Breakfast for two, two mornings: +€72",
       "capture": {
         "alt": "A guest profile in TriggerFlow: their arrival, the welcome SMS and the emails sent beforehand",
         "caption": "The guest profile in TriggerFlow, on a demo account."
