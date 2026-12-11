@@ -526,7 +526,7 @@ h2 { font-size: 26px; line-height: 1.12; }
       o: ["« Oui, Medialog est connecté. Le mieux, c'est que Soufiane vous montre ce que ça donne avec votre logiciel. »", "« Je ne crois pas, désolé. »", "« Oui, tout marche pareil quel que soit le logiciel. »"], a: 0,
       e: "Medialog est dans la liste des PMS connectés. Mais ce qui est possible dépend du logiciel : on ne promet pas « tout pareil », on amène à la démo." },
     { who: "Propriétaire", role: "Hôtel de 45 chambres, en Provence", init: "P", context: "Après 2 minutes de discussion :", say: "Et ça coûte combien, votre truc ?",
-      o: ["« Je ne peux pas vous le dire, voyez avec mes collègues. »", "« Autour de 150 € par mois pour l'essentiel, nos tarifs sont publics. Et si vous signez pendant le salon : 10 % de moins à vie et 2 mois offerts. Soufiane vous montre en 20 minutes ? »", "« Ça dépend, je ne sais pas trop. »"], a: 1,
+      o: ["« Je ne peux pas vous le dire, voyez avec mes collègues. »", "« Autour de 180 € par mois pour l'essentiel, nos tarifs sont publics. Et si vous signez pendant le salon : 10 % de moins à vie et 2 mois offerts. Soufiane vous montre en 20 minutes ? »", "« Ça dépend, je ne sais pas trop. »"], a: 1,
       e: "Les prix sont publics : on les donne simplement, puis on met en avant l'offre salon et on amène la démo." },
     { who: "Responsable marketing", role: "Groupe de 3 hôtels", init: "M", context: "Elle a l'air sceptique.", say: "On a déjà Mailchimp pour nos e-mails.",
       o: ["« Mailchimp, c'est dépassé. »", "« Ah, alors vous n'avez pas besoin de nous. »", "« Mailchimp ne connaît pas vos réservations. TriggerFlow, si : il sait quand le client arrive et quand il part, donc les messages partent tout seuls au bon moment. »"], a: 2,
@@ -538,7 +538,7 @@ h2 { font-size: 26px; line-height: 1.12; }
       o: ["« Justement : TriggerFlow écrit à vos clients Booking sur la messagerie Booking, avec un formulaire qui récupère leur vrai e-mail et leur téléphone. Environ 1 client OTA sur 4 les donne. »", "« C'est vrai, on ne peut rien y faire. »", "« On peut récupérer les numéros directement chez Booking. »"], a: 0,
       e: "C'est l'argument « clients directs » du flyer : on passe par la messagerie de l'OTA pour récupérer les coordonnées." },
     { who: "Directeur des opérations", role: "Groupe de 25 hôtels", init: "G", context: "Il a peu de temps.", say: "On a 25 hôtels. Vous travaillez avec des groupes ?",
-      o: ["« Oui, c'est même notre cœur de cible avec les indépendants. Je vous présente Mounir, il est justement libre dans 5 minutes. »", "« Plutôt les petits hôtels, en fait. »", "« Oui, pour 25 hôtels ça fera 25 fois 149 €. »"], a: 0,
+      o: ["« Oui, c'est même notre cœur de cible avec les indépendants. Je vous présente Mounir, il est justement libre dans 5 minutes. »", "« Plutôt les petits hôtels, en fait. »", "« Oui, pour 25 hôtels ça fera 25 fois 179 €. »"], a: 0,
       e: "Les groupes de 10 à 30 hôtels sont au cœur de cible. Le prix d'un groupe se discute avec Soufiane ou Mounir : priorité à la démo." },
     { who: "Étudiante", role: "École hôtelière", init: "É", context: "Elle pose des questions depuis 10 minutes. Le stand se remplit.", say: "Et vous avez combien de clients ? Vous recrutez des stagiaires ?",
       o: ["« Je te laisse un flyer, tout est dessus. Bonne visite ! » puis tu vas vers les visiteurs suivants", "Tu continues 20 minutes, elle est sympa", "Tu lui bloques un créneau de démo avec Soufiane"], a: 0,
@@ -565,8 +565,8 @@ h2 { font-size: 26px; line-height: 1.12; }
     { q: "TriggerFlow intervient-il avant la réservation, pour trouver de nouveaux voyageurs ?", o: ["Oui, il fait de la publicité", "Non, il intervient à partir de la réservation", "Seulement sur Booking"], a: 1, e: "C'est la relation client : tout commence quand le client a réservé." },
     { q: "Quand part l'enquête de satisfaction dans l'exemple de Julie ?", o: ["Le jour de la réservation", "Pendant le séjour", "Le lendemain du départ"], a: 2, e: "Déclencheur « date de départ » + 1 jour : le séjour est encore frais.", step: 5 },
     { q: "Comment Julie entre-t-elle à 23 h, réception fermée ?", o: ["Avec un code reçu automatiquement (serrure connectée)", "Elle dort dans sa voiture", "Elle appelle un numéro d'urgence"], a: 0, e: "Avec Sesame ou Igloohome, le code est envoyé automatiquement.", step: 2 },
-    { q: "Un hôtelier demande le prix. Tu réponds…", o: ["« Je n'ai pas le droit de le dire »", "« Autour de 150 € par mois, et si vous signez sur le salon : 10 % de moins à vie et 2 mois offerts »", "« Regardez sur internet, je ne sais pas »"], a: 1, e: "Les prix sont publics. On les donne, et on met en avant l'offre salon." },
-    { q: "L'offre du stand, c'est…", o: ["10 % sur le tarif 2026, bloqué à vie, et 2 mois offerts", "Un mois gratuit", "50 % la première année"], a: 0, e: "Réservée aux signatures pendant le salon. Ensuite : 2 mois offerts jusqu'au 30/11, tarif 2026 bloqué jusqu'au 31/12." },
+    { q: "Un hôtelier demande le prix. Tu réponds…", o: ["« Je n'ai pas le droit de le dire »", "« Autour de 180 € par mois, et si vous signez sur le salon : 10 % de moins à vie et 2 mois offerts »", "« Regardez sur internet, je ne sais pas »"], a: 1, e: "Les prix sont publics. On les donne, et on met en avant l'offre salon." },
+    { q: "L'offre du stand, c'est…", o: ["10 % de moins, tarif bloqué à vie, et 2 mois offerts", "Un mois gratuit", "50 % la première année"], a: 0, e: "Réservée aux signatures pendant le salon. Ensuite : 2 mois offerts jusqu'au 30/11." },
     { q: "Un visiteur dit « j'ai déjà un CRM ». Tu…", o: ["le remercies et passes au suivant", "lui demandes s'il en est content et ce qui lui manque", "critiques son outil"], a: 1, e: "La plupart de nos clients avaient déjà un CRM : ils connaissent le besoin." },
     { q: "Un prospect utilise un PMS que tu ne connais pas. Tu dis…", o: ["« Non, ça ne marchera pas »", "« Je le note, Soufiane vous dira ce qui est possible »", "« Oui, bien sûr, ça marche »"], a: 1, e: "Ni non, ni oui au hasard : on note et on passe le relais." },
     { q: "Quel est le cœur de cible de TriggerFlow ?", o: ["Les grandes chaînes internationales", "Les hôtels indépendants et les groupes de 10 à 30 hôtels", "Les campings"], a: 1, e: "Les grandes marques ont souvent leurs outils maison et passent par des centrales d'achat." },
@@ -609,7 +609,7 @@ h2 { font-size: 26px; line-height: 1.12; }
     { title: "La fiche client", body: "Exemple réel : l'Hôtel Arc-en-Ciel à Strasbourg, branché sur Thaïs. Sur la fiche d'une cliente : sa réservation (2 nuits, chambre Double, 288 €), les messages reçus, le formulaire rempli, et le supplément animal de 20 € acheté avant l'arrivée.", say: "Tout ce qui touche au client est au même endroit, sans rien ressaisir." },
     { title: "Les automatisations", body: "Pour chaque message, l'hôtel choisit le déclencheur (nouvelle réservation, X jours avant l'arrivée, départ) et l'heure. Les 4 classiques : confirmation, pré-séjour 3 à 7 jours avant, message le jour de l'arrivée, demande d'avis au départ. Puis les idées de chaque hôtel : prévenir du passage du jardinier, offre de retour 2 mois après le séjour.", say: "Une fois configuré, tout part tout seul." },
     { title: "Les segments", body: "Les messages changent selon le client : OTA ou direct, tarif non remboursable ou flexible, catégorie de chambre ou logement, client qui revient, séjour business ou loisirs. Un client qui revient toutes les deux semaines ne reçoit pas quatre e-mails à chaque fois.", say: "Le bon message, au bon client, au bon moment." },
-    { title: "Le formulaire et le catalogue", body: "Comme un Google Form fait pour l'hôtellerie, entièrement modifiable par l'hôtel. D'abord les coordonnées, qui remontent dans le PMS. Puis les ventes en plus, tirées du catalogue de l'hôtel, sans proposer ce que le client a déjà pris. Une cliente a fait 1 500 € de ventes en 30 jours pour un outil à 150 € par mois.", say: "Ce ne sont pas des modèles figés : l'hôtel modifie tout lui-même." },
+    { title: "Le formulaire et le catalogue", body: "Comme un Google Form fait pour l'hôtellerie, entièrement modifiable par l'hôtel. D'abord les coordonnées, qui remontent dans le PMS. Puis les ventes en plus, tirées du catalogue de l'hôtel, sans proposer ce que le client a déjà pris. Une cliente a fait 1 500 € de ventes en 30 jours pour un outil à 179 € par mois.", say: "Ce ne sont pas des modèles figés : l'hôtel modifie tout lui-même." },
     { title: "Avis, messagerie et bot IA", body: "Après le séjour, une note : une bonne note mène où l'hôtel veut (souvent sa page Google), une mauvaise vers un formulaire interne. Tous les messages arrivent dans une seule messagerie, et le bot IA répond aux questions de tous les jours (petit-déjeuner, parking) à partir de la base de connaissances de l'hôtel.", say: "Un client mécontent vous le dit à vous, avant de le dire à Google." }
   ];
 
@@ -621,7 +621,7 @@ h2 { font-size: 26px; line-height: 1.12; }
     { q: "Ça remplace du personnel ?", a: "Le but est d'être rentable pour l'hôtel : plus de ventes en plus, moins de temps perdu sur les questions répétitives et la saisie. Certains clients ont pu se passer de deux postes." },
     { q: "Vous existez depuis quand ?", a: "TriggerFlow a été créé en 2018 à Toulouse." },
     { q: "Vous avez des clients connus ?", a: "Plus de 2 500 hôtels utilisent TriggerFlow. Par exemple : Le Cloître, Odomo, Beaucour, l'Hôtel Arc-en-Ciel à Strasbourg, Sezz, Urban Bivouac, Les Murets. Jamais de nom de client à un exposant." },
-    { q: "Ça coûte combien ?", a: "Les prix sont publics : 69, 149 ou 249 € par mois selon la formule, l'essentiel est autour de 150 €. Signature pendant le salon : 10 % de moins sur le tarif 2026, bloqué à vie, et 2 mois offerts. Détail dans la fiche « Prix et offre salon »." },
+    { q: "Ça coûte combien ?", a: "Les prix sont publics : 99, 179 ou 249 € par mois selon la formule, l'essentiel est autour de 180 €. Signature pendant le salon : 10 % de moins, tarif bloqué à vie, et 2 mois offerts. Détail dans la fiche « Prix et offre salon »." },
     { q: "Il y a un engagement ?", a: "Non, c'est sans engagement." },
     { q: "Il y a un essai gratuit ?", a: "Pas d'essai, mais une démo sur un vrai hôtel au stand, puis une démo personnalisée en visio avec son PMS. Et l'offre salon donne 2 mois offerts." },
     { q: "Combien de temps pour la mise en place ?", a: "En 48 heures, le PMS est branché et les premiers messages partent. Le parcours complet personnalisé prend 1 à 2 semaines." },
@@ -639,9 +639,9 @@ h2 { font-size: 26px; line-height: 1.12; }
   ];
 
   var OFFRE = [
-    { name: "Communication", now: "69 €", salon: "62,10 €", next: "99 €", note: "Segments et messages automatisés" },
-    { name: "Conversion", now: "149 €", salon: "134,10 €", next: "179 €", note: "La plus prise : ventes en plus, enquêtes, avis" },
-    { name: "All Inclusive", now: "249 €", salon: "224,10 €", next: "299 €", note: "Tous les modules inclus" }
+    { name: "Communication", now: "99 €", salon: "89,10 €", note: "Segments et messages automatisés" },
+    { name: "Conversion", now: "179 €", salon: "161,10 €", note: "La plus prise : ventes en plus, enquêtes, avis" },
+    { name: "Illimités", now: "249 €", salon: "224,10 €", note: "Tous les modules inclus" }
   ];
 
   /* ---------- Antisèche des allées (Adnane et Tristan) ----------
@@ -753,20 +753,20 @@ h2 { font-size: 26px; line-height: 1.12; }
       ] },
       { title: "Questions sur le prix et l'engagement", items: [
         { q: "Ça coûte combien ?",
-          court: "de 69 à 249 € HT par mois et par hôtel, selon la formule.",
+          court: "de 99 à 249 € HT par mois et par hôtel, selon la formule.",
           detail: [
-            { table: { head: ["Formule", "Prix 2026 (HT par mois)", "Au 1er janvier 2027", "Pour qui"], rows: [
-              ["Communication", "69 €", "99 €", "Messages automatiques avant, pendant et après le séjour"],
-              ["Conversion (la plus choisie)", "149 €", "179 €", "En plus : ventes additionnelles, enquêtes, avis"],
-              ["All Inclusive", "249 €", "299 €", "Tous les modules, sans limite, account manager dédié"]
+            { table: { head: ["Formule", "Prix (HT par mois)", "Pour qui"], rows: [
+              ["Communication", "99 €", "Messages automatiques avant, pendant et après le séjour"],
+              ["Conversion (la plus choisie)", "179 €", "En plus : ventes additionnelles, enquêtes, avis"],
+              ["Illimités", "249 €", "Tous les modules, sans limite, account manager dédié"]
             ] } },
             "Modules en option, de 19 à 49 € par mois : avis et e-réputation, agent IA, paiements, fidélité, application client. Les SMS et WhatsApp se paient à l'usage."
           ] },
         { q: "Il y a une offre salon ?",
           court: "oui, et elle vaut le détour au stand.",
           detail: [{ ul: [
-            "signé pendant le salon : -10 % sur le tarif 2026, bloqué tant que le contrat dure, plus 2 mois offerts ;",
-            "signé après le salon : 2 mois offerts jusqu'au 30 novembre, et tarif 2026 bloqué jusqu'au 31 décembre.",
+            "signé pendant le salon : -10 %, tarif bloqué tant que le contrat dure, plus 2 mois offerts ;",
+            "signé après le salon : 2 mois offerts jusqu'au 30 novembre.",
             "Le tarif bloqué concerne l'abonnement, pas les SMS ni WhatsApp. Pour un groupe, les 2 mois sont offerts par hôtel."
           ] }] },
         { q: "Je suis engagé combien de temps ?",
@@ -1193,12 +1193,11 @@ h2 { font-size: 26px; line-height: 1.12; }
         '<div class="num-col"><span class="was">' + esc(o.now) + '</span><span class="now">' + esc(o.salon) + "</span></div></div>";
     }).join("");
     fichePage("Prix et offre salon", "Les prix sont publics", "Prix et offre salon",
-      '<section class="say"><p class="label">À mettre en avant</p><q>Signez pendant le salon : 10 % de moins sur le tarif 2026, bloqué pendant toute la durée du contrat, et 2 mois offerts.</q></section>' +
-      '<section class="stack"><p class="label">Par mois · tarif 2026, puis signé sur le stand</p><div class="prices">' + rows + "</div></section>" +
+      '<section class="say"><p class="label">À mettre en avant</p><q>Signez pendant le salon : 10 % de moins, tarif bloqué pendant toute la durée du contrat, et 2 mois offerts.</q></section>' +
+      '<section class="stack"><p class="label">Par mois · tarif public, puis signé sur le stand</p><div class="prices">' + rows + "</div></section>" +
       '<section class="side"><p class="label">À savoir</p><div class="prose">' +
-        "<p><b>Réponse simple :</b> « Autour de 150 € par mois pour l'essentiel. Et si vous signez pendant le salon, c'est 10 % de moins, à vie, plus 2 mois offerts. »</p>" +
-        "<p><b>Au 1er janvier 2027</b>, les prix montent : " + OFFRE.map(function (o) { return esc(o.name) + " " + esc(o.next); }).join(", ") + ".</p>" +
-        "<p><b>Après le salon :</b> 2 mois offerts pour toute signature jusqu'au 30 novembre, tarif 2026 bloqué pour toute signature avant le 31 décembre. Les 10 % sont réservés au stand.</p>" +
+        "<p><b>Réponse simple :</b> « Autour de 180 € par mois pour l'essentiel. Et si vous signez pendant le salon, c'est 10 % de moins, à vie, plus 2 mois offerts. »</p>" +
+        "<p><b>Après le salon :</b> 2 mois offerts pour toute signature jusqu'au 30 novembre. Les 10 % sont réservés au stand.</p>" +
         "<p><b>Sans engagement.</b> Pour un groupe, les 2 mois sont offerts par hôtel. Le tarif bloqué concerne l'abonnement : les crédits SMS, WhatsApp et IA restent au tarif en vigueur.</p>" +
         "<p><b>Un groupe de plusieurs hôtels ?</b> « Ça dépend du nombre d'hôtels » : tu passes la main à Soufiane ou Mounir.</p>" +
       "</div></section>"
