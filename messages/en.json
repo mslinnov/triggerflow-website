@@ -3045,7 +3045,8 @@
       "pms": {
         "title": "Plugged into your PMS, not bolted on",
         "text": "Guests, bookings, stay dates, spend: it all syncs from your PMS, with nothing to retype.",
-        "figureLabel": "compatible PMS"
+        "figureLabel": "compatible PMS",
+        "synced": ["Guest profiles", "Bookings", "Stay dates", "Spend"]
       },
       "sales": {
         "title": "Between booking and arrival, your hotel sells without you",

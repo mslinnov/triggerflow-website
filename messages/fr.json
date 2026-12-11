@@ -3045,7 +3045,8 @@
       "pms": {
         "title": "Branché sur votre PMS, pas à côté",
         "text": "Clients, réservations, dates de séjour, montants : tout remonte seul de votre PMS.",
-        "figureLabel": "PMS compatibles"
+        "figureLabel": "PMS compatibles",
+        "synced": ["Fiches clients", "Réservations", "Dates de séjour", "Montants"]
       },
       "sales": {
         "title": "Entre la réservation et l’arrivée, votre hôtel vend sans vous",

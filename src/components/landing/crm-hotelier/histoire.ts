@@ -28,7 +28,8 @@ interface TexteEtape {
 export interface TextesRecit {
   rail: readonly string[];
   railLabel: string;
-  pms: TexteEtape & { figureLabel: string };
+  /** `synced` : ce qui remonte du PMS, sous le chiffre, en icônes. */
+  pms: TexteEtape & { figureLabel: string; synced: readonly string[] };
   sales: TexteEtape & { figureLabel: string };
   /** `badge` : le mot de la carte bancaire 3D, devant le montant (« ✓ Payé · 72 € »). */
   payment: TexteEtape & { badge: string; figureLabel: string };
@@ -59,6 +60,8 @@ export interface Bloc {
   /** Version courte pour le téléphone. */
   bref?: string;
   chiffre?: readonly [string, string];
+  /** Ce qui remonte du PMS, sous son chiffre. */
+  synchro?: readonly string[];
   /** Le moment où le bloc est au milieu de l'écran. */
   at: number;
   forme: NomForme;
@@ -119,7 +122,7 @@ export function histoire(t: TextesRecit, c: Chiffres, wide = true, trois = false
 
   // 1. Réservation : le planning du PMS coule vers la fiche.
   vers('planning', face('left'), M * 1.15);
-  blocs.push({ id: 'pms', kind: 'calm', side: 'left', title: t.pms.title, text: t.pms.text, chiffre: [c.pms, t.pms.figureLabel], at: s + TENUE / 2, forme: 'planning' });
+  blocs.push({ id: 'pms', kind: 'calm', side: 'left', title: t.pms.title, text: t.pms.text, chiffre: [c.pms, t.pms.figureLabel], synchro: t.pms.synced, at: s + TENUE / 2, forme: 'planning' });
   tenir(TENUE);
   if (!wide) {
     blocs.push({ id: 'fiche', kind: 'calm', side: null, title: '', text: '', at: s + 0.22, forme: 'planning' });

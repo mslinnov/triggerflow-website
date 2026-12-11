@@ -9,6 +9,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { CalendarCheck, CalendarRange, Euro, UsersRound } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from 'framer-motion';
 import { dotRadius } from '@/lib/how-it-works/intro';
@@ -183,7 +184,7 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
           <Montants text={lie(wide ? bloc.text : (bloc.bref ?? bloc.text))} />
         )}
       </p>
-      {bloc.id === 'pms' && bloc.chiffre && <PmsCompatibles chiffre={bloc.chiffre} />}
+      {bloc.id === 'pms' && bloc.chiffre && <PmsCompatibles chiffre={bloc.chiffre} synchro={bloc.synchro} />}
       {bloc.chiffre && bloc.id !== 'pms' && (
         // Le chiffre et sa légende l'un sous l'autre, sous un filet : la légende se lit comme une phrase, pas en note.
         <div className="mt-7 max-w-[440px] border-t border-[color:rgb(12_42_38/0.14)] pt-5 lg:mt-9 lg:pt-7">
@@ -196,30 +197,32 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
   );
 }
 
-/** PMS connectés en production (src/content/pms.ts), logos de public/images/pms. */
-const LOGOS_PMS = [
-  { nom: 'Opera Cloud', src: '/images/pms/opera.svg' },
-  { nom: 'Thaïs', src: '/images/pms/thais.svg' },
-  { nom: 'Misterbooking', src: '/images/pms/misterbooking.svg' },
-  { nom: 'Medialog', src: '/images/pms/medialog.svg' },
-  { nom: 'Reservit', src: '/images/pms/reservit.svg' },
-  { nom: 'Asterio', src: '/images/pms/asterio.svg' },
-] as const;
+/** Ce qui remonte du PMS, dans l'ordre du texte : fiches clients, réservations, dates de séjour, montants. */
+const ICONES_SYNCHRO = [UsersRound, CalendarCheck, CalendarRange, Euro] as const;
 
-/** « +20 PMS compatibles », avec les logos de ceux qu'on connaît le mieux : un nom de PMS rassure plus qu'un chiffre. */
-function PmsCompatibles({ chiffre }: { chiffre: readonly [string, string] }) {
+/**
+ * « +20 PMS compatibles », puis ce qui en remonte, en icônes. Pas de logos de PMS : un prospect équipé d'un autre
+ * PMS ne doit pas croire qu'il faut l'un de ceux-là.
+ */
+function PmsCompatibles({ chiffre, synchro = [] }: { chiffre: readonly [string, string]; synchro?: readonly string[] }) {
   return (
     <div className="mt-6 lg:mt-9">
       <p className="flex items-baseline gap-3">
         <span className={cn(CLAIR, CONDENSE, 'text-[44px] font-light leading-none tracking-[-0.015em] lg:text-[64px]')}>{chiffre[0]}</span>
         <span className={cn(LEGENDE, 'text-[15px] lg:text-[17px]')}>{chiffre[1]}</span>
       </p>
-      <ul className="mt-5 grid max-w-[440px] grid-cols-3 items-center gap-x-8 gap-y-4">
-        {LOGOS_PMS.map((l) => (
-          <li key={l.nom} className="flex h-9 items-center">
-            <Image src={l.src} alt={l.nom} width={120} height={36} className="h-7 w-auto max-w-full object-contain opacity-70 grayscale" />
-          </li>
-        ))}
+      <ul className="mt-5 grid max-w-[440px] grid-cols-2 gap-x-6 gap-y-3.5">
+        {synchro.map((label, i) => {
+          const Icone = ICONES_SYNCHRO[i % ICONES_SYNCHRO.length];
+          return (
+            <li key={label} className="flex items-center gap-3">
+              <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-[12px] border border-[color:rgb(12_42_38/0.12)] bg-white/70">
+                <Icone className="size-[18px] text-[#257A6C]" strokeWidth={1.75} />
+              </span>
+              <span className={cn(CORPS, 'text-[15px] leading-tight lg:text-[16px]')}>{label}</span>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
