@@ -22,7 +22,8 @@ export type StatId =
   | 'smsDelivered'
   | 'whatsappRead'
   | 'paidWithin2h'
-  | 'upsellAccepted';
+  | 'upsellAccepted'
+  | 'upsellHotelMonthly';
 
 export interface CompanyStat {
   fr: string;
@@ -83,6 +84,13 @@ export const companyStats: Record<StatId, CompanyStat> = {
     en: '5%',
     source:
       'Étude ventes additionnelles (src/data/upsell-services.ts) : 5,15 % des offres envoyées 3 à 7 jours avant l\'arrivée achetées, sur 36 708 envois. Arrondi à 5 % pour l\'affichage en nombre entier.',
+  },
+  upsellHotelMonthly: {
+    // Un hôtel client nommé dans la source, jamais sur le site sans son accord.
+    fr: '1 900 €',
+    en: '€1,900',
+    source:
+      'Base prod, 11/12/2026, 12 mois, ventes validées (statuts 2, 3, 6, hors démo) : Hôtel Helvétique (43 chambres), 12 152 € depuis le 29/05/2026, soit 1 887 € par mois, arrondi à 1 900 €. Sur 47 hôtels (au moins 3 mois et 10 ventes) : médiane 360 €, 1 hôtel sur 10 au-dessus de 1 500 €, maximum 6 422 €.',
   },
 };
 

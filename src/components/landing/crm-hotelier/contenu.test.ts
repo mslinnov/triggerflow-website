@@ -188,6 +188,9 @@ test('crm-hotelier : tout chiffre affiché vient du dépôt, avec son unité, au
     // Le délai du chiffre officiel des paiements (company-stats.ts, paidWithin2h).
     '2 heures',
     '2 hours',
+    // La taille de l'hôtel du chiffre de ventes (company-stats.ts, upsellHotelMonthly).
+    '43 chambres',
+    '43-room',
     'J-2',
     // L'option ajoutée au check-in : 2 personnes, 2 matins, 18 € par personne et par matin (72 € au total).
     '2 pers.',
