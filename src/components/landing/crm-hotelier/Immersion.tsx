@@ -185,7 +185,8 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
           <Montants text={lie(wide ? bloc.text : (bloc.bref ?? bloc.text))} />
         )}
       </p>
-      {bloc.chiffre && !enTete && (
+      {bloc.id === 'pms' && bloc.chiffre && <PmsCompatibles chiffre={bloc.chiffre} />}
+      {bloc.chiffre && !enTete && bloc.id !== 'pms' && (
         <p className="mt-6 flex items-end gap-4 lg:mt-9 lg:gap-6">
           <span
             className={cn(
@@ -202,6 +203,35 @@ function Texte({ bloc, wide, hero }: { bloc: Bloc; wide: boolean | null; hero: T
       )}
       {bloc.kind === 'cta' && <Actions hero={hero} placement="milieu" center />}
     </>
+  );
+}
+
+/** PMS connectés en production (src/content/pms.ts), logos de public/images/pms. */
+const LOGOS_PMS = [
+  { nom: 'Opera Cloud', src: '/images/pms/opera.svg' },
+  { nom: 'Thaïs', src: '/images/pms/thais.svg' },
+  { nom: 'Misterbooking', src: '/images/pms/misterbooking.svg' },
+  { nom: 'Medialog', src: '/images/pms/medialog.svg' },
+  { nom: 'Reservit', src: '/images/pms/reservit.svg' },
+  { nom: 'Asterio', src: '/images/pms/asterio.svg' },
+] as const;
+
+/** « +20 PMS compatibles », avec les logos de ceux qu'on connaît le mieux : un nom de PMS rassure plus qu'un chiffre. */
+function PmsCompatibles({ chiffre }: { chiffre: readonly [string, string] }) {
+  return (
+    <div className="mt-6 lg:mt-9">
+      <p className="flex items-baseline gap-3">
+        <span className={cn(CLAIR, CONDENSE, 'text-[44px] font-light leading-none tracking-[-0.015em] lg:text-[64px]')}>{chiffre[0]}</span>
+        <span className={cn(LEGENDE, 'text-[15px] lg:text-[17px]')}>{chiffre[1]}</span>
+      </p>
+      <ul className="mt-5 grid max-w-[440px] grid-cols-3 items-center gap-x-8 gap-y-4">
+        {LOGOS_PMS.map((l) => (
+          <li key={l.nom} className="flex h-9 items-center">
+            <Image src={l.src} alt={l.nom} width={120} height={36} className="h-7 w-auto max-w-full object-contain opacity-70 grayscale" />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -226,10 +256,13 @@ function Message({ m }: { m: TextesRecit['message'] }) {
         <p className="text-[19px] tracking-[0.01em]">{m.from}</p>
         <div aria-hidden className="mx-14 mt-3 h-px bg-[#E2E2E2]" />
         <p className="mt-5 text-pretty text-[15px] leading-[1.55]">{m.body}</p>
-        <p className="mt-5 flex items-center justify-between gap-3 rounded-[12px] bg-[#EEF5F3] px-4 py-3 text-left text-[15px] font-medium">
-          {m.offer}
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-[12px] bg-[#EEF5F3] px-4 py-3 text-left">
+          <p>
+            <span className="block text-[15px] font-medium">{m.offer}</span>
+            <span className="mt-0.5 block text-[12.5px] text-ink-3">{m.offerDetail}</span>
+          </p>
           <span className={cn(CONDENSE, 'whitespace-nowrap rounded-full bg-peach px-2.5 py-0.5 text-[16.5px]')}>{m.price}</span>
-        </p>
+        </div>
         <p className="mx-auto mt-5 w-fit rounded-full bg-[#2B2B2B] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-white">{m.button}</p>
       </div>
     </div>

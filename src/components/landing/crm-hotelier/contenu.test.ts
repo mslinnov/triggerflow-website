@@ -184,6 +184,13 @@ test('crm-hotelier : tout chiffre affiché vient du dépôt, avec son unité, au
     '10:00',
     '72 €',
     '€72',
+    // Le détail de l'offre de la lettre : 2 personnes, 2 matins, 18 € par personne et par matin (72 € au total).
+    '2 pers.',
+    '2 matins',
+    '18 € par personne',
+    '2 guests',
+    '2 mornings',
+    '€18 per guest',
     '1 nuit',
     '2 nuits',
     '3 nuits',

@@ -337,58 +337,74 @@ function enveloppe(a: Atelier, b: Boite, { message: m }: TextesObjets): Objet {
     corps.add(m);
   }
 
-  /** La lettre : blanche, l'en-tête de l'hôtel, « Bonjour Sophie », l'offre en pêche. */
+  /** La lettre : blanche, l'en-tête de l'hôtel, « Bonjour Sophie », l'offre et son détail, le bouton pêche. */
   const LW = W * 0.88;
   const LH = H * 0.9;
-  const lw = 1024;
+  // 2048 px de large : la lettre reste nette sur un écran Retina quand elle vient au premier plan.
+  const lw = 2048;
   const lh = Math.round((lw * LH) / LW);
+  // La police du site (IBM Plex Sans, chargée par la page) plutôt que celle du système.
+  const plex = typeof document !== 'undefined' ? getComputedStyle(document.body).fontFamily : 'system-ui, sans-serif';
+  const police = (graisse: number, taille: number) => `${graisse} ${Math.round(taille)}px ${plex}`;
+  const texLettre = a.tex(
+    // Feuille unie : les fibres du papier, visibles une fois la lettre au premier plan, faisaient du bruit sur le texte.
+    toile(lw, lh, (ctx) => {
+      const w = lw;
+      const h = lh;
+      ctx.fillStyle = '#FCFCFA';
+      ctx.fillRect(0, 0, w, h);
+      const x0 = w * 0.07;
+      const x1 = w * 0.93;
+      // En-tête : le nom de l'hôtel sur le vert de la marque, le moment de l'envoi à droite.
+      ctx.fillStyle = '#063F39';
+      ctx.fillRect(0, 0, w, h * 0.15);
+      ctx.fillStyle = '#EEF6F4';
+      ctx.font = police(500, h * 0.06);
+      ctx.fillText(m.from, x0, h * 0.097);
+      ctx.fillStyle = 'rgba(238,246,244,0.72)';
+      ctx.textAlign = 'right';
+      ctx.font = police(500, h * 0.046);
+      ctx.fillText(m.when, x1, h * 0.095);
+      // Le message.
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0C2A26';
+      ctx.font = police(500, h * 0.082);
+      ctx.fillText(m.greeting, x0, h * 0.29);
+      ctx.fillStyle = '#344E4A';
+      ctx.font = police(400, h * 0.05);
+      m.short.slice(0, 2).forEach((ligne, i) => ctx.fillText(ligne, x0, h * (0.39 + i * 0.07)));
+      // L'offre : son nom, son détail (pour qui, combien de matins, le prix unitaire), le total en pêche foncée.
+      ctx.fillStyle = '#EEF5F3';
+      ctx.beginPath();
+      ctx.roundRect(x0, h * 0.53, x1 - x0, h * 0.19, h * 0.03);
+      ctx.fill();
+      ctx.fillStyle = '#0C2A26';
+      ctx.font = police(500, h * 0.05);
+      ctx.fillText(m.offer, w * 0.11, h * 0.615);
+      ctx.fillStyle = '#5B6B68';
+      ctx.font = police(400, h * 0.038);
+      ctx.fillText(m.offerDetail, w * 0.11, h * 0.675);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#B2541C';
+      ctx.font = police(600, h * 0.066);
+      ctx.fillText(m.price, w * 0.89, h * 0.652);
+      // Le bouton : pêche, texte vert nuit (l'action, comme sur le site).
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFCFA2';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.25, h * 0.79, w * 0.5, h * 0.11, h * 0.055);
+      ctx.fill();
+      ctx.fillStyle = '#002B28';
+      ctx.font = police(600, h * 0.042);
+      ctx.fillText(m.button.toLocaleUpperCase(), w / 2, h * 0.858);
+    }),
+    LW,
+    LH,
+  );
   const lettre = new THREE.Mesh(
     a.garde(new THREE.ShapeGeometry(rectArrondi(LW, LH, 0.012))),
-    matPapier(a, {
-      bumpMap: grain,
-      bumpScale: 0.5,
-      side: THREE.DoubleSide,
-      map: a.tex(
-        feuillePapier(lw, lh, '#FBFCFA', 9, (ctx, w, h) => {
-          ctx.fillStyle = '#063F39';
-          ctx.fillRect(0, 0, w, h * 0.15);
-          ctx.fillStyle = '#EEF6F4';
-          ctx.font = `600 ${Math.round(h * 0.062)}px system-ui, sans-serif`;
-          ctx.fillText(m.from, w * 0.07, h * 0.097);
-          ctx.fillStyle = 'rgba(238,246,244,0.7)';
-          ctx.textAlign = 'right';
-          ctx.font = `500 ${Math.round(h * 0.045)}px system-ui, sans-serif`;
-          ctx.fillText(m.when, w * 0.93, h * 0.095);
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#10201E';
-          ctx.font = `600 ${Math.round(h * 0.085)}px system-ui, sans-serif`;
-          ctx.fillText(m.greeting, w * 0.07, h * 0.31);
-          ctx.fillStyle = '#3C4D4A';
-          ctx.font = `400 ${Math.round(h * 0.054)}px system-ui, sans-serif`;
-          m.short.slice(0, 2).forEach((ligne, i) => ctx.fillText(ligne, w * 0.07, h * (0.43 + i * 0.08)));
-          ctx.fillStyle = '#FFE6CF';
-          ctx.beginPath();
-          ctx.roundRect(w * 0.07, h * 0.6, w * 0.86, h * 0.14, h * 0.03);
-          ctx.fill();
-          ctx.fillStyle = '#10201E';
-          ctx.font = `500 ${Math.round(h * 0.052)}px system-ui, sans-serif`;
-          ctx.fillText(m.offer, w * 0.11, h * 0.687);
-          ctx.textAlign = 'right';
-          ctx.font = `600 ${Math.round(h * 0.056)}px system-ui, sans-serif`;
-          ctx.fillText(m.price, w * 0.89, h * 0.688);
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#10201E';
-          ctx.beginPath();
-          ctx.roundRect(w * 0.27, h * 0.8, w * 0.46, h * 0.11, h * 0.055);
-          ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `600 ${Math.round(h * 0.042)}px system-ui, sans-serif`;
-          ctx.fillText(m.button.toLocaleUpperCase(), w / 2, h * 0.868);
-        }),
-        LW,
-        LH,
-      ),
-    }),
+    // Sans éclairage ni courbe de tons : la lettre se lit, ses couleurs sont celles du site (le papier mat la voilait de gris).
+    a.mat(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: texLettre, toneMapped: false })),
   );
   lettre.castShadow = true;
   lettre.receiveShadow = true;

@@ -35,7 +35,7 @@ export interface TextesRecit {
   return: TexteEtape & { short: string; figureLabel: string };
   middle: TexteEtape;
   /** `greeting` et `short` : la lettre de l'enveloppe 3D, plus courte que le message lu. */
-  message: { title: string; when: string; time: string; from: string; subject: string; body: string; greeting: string; short: readonly string[]; offer: string; price: string; button: string };
+  message: { title: string; when: string; time: string; from: string; subject: string; body: string; greeting: string; short: readonly string[]; offer: string; offerDetail: string; price: string; button: string };
   offers: readonly string[];
   chosen: string;
   capture: { alt: string; caption: string };
