@@ -153,10 +153,10 @@
   }
 }
 
-/* Jetons propres à la LP du livre blanc n°4 (campagnes), maquette validée le
-   26/11/2026 : fond papier de l'extrait, chiffres en pêche foncé (4,9:1 sur
-   blanc), panneau final nuit. Le bouton principal y est pêche, encre sombre
-   dans les deux thèmes (--up-highlight / --up-highlight-ink). */
+/* Jetons propres à la LP du livre blanc n°4 (campagnes), maquette v2 validée le
+   14/12/2026 : fond papier de l'extrait, chiffres en pêche foncé (4,9:1 sur
+   blanc), panneau final nuit. Le bouton principal reste le teal de marque
+   (--up-accent) ; le pêche ne sert que de surlignage. */
 [data-lp='campagnes'] {
   --cp-paper: #F5F1EA;
   --cp-paper-line: #E7DFD2;
