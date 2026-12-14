@@ -1,5 +1,5 @@
 /**
- * Campagnes e-mail des fêtes (/fr/campagnes-email-fetes) : les 7 modèles dans l'ordre d'envoi, puis 3 exclusifs à la page.
+ * Campagnes e-mail des fêtes (/fr/campagnes-email-fetes) : les 12 modèles dans l'ordre d'envoi, puis 3 exclusifs à la page.
  *
  * Les fichiers de chaque campagne (`.html`, `.mjml`, `.json`) vivent dans src/data/calendrier-mjml/fetes/<code>.*,
  * exportés par l'app comme ceux du calendrier marketing.
@@ -11,26 +11,41 @@ import { brand } from '@/data/brand';
 
 export const FETES_CODES = [
   'christmas_gift_voucher',
+  'christmas_gift_shared',
+  'december_cocooning',
+  'new_year_eve',
+  'winter_gift_voucher',
+  'new_year_eve_stay',
+  'new_year_eve_quiet',
+  'holidays_last_minute',
+  'season_greetings',
+  'holidays_upsell_list',
+  'new_year_wishes_offer',
+  'new_year_recap',
+] as const;
+
+/** Les 7 cartes de l'éventail du héros (CSS calé sur 7) : les premiers modèles de la page. */
+export const FETES_HERO_CODES: readonly FeteCode[] = [
+  'christmas_gift_voucher',
   'december_cocooning',
   'new_year_eve',
   'new_year_eve_stay',
   'holidays_last_minute',
   'season_greetings',
   'new_year_wishes_offer',
-] as const;
+];
 
 /**
- * Les 3 modèles exclusifs à la page (section #exclusifs) : hors du héros et de la page « Créer » de l'app
- * (« Fêtes (7) »), mais connus du catalogue de l'app (activation, statistiques).
+ * Les 3 modèles exclusifs à la page (section #exclusifs) : hors du héros et de la page « Créer » de l'app, mais connus du catalogue de l'app (activation, statistiques).
  */
 export const FETES_EXCLUSIFS_CODES = ['holidays_family_room', 'holidays_next_year', 'christmas_wishlist'] as const;
 
-/** Tous les codes de la page : les 7, puis les 3 exclusifs. */
+/** Tous les codes de la page : les 12, puis les 3 exclusifs. */
 export const TOUS_FETES_CODES = [...FETES_CODES, ...FETES_EXCLUSIFS_CODES] as const;
 export type FeteCode = (typeof TOUS_FETES_CODES)[number];
 
 /**
- * Style des 7 campagnes : « fetes », style de la bibliothèque des modèles sur mesure de l'app. C'est aussi le nom
+ * Style des campagnes : « fetes », style de la bibliothèque des modèles sur mesure de l'app. C'est aussi le nom
  * du dossier d'export (src/data/calendrier-mjml/fetes/), hors des cinq thèmes du calendrier (MJML_THEMES).
  */
 export const FETES_STYLE = 'fetes';
@@ -61,6 +76,16 @@ export const CAMPAGNES_FETES: readonly CampagneFete[] = [
     style: FETES_STYLE,
   },
   {
+    code: 'christmas_gift_shared',
+    nom: 'Le cadeau à plusieurs mains',
+    periode: 'Début décembre',
+    periodeCourte: 'Début décembre',
+    objet: "Le cadeau qu'on offre à plusieurs",
+    pourquoi:
+      "Un week-end chez vous, offert à plusieurs : l'e-mail fait le calcul de la part de chacun. Vos clients le transfèrent à ceux qui participent, une seule personne commande le bon cadeau.",
+    style: FETES_STYLE,
+  },
+  {
     code: 'december_cocooning',
     nom: 'Séjour cocooning de décembre',
     periode: 'Début décembre',
@@ -80,12 +105,32 @@ export const CAMPAGNES_FETES: readonly CampagneFete[] = [
     style: FETES_STYLE,
   },
   {
+    code: 'winter_gift_voucher',
+    nom: 'Offrez février',
+    periode: 'Mi-décembre',
+    periodeCourte: 'Mi-décembre',
+    objet: 'Et si vous offriez février ?',
+    pourquoi:
+      "Le bon cadeau d'hiver, avec une attention offerte, valable sur vos mois calmes. Un cadeau de dernière minute pour vos clients, des nuits de février pour vous.",
+    style: FETES_STYLE,
+  },
+  {
     code: 'new_year_eve_stay',
     nom: 'Le 31 chez nous',
     periode: 'Mi-décembre',
     periodeCourte: 'Mi-décembre',
     objet: 'Le 31, dînez et dormez chez nous',
     pourquoi: "Le forfait de la Saint-Sylvestre : le dîner, la nuit et le brunch du 1er. Pour ceux qui n'ont pas encore de plan.",
+    style: FETES_STYLE,
+  },
+  {
+    code: 'new_year_eve_quiet',
+    nom: 'Le réveillon sans compte à rebours',
+    periode: 'Mi-décembre',
+    periodeCourte: 'Mi-décembre',
+    objet: 'Un réveillon sans compte à rebours',
+    pourquoi:
+      "Pour ceux qui fuient les cotillons : un dîner servi sans hâte, la chambre à l'étage et un brunch tardif. Une autre clientèle que celle du grand dîner du 31.",
     style: FETES_STYLE,
   },
   {
@@ -108,12 +153,32 @@ export const CAMPAGNES_FETES: readonly CampagneFete[] = [
     style: FETES_STYLE,
   },
   {
+    code: 'holidays_upsell_list',
+    nom: "Ce que vous n'aurez pas à faire",
+    periode: "Quelques jours avant l'arrivée",
+    periodeCourte: "Avant l'arrivée",
+    objet: "Voici ce que vous n'aurez pas à faire",
+    pourquoi:
+      "À vos clients qui passent les fêtes chez vous : le dîner du réveillon, le champagne en chambre, le départ tardif. Chaque corvée évitée est une option qui s'ajoute au séjour.",
+    style: FETES_STYLE,
+  },
+  {
     code: 'new_year_wishes_offer',
     nom: 'Vœux et offre de janvier',
     periode: 'Première semaine de janvier',
     periodeCourte: 'Début janvier',
     objet: 'Bonne année, et une attention pour janvier',
     pourquoi: 'Janvier est calme : des vœux, puis une attention pour vos clients fidèles qui reviennent avant la fin du mois.',
+    style: FETES_STYLE,
+  },
+  {
+    code: 'new_year_recap',
+    nom: 'Notre année, racontée',
+    periode: 'Première semaine de janvier',
+    periodeCourte: 'Début janvier',
+    objet: 'Bonne année. Voici la nôtre.',
+    pourquoi:
+      "Des vœux qui racontent votre année en quelques chiffres (petits-déjeuners servis, parapluies prêtés), avec les vôtres à la place des nôtres. Puis une offre pour ouvrir janvier.",
     style: FETES_STYLE,
   },
 ];

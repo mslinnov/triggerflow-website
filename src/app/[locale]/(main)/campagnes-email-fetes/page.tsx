@@ -8,7 +8,7 @@ import { PageMotion } from '@/components/campagnes-fetes/PageMotion';
 import '@/components/campagnes-fetes/campagnes-fetes.css';
 import { CalendarStatsTracker } from '@/components/calendrier/CalendarStatsTracker';
 import { brand } from '@/data/brand';
-import { CAMPAGNES_FETES, CAMPAGNES_FETES_EXCLUSIVES, type CampagneFete, feteActivateUrl, feteDemoUrl, feteFileUrl, fetePreviewUrl } from '@/data/campagnes-fetes';
+import { CAMPAGNES_FETES, CAMPAGNES_FETES_EXCLUSIVES, FETES_HERO_CODES, type CampagneFete, feteActivateUrl, feteDemoUrl, feteFileUrl, fetePreviewUrl } from '@/data/campagnes-fetes';
 import { hasFeteTemplate } from '@/lib/campagnes-fetes';
 import { Link } from '@/i18n/navigation';
 import { pageAlternates } from '@/lib/seo';
@@ -148,7 +148,7 @@ export default async function CampagnesEmailFetesPage({ params }: PageProps) {
       <CalendarStatsTracker />
 
       <FetesHero
-        campagnes={CAMPAGNES_FETES.map((c, i) => ({ ...c, previewUrl: etapes[i].previewUrl }))}
+        campagnes={CAMPAGNES_FETES.flatMap((c, i) => (FETES_HERO_CODES.includes(c.code) ? [{ ...c, previewUrl: etapes[i].previewUrl }] : []))}
         labels={{
           title: t.rich('hero.title', { nw: (chunks) => <span className="whitespace-nowrap">{chunks}</span> }),
           titleEm: t('hero.titleEm'),

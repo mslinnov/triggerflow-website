@@ -9,6 +9,7 @@ import {
   CAMPAGNES_FETES_EXCLUSIVES,
   FETES_CODES,
   FETES_EXCLUSIFS_CODES,
+  FETES_HERO_CODES,
   TOUS_FETES_CODES,
   FETES_STYLE,
   feteActivateUrl,
@@ -30,24 +31,32 @@ function strings(value: unknown): string[] {
 
 const texts = [...[...CAMPAGNES_FETES, ...CAMPAGNES_FETES_EXCLUSIVES].flatMap((c) => [c.nom, c.periode, c.periodeCourte, c.objet, c.pourquoi]), ...strings(messages.campagnesFetes)];
 
-test('7 campagnes, codes uniques, dans l’ordre d’envoi', () => {
-  assert.equal(CAMPAGNES_FETES.length, 7);
+test('12 campagnes, codes uniques, dans l’ordre d’envoi, dont les 7 du héros', () => {
+  assert.equal(CAMPAGNES_FETES.length, 12);
   assert.deepEqual(
     CAMPAGNES_FETES.map((c) => c.code),
     [...FETES_CODES],
   );
-  assert.equal(new Set(FETES_CODES).size, 7);
+  assert.equal(new Set(FETES_CODES).size, 12);
+  // L'éventail du héros est calé en CSS sur 7 cartes : 7 codes de la liste, dans son ordre.
+  assert.equal(FETES_HERO_CODES.length, 7);
+  assert.deepEqual([...FETES_HERO_CODES], FETES_CODES.filter((code) => FETES_HERO_CODES.includes(code)));
+  // Les 15 modèles de la page ont leurs fichiers exportés par l'app (aperçu et « Copier le modèle »).
+  assert.deepEqual(
+    CAMPAGNES_FETES.filter((c) => !hasFeteTemplate(c)).map((c) => c.code),
+    [],
+  );
   assert.ok(CAMPAGNES_FETES.every((c) => isFeteCode(c.code) && c.style === FETES_STYLE));
   assert.ok(!isFeteCode('valentines_day'));
 });
 
-test('3 modèles exclusifs : codes à part des 7, marqués exclusifs, reconnus par la route et exportés', () => {
+test('3 modèles exclusifs : codes à part des 12, marqués exclusifs, reconnus par la route et exportés', () => {
   assert.deepEqual(
     CAMPAGNES_FETES_EXCLUSIVES.map((c) => c.code).sort(),
     [...FETES_EXCLUSIFS_CODES].sort(),
   );
   assert.deepEqual([...TOUS_FETES_CODES], [...FETES_CODES, ...FETES_EXCLUSIFS_CODES]);
-  assert.equal(new Set(TOUS_FETES_CODES).size, 10);
+  assert.equal(new Set(TOUS_FETES_CODES).size, 15);
   assert.ok(CAMPAGNES_FETES_EXCLUSIVES.every((c) => c.exclusif && c.style === FETES_STYLE && isFeteCode(c.code)));
   assert.ok(CAMPAGNES_FETES.every((c) => !c.exclusif));
   // Les trois fichiers (mjml, html, json) exportés par l'app : sans eux, ni aperçu ni « Copier le modèle ».
@@ -88,9 +97,9 @@ test('aucun tiret cadratin ni demi-cadratin dans les textes', () => {
 });
 
 test('aucun chiffre inventé : seulement des dates du calendrier', () => {
-  // Jours cités par la maquette validée : 18 au 26 décembre, 20, 24, 31, 1er janvier, et le nombre de modèles (7, 3).
+  // Jours cités par la maquette validée : 18 au 26 décembre, 20, 24, 31, 1er janvier, et le nombre de modèles (15, 12, 3).
   // Rien d'autre (pas de %, d'€, de durée).
-  const allowed = new Set(['1', '3', '7', '18', '20', '24', '26', '31']);
+  const allowed = new Set(['1', '3', '12', '15', '18', '20', '24', '26', '31']);
   const found = texts.flatMap((text) => text.match(/\d+/g) ?? []).filter((n) => !allowed.has(n));
   assert.deepEqual(found, []);
   assert.deepEqual(

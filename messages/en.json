@@ -876,7 +876,9 @@
       "terms": "Terms of Sale",
       "termsOfUse": "Terms of Use",
       "privacy": "Privacy Policy",
-      "dpa": "Data Processing Agreement (DPA)"
+      "dpa": "Data Processing Agreement (DPA)",
+      "appPrivacy": "Mobile App Privacy",
+      "accountDeletion": "Account Deletion"
     },
     "newsletter": {
       "title": "Newsletter",
@@ -1068,7 +1070,7 @@
         },
         "templateLibrary": {
           "what": "Ready-to-send email templates, switched on in one click, with your logo and colours, editable with AI.",
-          "example": "For the festive season, 7 classic templates and 3 exclusive ones (spare room for the neighbourhood, letter to Santa, same dates next year)."
+          "example": "For the festive season, 12 classic templates and 3 exclusive ones (spare room for the neighbourhood, letter to Santa, same dates next year)."
         },
         "forms": {
           "what": "Forms sent to your guests; the number counts those active at the same time.",

@@ -31,6 +31,11 @@ export const FETES_LOGOS: Record<FeteCode, FeteLogo> = {
   holidays_family_room: { nom: 'Hôtel du Mail', avant: 'Hôtel du', nomCourt: 'Mail', monogramme: 'M', couleur: '#6B2D2A', famille: 'serif' },
   christmas_wishlist: { nom: 'Maison Castelnau', avant: 'Maison', nomCourt: 'Castelnau', monogramme: 'C', couleur: '#8E1F2F', famille: 'serif' },
   holidays_next_year: { nom: 'Hôtel des Tilleuls', avant: 'Hôtel des', nomCourt: 'Tilleuls', monogramme: 'T', couleur: '#1F3550', famille: 'serif' },
+  christmas_gift_shared: { nom: 'Hôtel des Glycines', avant: 'Hôtel des', nomCourt: 'Glycines', monogramme: 'G', couleur: '#2E1A23', famille: 'serif' },
+  winter_gift_voucher: { nom: 'Hôtel Bellerive', avant: 'Hôtel', nomCourt: 'Bellerive', monogramme: 'B', couleur: '#163A5C', famille: 'serif' },
+  new_year_eve_quiet: { nom: 'La Maison du Lac', avant: 'La maison du', nomCourt: 'Lac', monogramme: 'L', couleur: '#F4EFE6', famille: 'serif' },
+  new_year_recap: { nom: 'Hôtel Les Cèdres', avant: 'Hôtel les', nomCourt: 'Cèdres', monogramme: 'C', couleur: '#1D1A17', famille: 'sans' },
+  holidays_upsell_list: { nom: 'Hôtel du Parc', avant: 'Hôtel du', nomCourt: 'Parc', monogramme: 'P', couleur: '#3D1F45', famille: 'serif' },
 };
 
 const FONTS = {
