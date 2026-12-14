@@ -1761,21 +1761,37 @@
   },
   "guides": {
     "meta": {
-      "title": "Guides & Resources",
-      "description": "Download our guides, ebooks and templates to optimize your hotel customer relationships."
+      "title": "White papers for independent hotels",
+      "description": "TriggerFlow white papers: studies based on data from equipped hotels, with their figures and what to do next. Free, in PDF (in French)."
     },
-    "hero": {
-      "title": "Guides & Resources",
-      "subtitle": "Expert content to transform your customer relationship"
-    },
-    "download": "Download",
-    "comingSoon": "Download coming soon",
-    "newsletter": {
-      "title": "Get our next resources",
-      "subtitle": "Be notified when a new guide is available",
-      "placeholder": "Your email",
-      "button": "Subscribe",
-      "comingSoon": "Registration coming soon"
+    "badge": "Resources",
+    "titleLead": "White papers",
+    "titleAccent": "for independent hotels",
+    "lead": "Studies based on data from equipped hotels, with their figures and what to do next. Free, in PDF. The guides are written in French.",
+    "cta": "Get the guide",
+    "new": "New",
+    "items": {
+      "campagnes": {
+        "tag": "Campaigns",
+        "title": "Fill your hotel all year round",
+        "description": "What to send, when, to whom, and what it brings in. With your 2027 campaign calendar, already dated."
+      },
+      "clientsOta": {
+        "tag": "OTA guests",
+        "figure": "1 in 4",
+        "title": "Bring your OTA guests back direct",
+        "description": "That is roughly the share of OTA guests who leave their real address at hotels equipped with a TriggerFlow form."
+      },
+      "revenus": {
+        "tag": "Revenue",
+        "title": "Earn more revenue from every stay",
+        "description": "Pre-arrival upsell, extras catalogue, the right moment to offer an upgrade: the methods that raise the average spend without bothering your guests."
+      },
+      "avis": {
+        "tag": "Online reputation",
+        "title": "Get more positive reviews, automatically",
+        "description": "When to ask for a review, on which channel, and how to reply to an unhappy guest."
+      }
     }
   },
   "helpCenter": {
@@ -3005,6 +3021,206 @@
       "privacy": "Privacy policy",
       "terms": "Terms of sale",
       "copyright": "© {year} TriggerFlow. All rights reserved."
+    }
+  },
+  "lpCampagnes": {
+    "meta": {
+      "title": "Fill your hotel all year round | Hotel campaign guide",
+      "description": "The marketing campaign guide for independent hotels: what to send, when, to whom, and what it brings in. With the 2027 calendar, already dated. Free PDF, in French.",
+      "ogAlt": "TriggerFlow guide: fill your hotel all year round"
+    },
+    "header": {
+      "guide": "Get the guide"
+    },
+    "hero": {
+      "titleLead": "Fill your hotel",
+      "titleAccent": "all year round.",
+      "lead": "The marketing campaign guide for independent hotels: what to send, when, to whom, and what it brings in. With your 2027 campaign calendar, already dated.",
+      "record": "<strong>Up to €30,000</strong> in bookings from a single Christmas gift voucher campaign.",
+      "proof": "in bookings per 1,000 emails, for the median hotel in our study.",
+      "small": "Free · 14-page PDF, in French · Sent right away · No commitment.",
+      "coverAlt": "Cover of the guide \"Fill your hotel all year round\""
+    },
+    "form": {
+      "email": "Your email address",
+      "submit": "Get the guide and the 2027 calendar",
+      "successTitle": "You are all set.",
+      "successReady": "Your guide is ready:",
+      "download": "Download the guide",
+      "successFallback": "Thank you, we will get back to you very soon with the guide.",
+      "error": "The request did not go through. Please try again in a moment.",
+      "privacy": "Your address is used to give you this guide and to send you our content for hoteliers. One-click unsubscribe, nothing is sold to third parties."
+    },
+    "calendar": {
+      "titleLead": "Your 2027 calendar,",
+      "titleAccent": "already dated.",
+      "lead": "Each month, the campaign to send: the date, who to send it to, and the email subject line. Three months as examples, all twelve in the guide.",
+      "sendIn": "Send in {month}",
+      "when": "When",
+      "who": "Who",
+      "cta": "Get the full calendar",
+      "ctaNote": "Free, sent right away.",
+      "items": {
+        "valentines_day": {
+          "title": "Valentine's Day",
+          "when": "January 15, four weeks ahead",
+          "who": "Your couples, two adults without children",
+          "subject": "Subject line: \"A night just for the two of you\""
+        },
+        "mothers_day_voucher": {
+          "title": "Mother's Day: gift vouchers",
+          "when": "May 1, four weeks ahead (French date)",
+          "who": "All your guests",
+          "subject": "Subject line: \"The gift she won't forget\""
+        },
+        "black_friday_voucher": {
+          "title": "Black Friday: gift vouchers",
+          "when": "November 25 in the evening, reminder on the 28th",
+          "who": "All your guests",
+          "subject": "Subject line and offer in the guide"
+        },
+        "early_booking_summer": {
+          "title": "Book your summer early"
+        },
+        "spring_holidays": {
+          "title": "Spring school holidays"
+        },
+        "ascension_bridge": {
+          "title": "Ascension long weekend"
+        },
+        "last_rooms_july": {
+          "title": "Last rooms for July"
+        },
+        "late_season": {
+          "title": "Late season"
+        },
+        "toussaint_holidays": {
+          "title": "Autumn school holidays"
+        },
+        "corporate_year_end": {
+          "title": "Corporate year-end events"
+        },
+        "new_year_eve": {
+          "title": "Christmas and New Year's Eve"
+        },
+        "last_minute_gift": {
+          "title": "Last-minute gift"
+        }
+      }
+    },
+    "plan": {
+      "titleLead": "A campaign for every moment",
+      "titleAccent": "of your year.",
+      "lead": "The guide starts from what you want to achieve, then tells you what to send and when.",
+      "pageAlt": "Page \"The key dates of the year\" from the guide",
+      "steps": {
+        "creux": {
+          "title": "Fill your quiet months",
+          "text": "Which offer to send in January, March or November, and how many weeks ahead.",
+          "note": "per 1,000 sends in January, the best month"
+        },
+        "fetes": {
+          "title": "Never miss a key date",
+          "text": "Valentine's Day, Easter, May long weekends, Mother's Day, summer, autumn holidays, New Year's Eve, gift vouchers.",
+          "note": "per 1,000 Valentine's Day sends"
+        },
+        "fidelite": {
+          "title": "Bring past guests back",
+          "text": "Loyalty, reactivation, \"same dates next year\", and what EU privacy rules let you do without new consent."
+        },
+        "ota": {
+          "title": "Sell direct rather than through OTAs",
+          "text": "Win back guests who came through Booking.com and get them to book direct next time."
+        },
+        "sejour": {
+          "title": "Sell the stay before arrival",
+          "text": "The message that gets guests to order dinner, spa or an upgrade.",
+          "note": "in orders per 1,000 messages"
+        },
+        "mesure": {
+          "title": "Write, send, measure",
+          "text": "Subject line, offer, audience, timing: the recipe for a campaign that pays, and how to measure it yourself."
+        }
+      }
+    },
+    "figures": {
+      "titleLead": "Real figures,",
+      "titleAccent": "not promises.",
+      "lead": "We followed the campaigns of hotels using TriggerFlow all the way to the booking.",
+      "days": "{count} days",
+      "items": {
+        "best": {
+          "title": "What the best do",
+          "text": "in bookings per 1,000 emails: the top quarter of hotels goes beyond this amount."
+        },
+        "holiday": {
+          "title": "The holiday effect",
+          "text": "After a holiday campaign, 16 guests out of 10,000 book, against 9 after another campaign."
+        },
+        "delay": {
+          "title": "The right lead time",
+          "text": "In France, direct guests book 47 days before arrival (D-EDGE, 2026): that is when to write."
+        }
+      },
+      "cta": "Get the guide"
+    },
+    "inside": {
+      "titleLead": "What you will find",
+      "titleAccent": "in the guide.",
+      "pages": {
+        "rapporte": "Page \"What a campaign brings in\"",
+        "calendrier": "Page \"Your 2027 calendar\"",
+        "clients": "Page \"Bring past guests back\""
+      },
+      "toc": {
+        "p1": "What a campaign brings in",
+        "p2": "Filling your quiet months",
+        "p3": "The key dates of the year",
+        "p4": "Bringing past guests back",
+        "p5": "Selling direct against OTAs",
+        "p6": "Selling the stay before arrival",
+        "p7": "Writing a campaign that pays",
+        "p8": "Measuring your campaigns",
+        "p9": "Your printable 2027 calendar"
+      }
+    },
+    "faq": {
+      "title": "Your questions",
+      "items": {
+        "free": {
+          "q": "Is the guide really free?",
+          "a": "Yes. You get it by email right away, with no commitment. It is written in French."
+        },
+        "tool": {
+          "q": "Is it useful without TriggerFlow?",
+          "a": "Yes. The calendar, the offers and the measurement method work with any email tool."
+        },
+        "time": {
+          "q": "I don't have time for campaigns.",
+          "a": "The calendar has twelve a year, one a month. Each takes an hour to write with the examples in the guide."
+        },
+        "small": {
+          "q": "Is it for a small hotel with no marketing team?",
+          "a": "That is who it is written for: one campaign a month, one subject line, one offer, one guest list. No agency needed."
+        }
+      }
+    },
+    "final": {
+      "titleLead": "Your campaign year",
+      "titleAccent": "starts in January.",
+      "lead": "Get the guide and the 2027 calendar. Your Valentine's Day campaigns go out in four weeks.",
+      "small": "Free · No commitment."
+    },
+    "footer": {
+      "legal": "Legal notice",
+      "privacy": "Privacy policy",
+      "terms": "Terms of sale",
+      "copyright": "© {year} TriggerFlow. All rights reserved.",
+      "talk": "Rather talk it through?",
+      "talkLink": "Thirty minutes with us"
+    },
+    "sticky": {
+      "cta": "Get the guide"
     }
   },
   "lpCrmHotelier": {

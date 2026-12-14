@@ -1769,21 +1769,37 @@
   },
   "guides": {
     "meta": {
-      "title": "Guides & Ressources",
-      "description": "Téléchargez nos guides, ebooks et templates pour optimiser votre relation client hôtelière."
+      "title": "Livres blancs pour hôtels indépendants",
+      "description": "Les livres blancs TriggerFlow : des études menées sur les données des hôtels équipés, avec leurs chiffres et de quoi passer à l'action. Gratuits, en PDF."
     },
-    "hero": {
-      "title": "Guides & Ressources",
-      "subtitle": "Des contenus experts pour transformer votre relation client"
-    },
-    "download": "Télécharger",
-    "comingSoon": "Téléchargement bientôt disponible",
-    "newsletter": {
-      "title": "Recevez nos prochaines ressources",
-      "subtitle": "Soyez informé dès qu'un nouveau guide est disponible",
-      "placeholder": "Votre email",
-      "button": "S'inscrire",
-      "comingSoon": "Inscription bientôt disponible"
+    "badge": "Ressources",
+    "titleLead": "Livres blancs",
+    "titleAccent": "pour hôtels indépendants",
+    "lead": "Des études menées sur les données des hôtels équipés, avec leurs chiffres et de quoi passer à l'action. Gratuits, en PDF.",
+    "cta": "Recevoir le guide",
+    "new": "Nouveau",
+    "items": {
+      "campagnes": {
+        "tag": "Campagnes",
+        "title": "Remplir l'hôtel toute l'année",
+        "description": "Quoi envoyer, quand, à qui, et ce que ça rapporte. Avec le calendrier 2027 de vos campagnes, déjà daté."
+      },
+      "clientsOta": {
+        "tag": "Clients OTA",
+        "figure": "1 sur 4",
+        "title": "Faites revenir vos clients OTA en direct",
+        "description": "C'est, environ, la part des clients OTA qui laissent leur vraie adresse dans les hôtels équipés d'un formulaire TriggerFlow."
+      },
+      "revenus": {
+        "tag": "Revenus",
+        "title": "Générez plus de revenus à chaque séjour",
+        "description": "Upsell avant l'arrivée, catalogue d'extras, bon moment pour proposer un surclassement : les méthodes qui augmentent le panier moyen sans gêner vos clients."
+      },
+      "avis": {
+        "tag": "E-réputation",
+        "title": "Obtenez plus d'avis positifs, automatiquement",
+        "description": "Quand demander un avis, sur quel canal, et comment répondre à un client mécontent."
+      }
     }
   },
   "helpCenter": {
@@ -3013,6 +3029,206 @@
       "privacy": "Politique de confidentialité",
       "terms": "CGV",
       "copyright": "© {year} TriggerFlow. Tous droits réservés."
+    }
+  },
+  "lpCampagnes": {
+    "meta": {
+      "title": "Remplir l'hôtel toute l'année | Guide des campagnes hôtelières",
+      "description": "Le guide des campagnes marketing de l'hôtel indépendant : quoi envoyer, quand, à qui, et ce que ça rapporte. Avec le calendrier 2027 déjà daté. PDF gratuit.",
+      "ogAlt": "Guide TriggerFlow : remplir l'hôtel toute l'année"
+    },
+    "header": {
+      "guide": "Recevoir le guide"
+    },
+    "hero": {
+      "titleLead": "Remplir l'hôtel",
+      "titleAccent": "toute l'année.",
+      "lead": "Le guide des campagnes marketing de l'hôtel indépendant : quoi envoyer, quand, à qui, et ce que ça rapporte. Avec le calendrier 2027 de vos campagnes, déjà daté.",
+      "record": "<strong>Jusqu'à 30 000 €</strong> de réservations pour une seule campagne de bons cadeaux de Noël.",
+      "proof": "de réservations pour 1 000 e-mails, chez l'hôtel médian de notre étude.",
+      "small": "Gratuit · PDF de 14 pages · Envoyé tout de suite · Sans engagement.",
+      "coverAlt": "Couverture du guide « Remplir l'hôtel toute l'année »"
+    },
+    "form": {
+      "email": "Votre adresse e-mail",
+      "submit": "Recevoir le guide et le calendrier 2027",
+      "successTitle": "C'est enregistré.",
+      "successReady": "Votre guide est prêt :",
+      "download": "Télécharger le guide",
+      "successFallback": "Merci, nous revenons vers vous très vite avec le guide.",
+      "error": "L'envoi n'a pas abouti. Réessayez dans un instant.",
+      "privacy": "Votre adresse sert à vous donner ce guide et à vous adresser nos contenus pour hôteliers. Désinscription en un clic, rien n'est revendu à des tiers."
+    },
+    "calendar": {
+      "titleLead": "Votre calendrier 2027,",
+      "titleAccent": "déjà daté.",
+      "lead": "Chaque mois, la campagne à envoyer : la date, à qui, et l'objet de l'e-mail. Trois mois en exemple, les douze dans le guide.",
+      "sendIn": "Envoi en {month}",
+      "when": "Quand",
+      "who": "À qui",
+      "cta": "Recevoir le calendrier complet",
+      "ctaNote": "Gratuit, envoyé tout de suite.",
+      "items": {
+        "valentines_day": {
+          "title": "Saint-Valentin",
+          "when": "Le 15 janvier, quatre semaines avant",
+          "who": "Vos couples, deux adultes sans enfant",
+          "subject": "Objet : « Une nuit rien que pour vous deux »"
+        },
+        "mothers_day_voucher": {
+          "title": "Fête des mères : bons cadeaux",
+          "when": "Le 1er mai, quatre semaines avant",
+          "who": "Tous vos clients",
+          "subject": "Objet : « Le cadeau qu'elle n'oubliera pas »"
+        },
+        "black_friday_voucher": {
+          "title": "Black Friday : bons cadeaux",
+          "when": "Le 25 novembre au soir, relance le 28",
+          "who": "Tous vos clients",
+          "subject": "Objet et offre dans le guide"
+        },
+        "early_booking_summer": {
+          "title": "Réservez tôt votre été"
+        },
+        "spring_holidays": {
+          "title": "Vacances de printemps"
+        },
+        "ascension_bridge": {
+          "title": "Pont de l'Ascension"
+        },
+        "last_rooms_july": {
+          "title": "Dernières chambres de juillet"
+        },
+        "late_season": {
+          "title": "Arrière-saison"
+        },
+        "toussaint_holidays": {
+          "title": "Vacances de la Toussaint"
+        },
+        "corporate_year_end": {
+          "title": "Fin d'année des entreprises"
+        },
+        "new_year_eve": {
+          "title": "Réveillons"
+        },
+        "last_minute_gift": {
+          "title": "Cadeau de dernière minute"
+        }
+      }
+    },
+    "plan": {
+      "titleLead": "Une campagne pour chaque moment",
+      "titleAccent": "de votre année.",
+      "lead": "Le guide part de ce que vous voulez obtenir, puis vous dit quoi envoyer et quand.",
+      "pageAlt": "Page « Les temps forts de l'année » du guide",
+      "steps": {
+        "creux": {
+          "title": "Remplir les mois creux",
+          "text": "Quelle offre envoyer en janvier, mars ou novembre, et combien de semaines avant.",
+          "note": "pour 1 000 envois en janvier, le meilleur mois"
+        },
+        "fetes": {
+          "title": "Ne rater aucun temps fort",
+          "text": "Saint-Valentin, Pâques, ponts de mai, fête des mères, été, Toussaint, réveillons, bons cadeaux.",
+          "note": "pour 1 000 envois de Saint-Valentin"
+        },
+        "fidelite": {
+          "title": "Faire revenir vos anciens clients",
+          "text": "Fidélité, réactivation, « mêmes dates l'an prochain », et ce que la CNIL vous permet sans nouveau consentement."
+        },
+        "ota": {
+          "title": "Vendre en direct plutôt que via les OTA",
+          "text": "Récupérer les clients venus par Booking et les faire réserver chez vous la fois suivante."
+        },
+        "sejour": {
+          "title": "Vendre le séjour avant l'arrivée",
+          "text": "Le message qui fait commander dîner, spa ou surclassement.",
+          "note": "de commandes pour 1 000 messages"
+        },
+        "mesure": {
+          "title": "Écrire, envoyer, mesurer",
+          "text": "Objet, offre, cible, moment : la recette d'une campagne qui rapporte, et comment la mesurer chez vous."
+        }
+      }
+    },
+    "figures": {
+      "titleLead": "Des chiffres réels,",
+      "titleAccent": "pas des promesses.",
+      "lead": "Nous avons suivi les campagnes des hôtels qui utilisent TriggerFlow jusqu'à la réservation.",
+      "days": "{count} j",
+      "items": {
+        "best": {
+          "title": "Ce que font les meilleurs",
+          "text": "de réservations pour 1 000 e-mails : le quart des hôtels qui font le mieux dépasse ce montant."
+        },
+        "holiday": {
+          "title": "L'effet d'une fête",
+          "text": "Après une campagne de fête, 16 clients sur 10 000 réservent, contre 9 après une autre campagne."
+        },
+        "delay": {
+          "title": "Le bon délai",
+          "text": "Vos clients en direct réservent 47 jours avant d'arriver (D-EDGE, 2026) : c'est le moment d'écrire."
+        }
+      },
+      "cta": "Recevoir le guide"
+    },
+    "inside": {
+      "titleLead": "Ce que vous trouverez",
+      "titleAccent": "dans le guide.",
+      "pages": {
+        "rapporte": "Page « Ce que rapporte une campagne »",
+        "calendrier": "Page « Votre calendrier 2027 »",
+        "clients": "Page « Faire revenir vos anciens clients »"
+      },
+      "toc": {
+        "p1": "Ce que rapporte une campagne",
+        "p2": "Remplir les mois creux",
+        "p3": "Les temps forts de l'année",
+        "p4": "Faire revenir vos anciens clients",
+        "p5": "Vendre en direct face aux OTA",
+        "p6": "Vendre le séjour avant l'arrivée",
+        "p7": "Écrire une campagne qui rapporte",
+        "p8": "Mesurer vos campagnes",
+        "p9": "Votre calendrier 2027 à imprimer"
+      }
+    },
+    "faq": {
+      "title": "Vos questions",
+      "items": {
+        "free": {
+          "q": "Le guide est-il vraiment gratuit ?",
+          "a": "Oui. Vous le recevez par e-mail tout de suite, sans engagement."
+        },
+        "tool": {
+          "q": "Il sert sans TriggerFlow ?",
+          "a": "Oui. Le calendrier, les offres et la méthode de mesure s'appliquent avec n'importe quel outil d'e-mail."
+        },
+        "time": {
+          "q": "Je n'ai pas le temps de faire des campagnes.",
+          "a": "Le calendrier en compte douze par an, une par mois. Chacune s'écrit en une heure avec les exemples du guide."
+        },
+        "small": {
+          "q": "Est-ce pour un petit hôtel sans équipe marketing ?",
+          "a": "C'est pour lui qu'il est écrit : une campagne par mois, un objet, une offre, une liste de clients. Pas besoin d'agence."
+        }
+      }
+    },
+    "final": {
+      "titleLead": "Votre année de campagnes",
+      "titleAccent": "commence en janvier.",
+      "lead": "Recevez le guide et le calendrier 2027. Vos campagnes de Saint-Valentin partent dans quatre semaines.",
+      "small": "Gratuit · Sans engagement."
+    },
+    "footer": {
+      "legal": "Mentions légales",
+      "privacy": "Politique de confidentialité",
+      "terms": "CGV",
+      "copyright": "© {year} TriggerFlow. Tous droits réservés.",
+      "talk": "Vous préférez en parler ?",
+      "talkLink": "Trente minutes avec nous"
+    },
+    "sticky": {
+      "cta": "Recevoir le guide"
     }
   },
   "lpCrmHotelier": {

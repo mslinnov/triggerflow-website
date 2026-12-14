@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Remplir l'hôtel toute l'année</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+  /* Version impression A4 du guide des campagnes. Jetons et polices de la
+     charte du site (globals.css : --brand-*, Fraunces, IBM Plex Sans,
+     Geist Mono). La version web reste la source du texte : toute
+     modification de fond se fait dans les deux fichiers. */
+  :root {
+    --vert: #006F68; --encre: #002B28; --vert-pale: #CCE2E1; --vert-lavis: #E8F2F1;
+    --peche: #FFCFA2; --peche-pale: #FFF4E8; --doux: #54706D; --texte: #3D5856;
+    --trait: #D9E6E5; --fond: #F7FAFA; --gris-barre: #C9D8D6;
+    color-scheme: light;
+  }
+  @page {
+    size: A4;
+    margin: 25mm 22mm 22mm;
+    @top-left { content: "Remplir l'hôtel toute l'année"; font: 500 8.5pt "IBM Plex Sans", sans-serif; color: #54706D; vertical-align: bottom; padding-bottom: 7mm; }
+    @top-right { content: "TriggerFlow · Livre blanc"; font: 500 8.5pt "IBM Plex Sans", sans-serif; color: #54706D; vertical-align: bottom; padding-bottom: 7mm; }
+    @bottom-right { content: counter(page); font: 600 9pt "Geist Mono", monospace; color: #006F68; vertical-align: top; padding-top: 5mm; }
+  }
+  @page couverture {
+    margin: 0;
+    @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.55;
+    color: var(--texte); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    orphans: 3; widows: 3;
+  }
+  p { margin: 0 0 3.2mm; }
+  strong, b { color: var(--encre); font-weight: 600; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Couverture pleine page ─────────────────────────────────────────── */
+  .couverture {
+    page: couverture; width: 210mm; height: 297mm; padding: 22mm 22mm 18mm;
+    background: var(--vert); color: #fff; display: flex; flex-direction: column;
+    break-after: page; position: relative; overflow: hidden;
+  }
+  .couverture::after {
+    content: ""; position: absolute; right: -60mm; top: -60mm; width: 170mm; height: 170mm;
+    border-radius: 50%; background: rgba(255,255,255,.06);
+  }
+  .couv-haut { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .couv-haut img { height: 8mm; }
+  .marque { font-size: 8.5pt; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; opacity: .85; margin: 0; }
+  .couv-titre { margin-top: 30mm; position: relative; z-index: 1; }
+  .couverture h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 50pt; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 7mm; text-wrap: balance; }
+  .promesse { font-size: 13.5pt; line-height: 1.5; max-width: 140mm; opacity: .95; margin: 0; }
+  .couv-corps { margin-top: auto; display: grid; grid-template-columns: 74mm 1fr; gap: 14mm; align-items: end; position: relative; z-index: 1; }
+  .grille { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.2mm; }
+  .grille i { display: block; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); }
+  .grille i.c { background: var(--peche); }
+  .grille-legende { font-size: 9pt; line-height: 1.4; margin: 4mm 0 0; opacity: .9; }
+  .grille-legende b { color: var(--peche); }
+  .chiffres { display: grid; gap: 7mm; }
+  .chiffre { border-left: 2px solid rgba(255,255,255,.45); padding-left: 5mm; }
+  .chiffre .n { font-family: Fraunces, Georgia, serif; font-size: 34pt; font-weight: 600; line-height: 1; }
+  .chiffre .l { font-size: 10pt; line-height: 1.35; opacity: .9; margin-top: 1.5mm; max-width: 62mm; }
+  .socle { margin: 14mm 0 0; padding-top: 5mm; border-top: 1px solid rgba(255,255,255,.3); font-size: 9pt; opacity: .85; position: relative; z-index: 1; }
+
+  /* ── Corps ──────────────────────────────────────────────────────────── */
+  .chapitre { break-before: page; }
+  .num { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--vert); font-weight: 600; margin-bottom: 2mm; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 25pt; line-height: 1.12; color: var(--encre); margin: 0 0 6mm; letter-spacing: -.01em; break-after: avoid; }
+  h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 15pt; line-height: 1.2; color: var(--encre); margin: 0 0 3mm; break-after: avoid; }
+  .chapeau { font-size: 11.5pt; line-height: 1.55; max-width: 150mm; margin-bottom: 8mm; }
+  .lecture p { max-width: 150mm; }
+
+  .ouverture .intro { font-family: Fraunces, Georgia, serif; font-size: 16pt; line-height: 1.45; color: var(--encre); margin: 6mm 0 8mm; max-width: 150mm; }
+  .ouverture p { font-size: 11.5pt; max-width: 150mm; }
+  .sommaire { margin-top: 16mm; border-top: 1px solid var(--trait); }
+  .sommaire div { display: grid; grid-template-columns: 30mm 1fr; padding: 3.5mm 0; border-bottom: 1px solid var(--trait); }
+  .sommaire span:first-child { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--vert); font-weight: 600; padding-top: .8mm; }
+  .sommaire span:last-child { font-family: Fraunces, Georgia, serif; font-size: 13pt; color: var(--encre); }
+
+  .etape { display: grid; grid-template-columns: 1fr 22mm; gap: 1mm 6mm; padding: 4mm 0; border-bottom: 1px solid var(--trait); break-inside: avoid; }
+  .el { font-size: 11pt; color: var(--encre); align-self: end; }
+  .en { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-size: 24pt; font-weight: 600; color: var(--vert); text-align: right; line-height: 1; }
+  .ej { grid-column: 1 / -1; height: 3mm; background: var(--vert-lavis); border-radius: 2mm; overflow: hidden; }
+  .ej i { display: block; height: 100%; background: var(--vert); border-radius: 2mm; }
+  .es { grid-column: 1 / -1; font-size: 9.5pt; color: var(--doux); }
+  .citation { font-family: Fraunces, Georgia, serif; font-size: 17pt; line-height: 1.32; color: var(--encre); border-left: 3px solid var(--peche); padding: 1mm 0 1mm 6mm; margin: 10mm 0; max-width: 150mm; break-inside: avoid; }
+
+  .regle { display: grid; grid-template-columns: 15mm 1fr; gap: 0 4mm; padding: 5.5mm 6mm 5mm 4mm; margin: 0 0 5.5mm; border: 1px solid var(--trait); border-radius: 4mm; background: #fff; break-inside: avoid; }
+  .rn { font-family: Fraunces, Georgia, serif; font-size: 34pt; font-weight: 600; color: var(--vert); line-height: .95; text-align: center; }
+  .regle h3 { font-size: 17pt; margin-bottom: 2.5mm; }
+  .regle p { margin-bottom: 2.5mm; }
+  .barres { margin: 3mm 0 3.2mm; display: grid; gap: 2mm; }
+  .barre { display: grid; grid-template-columns: 44mm 1fr 24mm; align-items: center; gap: 4mm; }
+  .bl { font-size: 9.5pt; color: var(--texte); line-height: 1.25; }
+  .bt { height: 5mm; background: var(--fond); border-radius: 1.2mm; overflow: hidden; }
+  .bt i { display: block; height: 100%; border-radius: 1.2mm; }
+  .barre.bon .bt i { background: var(--vert); }
+  .barre.mal .bt i { background: var(--gris-barre); }
+  .bv { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-weight: 600; font-size: 17pt; text-align: right; line-height: 1; }
+  .barre.bon .bv { color: var(--vert); }
+  .barre.mal .bv { color: var(--doux); }
+  .action { display: flex; gap: 3mm; align-items: flex-start; background: var(--vert-lavis); border-radius: 2mm; padding: 2.2mm 3.5mm; margin: 0 0 2mm; font-size: 10pt; color: var(--encre); }
+  .case { flex: none; width: 3.6mm; height: 3.6mm; border: 1.3px solid var(--vert); border-radius: .8mm; margin-top: .7mm; background: #fff; }
+  .controle { font-size: 9pt; color: var(--doux); margin: 0; }
+
+  .encadre { background: var(--peche-pale); border: 1px solid #F3DEC6; border-radius: 4mm; padding: 6mm 7mm 5mm; margin: 2mm 0 0; break-inside: avoid; }
+  .encadre h3 { font-size: 14pt; }
+  .encadre .petit { font-size: 9pt; color: var(--doux); margin: 0; }
+  .encadre.cadre { background: var(--fond); border-color: var(--trait); }
+
+  .erreur { border: 1px solid #F0D3C8; border-left: 4px solid #B4231C; background: #FDF3EF; border-radius: 3mm; padding: 6mm 7mm; margin-bottom: 9mm; break-inside: avoid; }
+  .erreur h3 { font-size: 17pt; }
+  .erreur .barres { margin-top: 5mm; }
+  .erreur .barre.mal .bt i { background: #D9867A; }
+  .erreur .barre.mal .bv { color: #B4231C; }
+  .relance { border: 1px solid var(--vert); border-radius: 3mm; padding: 5mm 6mm; background: #fff; break-inside: avoid; }
+  .relance b, .relance a { color: var(--vert); font-weight: 600; }
+
+  .modele { border: 1px solid var(--trait); border-radius: 4mm; overflow: hidden; margin-bottom: 8mm; break-inside: avoid; }
+  .modele .entete { background: var(--fond); padding: 4mm 6mm; border-bottom: 1px solid var(--trait); }
+  .modele .entete b { display: block; font-size: 12.5pt; margin: .5mm 0; }
+  .modele .corps { padding: 5mm 6mm; }
+  .petit { font-size: 9pt; color: var(--doux); }
+  .champ { border: 1px solid var(--gris-barre); border-radius: 2mm; padding: 2.4mm 3.5mm; color: var(--doux); margin-bottom: 2.5mm; }
+  .bouton { display: inline-block; background: var(--vert); color: #fff; font-weight: 600; padding: 2.6mm 7mm; border-radius: 6mm; }
+
+  .check { border: 1px solid var(--trait); border-radius: 4mm; padding: 6mm 7mm; break-inside: avoid; }
+  .check h3 { font-size: 14pt; }
+  .check ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 8mm; }
+  .check li { display: flex; gap: 3mm; align-items: flex-start; font-size: 10pt; line-height: 1.4; color: var(--encre); }
+  .check li::before { content: ""; flex: none; width: 4.2mm; height: 4.2mm; border: 1.4px solid var(--vert); border-radius: 1mm; margin-top: .3mm; }
+
+  .calcul { border: 1px solid var(--trait); border-radius: 4mm; padding: 4mm 7mm; margin: 4mm 0; break-inside: avoid; }
+  .calcul .ligne { display: grid; grid-template-columns: 1fr auto; gap: 6mm; padding: 2.6mm 0; border-bottom: 1px solid var(--trait); font-size: 10pt; }
+  .calcul .ligne b { font-family: Fraunces, Georgia, serif; font-variant-numeric: tabular-nums lining-nums; font-size: 12.5pt; white-space: nowrap; }
+  .calcul .total { display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; padding-top: 3.5mm; font-weight: 600; color: var(--encre); font-size: 10.5pt; }
+  .calcul .total b { font-family: Fraunces, Georgia, serif; font-size: 20pt; color: var(--vert); white-space: nowrap; }
+  .sous-titre { margin-top: 2mm; }
+  .bloc { break-inside: avoid; }
+
+  .methode > p { font-size: 10pt; max-width: 150mm; }
+  .cta { background: var(--vert); color: #fff; border-radius: 5mm; padding: 7mm 8mm 6mm; margin-top: 7mm; break-inside: avoid; font-size: 10pt; }
+  .cta .num { color: rgba(255,255,255,.75); }
+  .cta h2 { color: #fff; font-size: 19pt; margin-bottom: 3mm; }
+  .cta p, .cta li { color: rgba(255,255,255,.93); }
+  .cta strong { color: #fff; }
+  .cta ol { margin: 0 0 4mm; padding-left: 5mm; }
+  .cta li { margin-bottom: 1.2mm; }
+  .cta a { display: inline-block; background: #fff; color: var(--vert); font-weight: 600; padding: 2.6mm 7mm; border-radius: 6mm; margin: 1mm 0 3mm; }
+  .cta .cta-note { font-size: 9.5pt; opacity: .85; margin: 0; }
+  footer { margin-top: 6mm; padding-top: 3mm; border-top: 1px solid var(--trait); font-size: 9pt; color: var(--doux); break-before: avoid; }
+  /* Ajouts du guide des campagnes : couverture en calendrier, chiffres
+     « en bref », barres élargies, tableaux, règle de calcul, plan à remplir. */
+  .couv-in { height: 100%; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .mini-cal { display: flex; gap: 2.2mm; align-items: stretch; height: 36mm; }
+  .mini-cal span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.6mm; font-size: 7.5pt; font-weight: 600; opacity: .9; }
+  .mini-cal i { display: block; width: 100%; min-height: .8mm; background: var(--peche); border-radius: 1mm 1mm 0 0; }
+  .mini-cal .vide i { height: 30%; background: transparent; border: 1px dashed rgba(255,255,255,.55); border-bottom: 0; }
+  .couv-corps { grid-template-columns: 70mm 1fr; }
+  .bref { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 9mm; margin: 2mm 0 9mm; }
+  .bref > div { border-top: 2px solid var(--vert); padding-top: 4mm; break-inside: avoid; }
+  .bref .n { font-family: Fraunces, Georgia, serif; font-size: 30pt; font-weight: 600; color: var(--vert); line-height: 1; margin-bottom: 2.5mm; }
+  .bref p { font-size: 10pt; margin: 0; }
+  .lecture h3 { margin-top: 7mm; }
+  .barre { grid-template-columns: 60mm 1fr 22mm; }
+  .duel-titre { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); font-weight: 600; margin: 5mm 0 1mm; break-after: avoid; }
+  .duel-bloc { break-inside: avoid; }
+  .tableau { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 1mm 0 2.5mm; break-inside: avoid; }
+  .tableau th { text-align: left; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2.2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .tableau td { padding: 2.1mm 2.2mm; border-bottom: 1px solid var(--trait); vertical-align: top; color: var(--encre); line-height: 1.35; }
+  .tableau td:nth-child(n+2) { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .tableau tr.fort td { background: var(--vert-lavis); font-weight: 600; }
+  .tableau tr.masque td { color: var(--doux); font-style: italic; }
+  .calendrier td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+  .calendrier .col-barre { width: 40mm; }
+  .calendrier .bt { display: block; height: 3.6mm; margin-top: .6mm; background: var(--fond); border-radius: 1mm; overflow: hidden; }
+  .calendrier .bt i { display: block; height: 100%; background: #8DBDB9; border-radius: 1mm; }
+  .calendrier .fort .bt i { background: var(--vert); }
+  .regle-calcul { border: 1.5px solid var(--vert); border-radius: 4mm; padding: 5mm 7mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .regle-calcul ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  .regle-calcul li { font-size: 10pt; margin-bottom: 1.4mm; color: var(--encre); }
+  .methode h3 { font-size: 13.5pt; margin-top: 5mm; }
+  .limites { margin: 0 0 3mm; padding-left: 5mm; }
+  .limites li { font-size: 9.5pt; line-height: 1.5; margin-bottom: 1.8mm; }
+  .plan .chapeau { margin-bottom: 5mm; }
+  .grille-plan { width: 100%; border-collapse: collapse; margin: 0 0 6mm; font-size: 9.5pt; }
+  .grille-plan th { text-align: left; width: 20%; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .grille-plan td { height: 13mm; border: 1px solid var(--gris-barre); padding: 2mm; vertical-align: top; color: var(--encre); font-weight: 600; line-height: 1.3; }
+  .plan .check { padding: 5mm 7mm; }
+  .plan .check ul { gap: 2.6mm 8mm; }
+  .plan .cta { margin-top: 6mm; padding: 6mm 8mm 5mm; }
+  .plan .cta a { margin-bottom: 0; }
+  /* Resserrage : une partie par page, douze pages en tout. */
+  body { font-size: 10pt; line-height: 1.45; }
+  p { margin-bottom: 2.3mm; }
+  h2 { font-size: 23pt; margin-bottom: 4.5mm; }
+  .chapeau { font-size: 11pt; margin-bottom: 5mm; }
+  .lecture h3 { margin-top: 4mm; font-size: 14pt; }
+  .ouverture .intro { font-size: 14.5pt; margin: 2mm 0 6mm; }
+  .ouverture p { font-size: 10.5pt; }
+  .sommaire { margin-top: 8mm; }
+  .sommaire div { padding: 2.4mm 0; }
+  .sommaire span:last-child { font-size: 12pt; }
+  .citation { font-size: 15pt; margin: 4.5mm 0; }
+  .calcul { padding: 2mm 7mm; margin: 3mm 0; }
+  .calcul .ligne { padding: 2mm 0; }
+  .encadre { padding: 5mm 6mm 3.5mm; }
+  .duel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 0 0 5mm; }
+  .duel-bloc { border: 1px solid var(--trait); border-radius: 3mm; padding: 3.5mm 4mm 1mm; }
+  .duel .duel-titre { margin-top: 0; min-height: 10mm; }
+  .duel .barre { grid-template-columns: 1fr auto; grid-template-areas: "l v" "t t"; gap: .8mm 3mm; }
+  .duel .bl { grid-area: l; font-size: 8.5pt; align-self: end; }
+  .duel .bt { grid-area: t; height: 3.5mm; }
+  .duel .bv { grid-area: v; font-size: 16pt; }
+  .tableau td { padding-top: 1.7mm; padding-bottom: 1.7mm; }
+  .calendrier td { padding-top: 1.2mm; padding-bottom: 1.2mm; }
+  .grille-plan td { height: 11mm; }
+  .plan .check { padding: 4mm 6mm; }
+  .plan .check h3 { margin-bottom: 2.5mm; }
+  .plan .cta { margin-top: 5mm; padding: 5mm 7mm 4.5mm; }
+  .plan .cta h2 { font-size: 16pt; }
+  .plan footer { margin-top: 4mm; }
+  .grille-plan td { height: 9.5mm; }
+  .plan .chapeau { margin-bottom: 3.5mm; }
+  .plan .check ul { gap: 2mm 8mm; }
+  .plan .check li { font-size: 9.5pt; }
+  .tableau td:first-child { width: 52mm; }
+  /* Réécriture vendeuse : chaque partie finit par « À faire ». */
+  .afaire { border-left: 3px solid var(--vert); background: var(--vert-lavis); padding: 2.6mm 4mm; margin: 4mm 0 0; font-size: 10pt; break-inside: avoid; }
+  .afaire b { display: block; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: .8mm; }
+  .methode .encadre .limites li { font-size: 9pt; }
+  .tf { border-left: 3px solid #B2541C; background: #FFF4E9; padding: 2.2mm 4mm; margin: 2mm 0 0; font-size: 9.5pt; break-inside: avoid; }
+  .tf b { display: block; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #B2541C; margin-bottom: .8mm; }
+  .chapitre ul { margin: 1mm 0 2.5mm 5mm; }
+  .chapitre ul li { margin: .8mm 0; }
+  .calendrier-an td { height: 6mm; font-size: 8.8pt; padding-top: 1mm; padding-bottom: 1mm; }
+  .calendrier-an { table-layout: fixed; }
+  .calendrier-an th { width: auto; }
+  .calendrier-an th:nth-child(1) { width: 20mm; }
+  .calendrier-an th:nth-child(3) { width: 24mm; }
+  .calendrier-an th:nth-child(4) { width: 36mm; }
+  .calendrier-an th:nth-child(5) { width: 24mm; }
+  .calendrier-an th:nth-child(6) { width: 9mm; }
+  .temps-forts { font-size: 8.8pt; table-layout: fixed; }
+  .temps-forts td, .temps-forts td:nth-child(n+2) { white-space: normal; padding-top: 1.4mm; padding-bottom: 1.4mm; }
+  .temps-forts td:first-child, .temps-forts th:first-child { width: 36mm; }
+  .temps-forts th:nth-child(2) { width: 28mm; }
+  .temps-forts th:nth-child(3) { width: 42mm; }
+</style>
+</head>
+<body>
+
+<header class="couverture">
+  <div class="couv-in">
+    <div class="couv-haut">
+      <img src="data:image/webp;base64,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" alt="TriggerFlow">
+      <p class="marque">Guide 2027</p>
+    </div>
+    <div class="couv-titre">
+      <h1>Remplir l'hôtel toute l'année</h1>
+      <p class="promesse">Le guide des campagnes marketing de l'hôtel indépendant : quoi envoyer, quand, à qui, et ce que ça rapporte. Avec le calendrier 2027 de vos campagnes, déjà daté.</p>
+    </div>
+    <div class="couv-corps">
+      <div>
+        <div class="mini-cal" aria-hidden="true">
+          <span><i style="height:100%"></i>J</span><span><i style="height:30%"></i>F</span><span><i style="height:60%"></i>M</span><span><i style="height:30%"></i>A</span><span><i style="height:60%"></i>M</span><span><i style="height:45%"></i>J</span><span><i style="height:45%"></i>J</span><span><i style="height:45%"></i>A</span><span><i style="height:45%"></i>S</span><span><i style="height:45%"></i>O</span><span><i style="height:60%"></i>N</span><span><i style="height:45%"></i>D</span>
+        </div>
+        <p class="grille-legende">Douze mois, quatorze campagnes. <b>La première part en janvier.</b></p>
+      </div>
+      <div class="chiffres">
+        <div class="chiffre"><div class="n">565 €</div><div class="l">de réservations pour 1 000 e-mails, chez l'hôtel médian de notre étude</div></div>
+        <div class="chiffre"><div class="n">806 €</div><div class="l">pour 1 000 envois en janvier, le mois qui rapporte le plus</div></div>
+        <div class="chiffre"><div class="n">47 jours</div><div class="l">entre la réservation directe et l'arrivée : le moment d'écrire</div></div>
+      </div>
+    </div>
+    <p class="socle">Décembre 2026 · Chiffres tirés des campagnes réelles d'hôtels clients de TriggerFlow et d'études publiques citées</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="ouverture">
+  <p class="intro">Une chambre vide un mardi de mars ne se rattrape jamais. Une partie de ces nuits se remplit avec des clients que vous connaissez déjà : ils ont dormi chez vous, ils ont aimé, et leur adresse e-mail est dans votre PMS. Il suffit de leur écrire au bon moment, avec une bonne raison de revenir.</p>
+  <p>Ce guide vous donne cette année de campagnes, prête à suivre : quoi envoyer pour remplir les mois creux, quelles fêtes viser et quand écrire, comment faire revenir vos anciens clients et les faire réserver en direct plutôt que sur Booking, ce qu'il faut proposer avant l'arrivée. Chaque partie s'appuie sur des chiffres réels, ceux des campagnes envoyées par les hôtels qui utilisent TriggerFlow, suivies jusqu'à la réservation.</p>
+  <p>Vous repartez avec un calendrier 2027 déjà daté, à imprimer et à remplir : une campagne par mois, la date d'envoi, la cible et l'objet de l'e-mail.</p>
+  <nav class="sommaire">
+    <div><span>En bref</span><span>Quatre repères pour votre année</span></div>
+    <div><span>Partie 1</span><span>Ce que rapporte une campagne</span></div>
+    <div><span>Partie 2</span><span>Remplir les mois creux</span></div>
+    <div><span>Partie 3</span><span>Les temps forts de l'année</span></div>
+    <div><span>Partie 4</span><span>Faire revenir vos anciens clients</span></div>
+    <div><span>Partie 5</span><span>Vendre en direct face aux OTA</span></div>
+    <div><span>Partie 6</span><span>Vendre le séjour avant l'arrivée</span></div>
+    <div><span>Partie 7</span><span>Écrire une campagne qui rapporte</span></div>
+    <div><span>Partie 8</span><span>Mesurer vos campagnes</span></div>
+    <div><span>Partie 9</span><span>Votre calendrier 2027</span></div>
+  </nav>
+</section>
+
+<section class="chapitre">
+  <h2><span class="num">En bref</span>Quatre repères pour votre année</h2>
+  <div class="bref">
+    <div><div class="n">565 €</div><p><strong>de réservations pour 1 000 e-mails envoyés</strong>, chez l'hôtel médian. Le quart des hôtels qui font le mieux dépasse 1 591 €.</p></div>
+    <div><div class="n">806 €</div><p><strong>pour 1 000 envois en janvier</strong>, le meilleur mois de l'année. C'est le mois de Saint-Valentin et des réservations de l'été.</p></div>
+    <div><div class="n">× 1,8</div><p><strong>de clients qui réservent après une fête du calendrier</strong> : 16 pour 10 000 contactés, contre 9 après une autre campagne.</p></div>
+    <div><div class="n">47 jours</div><p><strong>entre une réservation directe et l'arrivée</strong> en France. Écrivez six semaines avant la date que vous voulez remplir.</p></div>
+  </div>
+  <div class="encadre">
+    <h3>Deux mots pour lire ce guide</h3>
+    <p><strong>Hôtel médian.</strong> On range les hôtels du moins bon au meilleur et on prend celui du milieu : la moitié fait mieux, l'autre moitié moins bien. C'est le chiffre auquel vous comparer.</p>
+    <p><strong>Réservations d'une campagne.</strong> Les réservations des clients qui ont ouvert, cliqué ou lu la campagne, prises dans les 28 jours qui suivent l'envoi. La règle complète est en partie 8.</p>
+  </div>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 1</span>Ce que rapporte une campagne</h2>
+  <p class="chapeau">Une campagne bien faite rapporte. Pour 1 000 e-mails envoyés, l'hôtel médian voit 565 € de réservations dans les 28 jours, et les meilleurs dépassent 1 591 €.</p>
+  <p><strong>Jusqu'à 30 000 € pour une seule campagne.</strong> C'est ce qu'a rapporté, en réservations dans les 28 jours, une campagne de bons cadeaux de Noël envoyée mi-décembre 2025.</p>
+  <h3>Où vous situer</h3>
+  <p class="duel-titre">Réservations pour 1 000 envois, par hôtel</p>
+  <div class="barres">
+    <div class="barre mal"><span class="bl">un quart des hôtels reste sous</span><span class="bt"><i style="width:5.2%"></i></span><span class="bv">94 €</span></div>
+    <div class="barre bon"><span class="bl">l'hôtel médian</span><span class="bt"><i style="width:31.4%"></i></span><span class="bv">565 €</span></div>
+    <div class="barre bon"><span class="bl">un quart des hôtels dépasse</span><span class="bt"><i style="width:88.4%"></i></span><span class="bv">1 591 €</span></div>
+  </div>
+  <p>L'écart ne doit rien au hasard. Les hôtels du haut du tableau ont trois points communs : écrivent pour une date (une fête, un événement, des vacances), ils envoient au bon mois, et ils mettent en avant autre chose que la chambre, un spa, une table, une soirée.</p>
+  <h3>Les fêtes font réserver deux fois plus</h3>
+  <p class="duel-titre">Réservations pour 10 000 clients contactés</p>
+  <div class="barres">
+    <div class="barre bon"><span class="bl">après une fête du calendrier</span><span class="bt"><i style="width:80%"></i></span><span class="bv">16</span></div>
+    <div class="barre mal"><span class="bl">après une autre campagne</span><span class="bt"><i style="width:45%"></i></span><span class="bv">9</span></div>
+  </div>
+  <p>Saint-Valentin est la fête la plus régulière : 913 € pour 1 000 envois chez l'hôtel médian, et même les hôtels du bas du tableau y dépassent 247 €.</p>
+  <h3>Pourquoi l'e-mail</h3>
+  <p>L'e-mail fait 99 % des envois de campagne des hôtels de notre étude. Il coûte presque rien et porte un lien direct vers votre moteur de réservation. Dans le voyage et le tourisme, un e-mail est ouvert par environ un destinataire sur cinq et cliqué par un sur cinquante (Brevo, 2026).</p>
+  <p>Chez l'hôtel médian, les campagnes pèsent 0,5 % du chiffre d'affaires de réservation ; le quart des hôtels qui en tirent le plus dépasse 1,5 %. Pour un hôtel à 1,5 million d'euros de CA de réservation, cela fait de 7 500 € à 22 500 € par an.</p>
+  <p class="afaire"><b>À faire</b> Fixez votre objectif de l'année en part de CA : 0,5 % pour rejoindre l'hôtel médian, 1,5 % pour le quart du haut. La partie 9 vous donne les campagnes.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Chaque campagne affiche ses réservations dans les 28 jours, et vous voyez où vous vous situez par rapport à ces repères.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 2</span>Remplir les mois creux</h2>
+  <p class="chapeau">Les mois creux sont ceux où une campagne a le plus à gagner : chaque chambre remplie est une chambre qui serait restée vide. Le plus rentable est d'y créer un rendez-vous sur place.</p>
+  <h3>Où sont vos creux</h3>
+  <p>En France, l'hôtellerie a accueilli 220 millions de nuitées en 2025, très inégalement : 42 millions au premier trimestre, 69 au troisième. Le taux d'occupation des hôtels indépendants est de 60,2 %, contre 64,4 % pour les hôtels de chaîne (Insee, 2026). Ces quatre points d'écart, c'est ce que vos campagnes peuvent aller chercher.</p>
+  <p>Chez vous, les creux sont connus : sortez de votre PMS le taux d'occupation des douze derniers mois, et entourez les trois mois les plus faibles. Ce sont vos trois premières campagnes hors fêtes.</p>
+  <h3>Quoi envoyer : un rendez-vous</h3>
+  <p class="duel-titre">Réservations pour 1 000 envois, hôtel médian, par type de campagne</p>
+  <div class="barres">
+    <div class="barre bon"><span class="bl">bien-être, activités, événements sur place</span><span class="bt"><i style="width:64.4%"></i></span><span class="bv">1 393 €</span></div>
+    <div class="barre bon"><span class="bl">offre ou promotion saisonnière</span><span class="bt"><i style="width:25.9%"></i></span><span class="bv">560 €</span></div>
+    <div class="barre mal"><span class="bl">newsletter, actualité</span><span class="bt"><i style="width:18%"></i></span><span class="bv">389 €</span></div>
+  </div>
+  <p><strong>Un rendez-vous sur place rapporte plus du double du repère.</strong> Un dîner à thème, un atelier, une journée au spa, un concert dans le jardin : le client a une date et une raison de venir.</p>
+  <p><strong>L'offre saisonnière est votre campagne de base.</strong> Un court séjour, une date de fin, un avantage réservé à ceux qui réservent en direct. Elle tient le repère, à 560 €.</p>
+  <p><strong>La newsletter amène le plus gros panier</strong>, 1 185 € en moyenne, à condition de contenir une raison de réserver : une date, une nouveauté, une offre.</p>
+  <h3>Quand envoyer : six semaines avant</h3>
+  <p>En France, un client qui réserve en direct le fait 47 jours avant son arrivée en moyenne, contre 35 jours sur Booking (D-EDGE, 2026). Pour remplir un week-end de mars, écrivez donc mi-janvier.</p>
+  <p class="afaire"><b>À faire</b> Choisissez un rendez-vous de votre hôtel pour chacun de vos trois mois les plus faibles, et notez-le dans le calendrier de la partie 9, six semaines avant la date.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Programmez la campagne à l'avance : elle part seule à la date choisie.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 3</span>Les temps forts de l'année</h2>
+  <p class="chapeau">Chaque fête, chaque pont, chaque période de vacances est une occasion d'écrire que le client attend. Le secret tient en une ligne : envoyer quatre à sept semaines avant.</p>
+  <p>Janvier est le mois qui rapporte le plus : 806 € pour 1 000 envois chez l'hôtel médian. Ce n'est pas un hasard. Janvier porte deux campagnes, Saint-Valentin et les réservations de l'été, et vos clients y préparent leur année. Mai suit, avec 421 €, pour les ponts et la fête des mères.</p>
+  <div class="tab-scroll">
+    <table class="tableau temps-forts">
+      <thead><tr><th>Temps fort</th><th>Envoi</th><th>À qui</th><th>L'idée</th></tr></thead>
+      <tbody>
+        <tr class="fort"><td>Réservez tôt votre été</td><td>semaine du 11 janvier</td><td>Les clients venus les étés précédents</td><td>Les plus belles chambres en avant-première, un avantage en direct</td></tr>
+        <tr class="fort"><td>Saint-Valentin</td><td>15 janvier</td><td>Vos couples</td><td>Une nuit pour deux, dîner ou soin compris</td></tr>
+        <tr><td>Vacances de printemps</td><td>1er mars</td><td>Les familles</td><td>Une chambre familiale gardée pour eux</td></tr>
+        <tr><td>Pont de l'Ascension</td><td>15 mars</td><td>Vos clients loisirs</td><td>Quatre jours, du jeudi au dimanche</td></tr>
+        <tr><td>Fête des mères</td><td>1er mai</td><td>Tous vos clients</td><td>Un bon cadeau : nuit, soin, table</td></tr>
+        <tr><td>Dernières chambres de juillet</td><td>1er juin</td><td>Les clients sans réservation pour l'été</td><td>Les dates encore libres, sans remise</td></tr>
+        <tr><td>Arrière-saison</td><td>15 juillet</td><td>Les couples et les seniors</td><td>Septembre, le plus beau mois pour venir</td></tr>
+        <tr><td>Vacances de la Toussaint</td><td>semaine du 23 août</td><td>Les familles</td><td>Avant la rentrée, quand on fixe les dates</td></tr>
+        <tr><td>Fin d'année des entreprises</td><td>6 septembre</td><td>Clients affaires et entreprises</td><td>Une soirée ou un séminaire clés en main</td></tr>
+        <tr><td>Réveillons</td><td>15 octobre</td><td>Les clients de votre région</td><td>Votre table de Noël et de la Saint-Sylvestre</td></tr>
+        <tr><td>Black Friday</td><td>25 novembre au soir</td><td>Tous vos clients</td><td>Quatre jours de remise sur les bons cadeaux</td></tr>
+        <tr><td>Cadeau de dernière minute</td><td>du 15 au 23 décembre</td><td>Tous vos clients</td><td>Un bon cadeau reçu par e-mail en une minute</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="petit">Dates 2027. Vacances scolaires 2027 : hiver du 6 février au 8 mars selon les zones, printemps du 3 avril au 3 mai.</p>
+  <h3>Les bons cadeaux, la campagne de décembre</h3>
+  <p>Fête des mères, Black Friday, dernière minute avant Noël : trois campagnes de l'année ne vendent pas une nuit tout de suite mais un bon cadeau, payé aujourd'hui et consommé dans les mois creux. Le bon cadeau de dernière minute se vend jusqu'au 23 décembre : celui qui cherche encore un cadeau le 20 décembre reçoit le vôtre par e-mail dans la minute.</p>
+  <h3>Les vacances, par zone</h3>
+  <p>Les vacances d'hiver et de printemps s'étalent sur un mois, zone par zone. Si vos clients viennent surtout d'une région, écrivez un mois avant le début de leur zone. Sinon, écrivez un mois avant la première zone, comme dans le tableau.</p>
+  <p class="afaire"><b>À faire</b> Inscrivez Saint-Valentin et l'été dans votre calendrier de janvier, puis choisissez quatre autres temps forts qui ressemblent à votre hôtel. Une campagne par mois suffit.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Les douze temps forts ont un modèle d'e-mail prêt, avec l'objet, le texte et la cible déjà choisis. Vous les retrouvez aussi sur trigger-flow.com/fr/calendrier-marketing.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 4</span>Faire revenir vos anciens clients</h2>
+  <p class="chapeau">Votre meilleur prochain client a déjà dormi chez vous. Il connaît la chambre, le petit-déjeuner, le quartier : il n'a besoin que d'une raison et d'une date.</p>
+  <h3>Trois campagnes de fidélité qui marchent</h3>
+  <p><strong>Les mêmes dates l'an prochain.</strong> Une fois par mois, écrivez aux clients venus le même mois l'an dernier, trois semaines avant le début du mois : « L'an dernier, vous étiez chez nous à cette période. Votre chambre vous attend. » Douze envois dans l'année, toujours le même message à adapter : c'est la campagne la plus simple à personnaliser, et la plus naturelle à lire.</p>
+  <p><strong>Le client de l'été, en janvier.</strong> Ceux qui sont venus l'été dernier sont les premiers à prévenir de l'ouverture de vos réservations d'été. C'est la campagne « Réservez tôt votre été » de la partie 3.</p>
+  <p><strong>Le client qui n'est pas revenu.</strong> Un client venu il y a deux ans et jamais revenu mérite un message à part : une nouveauté (une chambre refaite, un nouveau chef, un spa), et une raison de revenir maintenant. Donnez-lui toujours une date : une campagne de réactivation sans rendez-vous rapporte peu.</p>
+  <h3>Ce que la loi vous permet</h3>
+  <p>Vous pouvez écrire par e-mail ou par SMS à vos anciens clients sans leur redemander leur accord, si quatre conditions sont réunies (CNIL, 2026) :</p>
+  <ul>
+    <li>la personne a réellement été votre client : elle a séjourné ou acheté chez vous ;</li>
+    <li>vous lui proposez des produits ou services analogues à ce qu'elle a acheté : un séjour, un repas, un soin ;</li>
+    <li>c'est votre hôtel qui écrit, pas un partenaire ;</li>
+    <li>chaque message lui permet de se désinscrire simplement, et elle en a été informée lors de sa réservation.</li>
+  </ul>
+  <p>Les clients venus par une OTA entrent dans ce cadre dès lors que vous avez leur vraie adresse, donnée par eux à l'arrivée ou au départ : c'est l'objet de la partie suivante.</p>
+  <p class="afaire"><b>À faire</b> Vérifiez que votre confirmation de réservation informe le client qu'il pourra recevoir vos offres, avec un lien de désinscription. Puis notez dans votre agenda la campagne « mêmes dates l'an prochain », trois semaines avant chaque mois.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Retrouvez les clients venus le même mois l'an dernier en filtrant vos réservations par mois de séjour, puis programmez la campagne à la date choisie.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 5</span>Vendre en direct face aux OTA</h2>
+  <p class="chapeau">Chaque client venu par Booking peut réserver chez vous en direct la fois suivante. Vos campagnes sont le moyen le plus simple de le faire revenir sans commission.</p>
+  <p>En Europe, 51,3 % des nuitées d'hôtel se réservent en direct et 29,9 % passent par une agence en ligne ; Booking et Expedia en font à eux deux plus de 85 % (HOTREC, 2026). La commission de base de ces plateformes se situe entre 10 et 20 % du prix de la chambre (Commission européenne, 2023). Sur une nuit à 150 €, c'est de 15 € à 30 € qui partent à chaque séjour.</p>
+  <h3>Récupérer l'adresse du client</h3>
+  <p>Le client venu par une OTA arrive souvent avec une adresse e-mail masquée, qui ne vous servira plus après son départ. Demandez sa vraie adresse : à l'enregistrement, pour lui envoyer sa facture, ou dans le message avant l'arrivée, pour lui proposer un service. Une fois dans votre fichier, il reçoit vos campagnes comme les autres.</p>
+  <h3>Lui donner une raison de réserver en direct</h3>
+  <ul>
+    <li>Un avantage réservé à la réservation directe : petit-déjeuner, surclassement selon disponibilité, annulation plus souple.</li>
+    <li>Une offre envoyée à vos abonnés avant tout le monde : les dates d'été, les chambres de Saint-Valentin.</li>
+    <li>Un bouton qui mène à votre moteur de réservation, sur la bonne date, dans chaque campagne. Jamais à la page d'accueil du site.</li>
+  </ul>
+  <p class="afaire"><b>À faire</b> Comptez combien de vos clients de l'an dernier sont venus par une OTA, et combien ont une vraie adresse dans votre fichier. L'écart est votre réserve de clients à faire revenir en direct.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Le formulaire du message avant l'arrivée peut laisser vide l'adresse fournie par l'OTA : le client y saisit lui-même sa vraie adresse. Notre guide « Le client OTA » détaille la méthode.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 6</span>Vendre le séjour avant l'arrivée</h2>
+  <p class="chapeau">Le message envoyé avant l'arrivée trouve votre client au moment où il organise son séjour. C'est le meilleur moment pour lui vendre ce qui manque : 780 € de commandes pour 1 000 messages.</p>
+  <p class="duel-titre">Commandes passées dans le message, pour 1 000 messages</p>
+  <div class="barres">
+    <div class="barre bon"><span class="bl">message avant l'arrivée</span><span class="bt"><i style="width:86.7%"></i></span><span class="bv">780 €</span></div>
+    <div class="barre mal"><span class="bl">confirmation de réservation</span><span class="bt"><i style="width:39.3%"></i></span><span class="bv">354 €</span></div>
+  </div>
+  <p>Le message avant l'arrivée vend plus de deux fois mieux que la confirmation de réservation. Ce n'est pas une campagne : il part tout seul, quelques jours avant chaque arrivée, et il rapporte toute l'année.</p>
+  <p>Ce que vous pouvez y proposer : un petit-déjeuner, un parking, un surclassement, un soin, une table au restaurant, une arrivée anticipée ou un départ tardif. Commencez par une ou deux prestations, avec un prix et un bouton de commande.</p>
+  <p class="afaire"><b>À faire</b> Ouvrez votre message avant l'arrivée. S'il ne propose rien à commander, ajoutez-y deux prestations avec un bouton.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Le client commande depuis une page liée au message ; quand votre PMS est connecté, la prestation y remonte. Notre guide « Ventes additionnelles » donne les prestations qui se vendent le mieux.</p>
+</section>
+
+<section class="chapitre lecture">
+  <h2><span class="num">Partie 7</span>Écrire une campagne qui rapporte</h2>
+  <p class="chapeau">Une campagne qui rapporte tient en quatre choix : une raison, une cible, un objet, un bouton. Une heure suffit pour l'écrire.</p>
+  <h3>Une raison</h3>
+  <p>Une date (une fête, un pont, un événement chez vous), une nouveauté ou une offre avec une date de fin. Sans raison, le client lit et passe à autre chose. Avec une date, il se demande s'il est libre.</p>
+  <h3>Une cible</h3>
+  <p>Saint-Valentin aux couples, les vacances aux familles, l'arrière-saison aux couples et aux seniors, la fin d'année aux clients affaires. Les petits envois bien ciblés convertissent mieux que les gros envois à tout le fichier. Gardez l'envoi à tous pour les bons cadeaux, qui parlent à chacun.</p>
+  <h3>Un objet</h3>
+  <p>L'objet décide de l'ouverture. Court, concret, sans majuscules ni points d'exclamation à répétition. Quelques exemples tirés de nos modèles :</p>
+  <ul>
+    <li>« Une nuit rien que pour vous deux » (Saint-Valentin)</li>
+    <li>« Il nous reste quelques chambres cet été » (dernières chambres)</li>
+    <li>« Septembre : le plus beau mois pour venir » (arrière-saison)</li>
+    <li>« Vacances de la Toussaint : vos dates sont fixées ? » (familles)</li>
+  </ul>
+  <h3>Un bouton</h3>
+  <p>Un seul bouton, qui dit ce qui se passe (« Je réserve notre escapade ») et mène à votre moteur de réservation, pas à l'accueil du site. Ajoutez la date de fin de l'offre juste au-dessus.</p>
+  <h3>Et le SMS ?</h3>
+  <p>Le SMS se lit vite, mais il coûte plus cher qu'un e-mail et il est court. Gardez-le pour les messages qui ont une échéance : les dernières chambres d'un week-end, le dernier jour du Black Friday. Chaque SMS doit permettre de se désinscrire, par exemple en répondant STOP.</p>
+  <p class="afaire"><b>À faire</b> Reprenez votre dernière campagne et vérifiez les quatre choix : quelle raison, quelle cible, quel objet, où mène le bouton. Corrigez celui qui manque avant le prochain envoi.</p>
+  <p class="tf"><b>Dans TriggerFlow</b> Vos cibles se composent à partir de vos réservations (nombre d'adultes et d'enfants, mois de séjour, société), sans export ni tableur.</p>
+</section>
+
+<section class="chapitre lecture methode">
+  <h2><span class="num">Partie 8</span>Mesurer vos campagnes</h2>
+  <p class="chapeau">Mesurez chaque campagne avec la même règle, et vous saurez lesquelles refaire l'an prochain. Elle s'applique avec n'importe quel outil d'envoi.</p>
+  <div class="regle-calcul">
+    <h3>La règle de calcul, à appliquer chez vous</h3>
+    <ol>
+      <li><strong>Partez d'une campagne</strong> et de la liste des clients qui l'ont reçue.</li>
+      <li><strong>Gardez les clients engagés</strong> : ceux qui ont ouvert, cliqué, lu ou répondu.</li>
+      <li><strong>Cherchez leurs réservations</strong> créées dans les 28 jours qui suivent l'envoi. Retirez annulations et options ; prenez le prix de la réservation.</li>
+      <li><strong>Une réservation ne compte qu'une fois</strong> : si le client a reçu plusieurs messages, elle va au dernier reçu avant la réservation.</li>
+      <li><strong>Divisez</strong> le montant total par le nombre d'envois, et multipliez par 1 000.</li>
+    </ol>
+  </div>
+  <div class="calcul">
+    <div class="ligne"><span>E-mails envoyés (exemple)</span><b>4 000</b></div>
+    <div class="ligne"><span>Réservations dans les 28 jours (exemple)</span><b>2 600 €</b></div>
+    <div class="total"><span>Pour 1 000 envois : 2 600 € ÷ 4 000 × 1 000</span><b>650 €</b></div>
+  </div>
+  <p>À 650 €, cet hôtel est au-dessus du repère de 565 €. Comparez chaque campagne à celle de l'an dernier pour la même fête, et à ce repère.</p>
+  <p class="petit">Sans outil dédié : un export de votre outil d'envoi (destinataire, date, ouverture, clic) et un export de votre PMS (client, date de création, montant, statut) suffisent. Le lien se fait par l'adresse e-mail.</p>
+  <div class="tab-scroll">
+    <table class="grille-plan">
+      <thead><tr><th>Campagne</th><th>Date d'envoi</th><th>Envois</th><th>Réservations à 28 jours</th><th>Pour 1 000 envois</th></tr></thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tf"><b>Dans TriggerFlow</b> Chaque campagne affiche, automatiquement, les réservations de ses destinataires dans les 7, 14, 21 et 28 jours qui suivent l'envoi.</p>
+</section>
+
+<section class="chapitre plan">
+  <h2><span class="num">Partie 9</span>Votre calendrier 2027</h2>
+  <p class="chapeau">Une campagne par mois, datée. Imprimez cette page, gardez les lignes qui ressemblent à votre hôtel, et cochez au fil de l'année.</p>
+  <div class="tab-scroll">
+    <table class="grille-plan calendrier-an">
+      <thead><tr><th>Mois d'envoi</th><th>Campagne</th><th>Date d'envoi</th><th>À qui</th><th>Votre offre</th><th>Fait</th></tr></thead>
+      <tbody>
+        <tr><td>Janvier</td><td>Réservez tôt votre été</td><td>semaine du 11</td><td>Clients des étés passés</td><td></td><td></td></tr>
+        <tr><td>Janvier</td><td>Saint-Valentin</td><td>le 15</td><td>Couples</td><td></td><td></td></tr>
+        <tr><td>Février</td><td>Un rendez-vous chez vous</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Mars</td><td>Vacances de printemps</td><td>le 1er</td><td>Familles</td><td></td><td></td></tr>
+        <tr><td>Mars</td><td>Pont de l'Ascension</td><td>le 15</td><td>Clients loisirs</td><td></td><td></td></tr>
+        <tr><td>Avril</td><td>Un rendez-vous chez vous</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Mai</td><td>Fête des mères : bons cadeaux</td><td>le 1er</td><td>Tous</td><td></td><td></td></tr>
+        <tr><td>Juin</td><td>Dernières chambres de juillet</td><td>le 1er</td><td>Clients sans réservation d'été</td><td></td><td></td></tr>
+        <tr><td>Juillet</td><td>Arrière-saison</td><td>le 15</td><td>Couples, seniors</td><td></td><td></td></tr>
+        <tr><td>Août</td><td>Vacances de la Toussaint</td><td>semaine du 23</td><td>Familles</td><td></td><td></td></tr>
+        <tr><td>Septembre</td><td>Fin d'année des entreprises</td><td>le 6</td><td>Clients affaires</td><td></td><td></td></tr>
+        <tr><td>Octobre</td><td>Réveillons</td><td>le 15</td><td>Clients de la région</td><td></td><td></td></tr>
+        <tr><td>Novembre</td><td>Black Friday : bons cadeaux</td><td>le 25 au soir</td><td>Tous</td><td></td><td></td></tr>
+        <tr><td>Décembre</td><td>Cadeau de dernière minute</td><td>du 15 au 23</td><td>Tous</td><td></td><td></td></tr>
+        <tr><td>Chaque mois</td><td>Mêmes dates l'an prochain</td><td>3 semaines avant le mois</td><td>Clients venus ce mois-là l'an dernier</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="check">
+    <h3>Avant chaque envoi</h3>
+    <ul>
+      <li>L'envoi part quatre à sept semaines avant la date visée</li>
+      <li>L'offre a une date de fin</li>
+      <li>La cible est choisie, pas tout le fichier par défaut</li>
+      <li>L'objet est court et concret</li>
+      <li>Le bouton mène à votre moteur de réservation</li>
+      <li>Un avantage récompense la réservation directe</li>
+      <li>La date d'envoi est notée, pour mesurer 28 jours après</li>
+      <li>Votre message avant l'arrivée propose quelque chose à commander</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapitre lecture methode">
+  <h2><span class="num">Méthode et sources</span>D'où viennent les chiffres</h2>
+  <div class="encadre">
+    <ul class="limites">
+      <li><strong>Chiffres TriggerFlow.</strong> 1,2 million d'envois de campagnes faits par des hôtels clients de TriggerFlow, de janvier 2025 à octobre 2026, suivis jusqu'aux réservations avec la règle de la partie 8. Médiane par hôtel, sur les hôtels ayant fait au moins 500 envois dans la case. Certaines cases, comme Saint-Valentin ou les rendez-vous sur place, reposent sur peu d'hôtels et se lisent comme des ordres de grandeur. Données agrégées par hôtel et par mois : aucun client ni aucun hôtel n'est identifiable.</li>
+      <li><strong>Meilleure campagne.</strong> Même règle, calculée campagne par campagne sur les 45 plus grosses campagnes de janvier 2025 à octobre 2026 : la meilleure, une campagne de bons cadeaux de Noël, est associée à environ 30 400 € de réservations, arrondis à 30 000 € dans ce guide.</li>
+      <li><strong>Ce que mesurent ces chiffres.</strong> Les réservations des clients touchés par une campagne, pas la part qu'ils auraient faite sans elle : l'étude n'a pas de groupe témoin. Les commandes avant l'arrivée sont des totaux de tous les hôtels rapportés aux messages envoyés. Les campagnes envoyées depuis le compte d'un groupe d'hôtels ne sont pas comptées.</li>
+      <li><strong>Sources publiques.</strong> Insee, fréquentation hôtelière 2025 (juillet 2026) ; D-EDGE, tendances de distribution hôtelière en France (2026) ; HOTREC, étude européenne sur la distribution hôtelière (2026) ; Commission européenne, étude sur le marché des plateformes de réservation (2023) ; Brevo, repères e-mail par secteur (2026, ouvertures hors protection de la confidentialité d'Apple Mail) ; CNIL, la prospection commerciale par courrier électronique (2026) ; service-public.fr, calendrier des vacances scolaires 2026-2027.</li>
+    </ul>
+  </div>
+  <div class="cta">
+    <h2><span class="num">Passer à l'action</span>Et chez vous, par quelle campagne commencer ?</h2>
+    <p>Nous regardons votre année avec vous : vos mois creux, vos clients à faire revenir, les réservations que vos campagnes vous apportent déjà. Et nous vous disons quelle campagne préparer en premier. Trente minutes, sans engagement.</p>
+    <a href="https://app.lemcal.com/@trigger-flow/demo-triggerflow">Réserver 30 minutes</a>
+  </div>
+  <footer>TriggerFlow · Guide publié en décembre 2026 · Chiffres de campagnes agrégés et anonymisés, aucun hôtel nommé.</footer>
+</section>
+
+</main>
+
+</body>
+</html>
