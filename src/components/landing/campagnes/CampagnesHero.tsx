@@ -22,8 +22,11 @@ export function CampagnesHero() {
             {t('titleLead')} <span className="text-[var(--up-accent-text)]">{t('titleAccent')}</span>
           </h1>
           <Lead className="mt-5">{t('lead')}</Lead>
+          <p className="mt-5 text-[17px] text-[var(--up-ink)] [&_strong]:font-semibold [&_strong]:text-[var(--cp-figure)]">
+            {t.rich('record', { strong: (chunks) => <strong>{chunks}</strong> })}
+          </p>
 
-          <p className="mt-5 text-[15px] text-[var(--up-ink-soft)] lg:hidden">
+          <p className="mt-2 text-[15px] text-[var(--up-ink-soft)] lg:hidden">
             <span className="font-[family-name:var(--font-geist-mono)] font-semibold text-[var(--cp-figure)] [font-variant-numeric:tabular-nums]">
               {median}
             </span>{' '}
