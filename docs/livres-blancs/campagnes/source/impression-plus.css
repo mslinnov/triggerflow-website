@@ -1,0 +1,92 @@
+  /* Ajouts du guide des campagnes : couverture en calendrier, chiffres
+     « en bref », barres élargies, tableaux, règle de calcul, plan à remplir. */
+  .couv-in { height: 100%; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .mini-cal { display: flex; gap: 2.2mm; align-items: stretch; height: 36mm; }
+  .mini-cal span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.6mm; font-size: 7.5pt; font-weight: 600; opacity: .9; }
+  .mini-cal i { display: block; width: 100%; min-height: .8mm; background: var(--peche); border-radius: 1mm 1mm 0 0; }
+  .mini-cal .vide i { height: 30%; background: transparent; border: 1px dashed rgba(255,255,255,.55); border-bottom: 0; }
+  .couv-corps { grid-template-columns: 70mm 1fr; }
+  .bref { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 9mm; margin: 2mm 0 9mm; }
+  .bref > div { border-top: 2px solid var(--vert); padding-top: 4mm; break-inside: avoid; }
+  .bref .n { font-family: Fraunces, Georgia, serif; font-size: 30pt; font-weight: 600; color: var(--vert); line-height: 1; margin-bottom: 2.5mm; }
+  .bref p { font-size: 10pt; margin: 0; }
+  .lecture h3 { margin-top: 7mm; }
+  .barre { grid-template-columns: 60mm 1fr 22mm; }
+  .duel-titre { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); font-weight: 600; margin: 5mm 0 1mm; break-after: avoid; }
+  .duel-bloc { break-inside: avoid; }
+  .tableau { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 1mm 0 2.5mm; break-inside: avoid; }
+  .tableau th { text-align: left; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2.2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .tableau td { padding: 2.1mm 2.2mm; border-bottom: 1px solid var(--trait); vertical-align: top; color: var(--encre); line-height: 1.35; }
+  .tableau td:nth-child(n+2) { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .tableau tr.fort td { background: var(--vert-lavis); font-weight: 600; }
+  .tableau tr.masque td { color: var(--doux); font-style: italic; }
+  .calendrier td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+  .calendrier .col-barre { width: 40mm; }
+  .calendrier .bt { display: block; height: 3.6mm; margin-top: .6mm; background: var(--fond); border-radius: 1mm; overflow: hidden; }
+  .calendrier .bt i { display: block; height: 100%; background: #8DBDB9; border-radius: 1mm; }
+  .calendrier .fort .bt i { background: var(--vert); }
+  .regle-calcul { border: 1.5px solid var(--vert); border-radius: 4mm; padding: 5mm 7mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .regle-calcul ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  .regle-calcul li { font-size: 10pt; margin-bottom: 1.4mm; color: var(--encre); }
+  .methode h3 { font-size: 13.5pt; margin-top: 5mm; }
+  .limites { margin: 0 0 3mm; padding-left: 5mm; }
+  .limites li { font-size: 9.5pt; line-height: 1.5; margin-bottom: 1.8mm; }
+  .plan .chapeau { margin-bottom: 5mm; }
+  .grille-plan { width: 100%; border-collapse: collapse; margin: 0 0 6mm; font-size: 9.5pt; }
+  .grille-plan th { text-align: left; width: 20%; font-size: 7.5pt; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 0 2mm 2mm; border-bottom: 1.5px solid var(--encre); vertical-align: bottom; }
+  .grille-plan td { height: 13mm; border: 1px solid var(--gris-barre); padding: 2mm; vertical-align: top; color: var(--encre); font-weight: 600; line-height: 1.3; }
+  .plan .check { padding: 5mm 7mm; }
+  .plan .check ul { gap: 2.6mm 8mm; }
+  .plan .cta { margin-top: 6mm; padding: 6mm 8mm 5mm; }
+  .plan .cta a { margin-bottom: 0; }
+  /* Resserrage : une partie par page, douze pages en tout. */
+  body { font-size: 10pt; line-height: 1.5; }
+  p { margin-bottom: 2.6mm; }
+  h2 { font-size: 23pt; margin-bottom: 4.5mm; }
+  .chapeau { font-size: 11pt; margin-bottom: 5mm; }
+  .lecture h3 { margin-top: 4mm; font-size: 14pt; }
+  .ouverture .intro { font-size: 14.5pt; margin: 2mm 0 6mm; }
+  .ouverture p { font-size: 10.5pt; }
+  .sommaire { margin-top: 8mm; }
+  .sommaire div { padding: 2.4mm 0; }
+  .sommaire span:last-child { font-size: 12pt; }
+  .citation { font-size: 15pt; margin: 4.5mm 0; }
+  .calcul { padding: 2mm 7mm; margin: 3mm 0; }
+  .calcul .ligne { padding: 2mm 0; }
+  .encadre { padding: 5mm 6mm 3.5mm; }
+  .duel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 0 0 5mm; }
+  .duel-bloc { border: 1px solid var(--trait); border-radius: 3mm; padding: 3.5mm 4mm 1mm; }
+  .duel .duel-titre { margin-top: 0; min-height: 10mm; }
+  .duel .barre { grid-template-columns: 1fr auto; grid-template-areas: "l v" "t t"; gap: .8mm 3mm; }
+  .duel .bl { grid-area: l; font-size: 8.5pt; align-self: end; }
+  .duel .bt { grid-area: t; height: 3.5mm; }
+  .duel .bv { grid-area: v; font-size: 16pt; }
+  .tableau td { padding-top: 1.7mm; padding-bottom: 1.7mm; }
+  .calendrier td { padding-top: 1.2mm; padding-bottom: 1.2mm; }
+  .grille-plan td { height: 11mm; }
+  .plan .check { padding: 4mm 6mm; }
+  .plan .check h3 { margin-bottom: 2.5mm; }
+  .plan .cta { margin-top: 5mm; padding: 5mm 7mm 4.5mm; }
+  .plan .cta h2 { font-size: 16pt; }
+  .plan footer { margin-top: 4mm; }
+  .grille-plan td { height: 9.5mm; }
+  .plan .chapeau { margin-bottom: 3.5mm; }
+  .plan .check ul { gap: 2mm 8mm; }
+  .plan .check li { font-size: 9.5pt; }
+  .tableau td:first-child { width: 52mm; }
+  /* Réécriture vendeuse : chaque partie finit par « À faire ». */
+  .afaire { border-left: 3px solid var(--vert); background: var(--vert-lavis); padding: 2.6mm 4mm; margin: 4mm 0 0; font-size: 10pt; break-inside: avoid; }
+  .afaire b { display: block; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: .8mm; }
+  .methode .encadre .limites li { font-size: 9pt; }
+  .tf { border-left: 3px solid #B2541C; background: #FFF4E9; padding: 2.2mm 4mm; margin: 2mm 0 0; font-size: 9.5pt; break-inside: avoid; }
+  .tf b { display: block; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #B2541C; margin-bottom: .8mm; }
+  .chapitre ul { margin: 1mm 0 2.5mm 5mm; }
+  .chapitre ul li { margin: .8mm 0; }
+  .calendrier-an td { height: 8.5mm; font-size: 9pt; }
+  .calendrier-an td:nth-child(5) { width: 45mm; }
+  .calendrier-an td:nth-child(6) { width: 10mm; }
+  .temps-forts { font-size: 8.8pt; table-layout: fixed; }
+  .temps-forts td, .temps-forts td:nth-child(n+2) { white-space: normal; padding-top: 1.4mm; padding-bottom: 1.4mm; }
+  .temps-forts td:first-child, .temps-forts th:first-child { width: 36mm; }
+  .temps-forts th:nth-child(2) { width: 28mm; }
+  .temps-forts th:nth-child(3) { width: 42mm; }
