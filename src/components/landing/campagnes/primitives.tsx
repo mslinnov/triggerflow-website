@@ -58,20 +58,6 @@ export function Heading2({ lead, accent, className }: { lead: string; accent: st
   );
 }
 
-/** Pastille au-dessus d'un titre. */
-export function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        'mb-5 inline-block rounded-full bg-[var(--up-accent-wash)] px-3 py-1.5 text-[13px] font-medium text-[var(--up-accent-text)]',
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
-}
-
 /** Chapeau de section. */
 export function Lead({ children, className }: { children: React.ReactNode; className?: string }) {
   return (

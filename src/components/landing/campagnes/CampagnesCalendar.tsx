@@ -8,14 +8,15 @@ import { nightButton, wrap } from './primitives';
  * objet), les neuf autres en titre avec leur mois d'envoi. Les codes et les mois
  * viennent de `calendrier-marketing.ts`, les libellés des messages.
  */
+const featured = CAMPAGNES_CALENDAR.filter((c) => c.featured);
+const rest = CAMPAGNES_CALENDAR.filter((c) => !c.featured).sort(
+  (a, b) => campagneSendMonth(a.code) - campagneSendMonth(b.code)
+);
+
 export function CampagnesCalendar() {
   const t = useTranslations('lpCampagnes.calendar');
   const locale = useLocale();
   const sendIn = (code: TempsFortCode) => t('sendIn', { month: monthName(campagneSendMonth(code), locale) });
-  const featured = CAMPAGNES_CALENDAR.filter((c) => c.featured);
-  const rest = CAMPAGNES_CALENDAR.filter((c) => !c.featured).sort(
-    (a, b) => campagneSendMonth(a.code) - campagneSendMonth(b.code)
-  );
 
   return (
     <section className="bg-[var(--cp-night)] py-16 text-[#EEF6F4] lg:py-[104px]">
