@@ -25,3 +25,12 @@ export const LEMCAL_DEMO_URL_POST_STAY = 'https://app.lemcal.com/@trigger-flow/p
  * ne doit pas partir en production avant lui.
  */
 export const LEMCAL_DEMO_URL_CLIENTS_OTA = 'https://app.lemcal.com/@trigger-flow/clients-ota';
+
+/**
+ * Thème « campagnes » : rendez-vous de la page de capture du guide « Remplir
+ * l'hôtel toute l'année » (livre blanc n°4), calendrier lemcal existant choisi
+ * par le pilote le 14/12/2026. Le guide PDF lit aussi ce
+ * lien (docs/livres-blancs/campagnes/source/assembler.mjs) : le changer ici, puis
+ * régénérer le guide.
+ */
+export const LEMCAL_DEMO_URL_CAMPAGNES = 'https://app.lemcal.com/@trigger-flow/demo-triggerflow';

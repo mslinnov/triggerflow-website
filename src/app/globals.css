@@ -73,7 +73,7 @@
 
 /* ── Landings d'acquisition (Facebook Ads) ───────────────────────────────────
    Système de design propre à ces LP, scopé sous [data-lp="upsell"],
-   [data-lp="poststay"] et [data-lp="clientsota"] pour ne jamais fuir sur le
+   [data-lp="poststay"], [data-lp="clientsota"] et [data-lp="campagnes"] pour ne jamais fuir sur le
    reste du site.
 
    Ces pages partagent ces jetons et rien d'autre : leurs composants sont
@@ -94,7 +94,8 @@
    Le thème suit la préférence système, light et dark définis symétriquement. */
 [data-lp='upsell'],
 [data-lp='poststay'],
-[data-lp='clientsota'] {
+[data-lp='clientsota'],
+[data-lp='campagnes'] {
   --up-bg: #FFFFFF;
   --up-bg-sunken: #EFF5F5;
   --up-surface: #FFFFFF;
@@ -124,7 +125,8 @@
 @media (prefers-color-scheme: dark) {
   [data-lp='upsell'],
   [data-lp='poststay'],
-  [data-lp='clientsota'] {
+  [data-lp='clientsota'],
+  [data-lp='campagnes'] {
     --up-bg: #061615;
     --up-bg-sunken: #031110;
     --up-surface: #0A1F1D;
@@ -151,6 +153,30 @@
   }
 }
 
+/* Jetons propres à la LP du livre blanc n°4 (campagnes), maquette validée le
+   26/11/2026 : fond papier de l'extrait, chiffres en pêche foncé (4,9:1 sur
+   blanc), panneau final nuit. Le bouton principal y est pêche, encre sombre
+   dans les deux thèmes (--up-highlight / --up-highlight-ink). */
+[data-lp='campagnes'] {
+  --cp-paper: #F5F1EA;
+  --cp-paper-line: #E7DFD2;
+  --cp-figure: #B2541C;
+  --cp-bar: #CFE3DF;
+  --cp-night: #002B28;
+  --cp-night-2: #0B4640;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-lp='campagnes'] {
+    --cp-paper: #0B1D1B;
+    --cp-paper-line: #1E3632;
+    --cp-figure: #FFCFA2;
+    --cp-bar: #1F4A45;
+    --cp-night: #00201E;
+    --cp-night-2: #0B4640;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -170,6 +196,8 @@
   --color-accent-hover: #005A54;
   --color-mint: #CCE2E1;
   --color-peach: #FFCFA2;
+  /* Chiffres sur fond clair (page des livres blancs) : pêche foncé, 4,9:1 sur blanc. */
+  --color-peach-dark: #B2541C;
   --color-paper: #FAF9F6;
   --color-line: #E4E8E7;
 

@@ -119,3 +119,25 @@ test('autres offres inchangées : téléphone facultatif, objet de la notificati
     assert.doesNotMatch(String(notificationCall()?.body.htmlContent), /TELEPHONE_SAISI/);
   }
 });
+
+test('livre blanc des campagnes : slug « campagnes » reconnu, pas de trace de slug inconnu', async () => {
+  const errors: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => {
+    errors.push(args.map(String).join(' '));
+  };
+  try {
+    const { status } = await post({
+      email: 'contact@hotel-test.fr',
+      source: 'fb-campagnes',
+      goal: 'whitepaper',
+      locale: 'fr',
+      magnet: 'campagnes',
+    });
+    assert.equal(status, 200);
+  } finally {
+    console.error = original;
+  }
+  // Sans le slug dans LEAD_MAGNET_SLUGS, la route trace « Slug de livre blanc inconnu » et n'envoie aucun guide.
+  assert.deepEqual(errors.filter((line) => line.includes('Slug de livre blanc inconnu')), []);
+});
