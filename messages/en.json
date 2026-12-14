@@ -1773,8 +1773,8 @@
     "items": {
       "campagnes": {
         "tag": "Campaigns",
-        "title": "What a campaign really brings in",
-        "description": "Associated bookings per 1,000 sends, median across 46 hotels. Which holiday, which month, and a plan to fill in."
+        "title": "Fill your hotel all year round",
+        "description": "What to send, when, to whom, and what it brings in. With your 2027 campaign calendar, already dated."
       },
       "clientsOta": {
         "tag": "OTA guests",
@@ -3025,35 +3025,24 @@
   },
   "lpCampagnes": {
     "meta": {
-      "title": "What a hotel campaign really brings in | Hospitality white paper",
-      "description": "€565 in associated bookings per 1,000 sends, median across 46 hotels. Which holiday, which month, and a campaign plan to fill in. Free PDF guide, in French.",
-      "ogAlt": "TriggerFlow white paper: what a campaign really brings in"
+      "title": "Fill your hotel all year round | Hotel campaign guide",
+      "description": "The marketing campaign guide for independent hotels: what to send, when, to whom, and what it brings in. With the 2027 calendar, already dated. Free PDF, in French.",
+      "ogAlt": "TriggerFlow guide: fill your hotel all year round"
     },
     "header": {
       "guide": "Get the guide"
     },
     "hero": {
-      "badge": "Free guide · study of 46 hotels",
-      "titleLead": "What a campaign",
-      "titleAccent": "really brings in.",
-      "lead": "Which campaign to send, when, and what to expect from it. We followed 1.2 million sends all the way to bookings. The guide gives you <strong>benchmarks from 46 hotels</strong> and a plan for your next holiday campaigns.",
-      "reassure": {
-        "free": "Free",
-        "pages": "A dozen pages, PDF in French",
-        "time": "A twenty-minute read"
-      },
-      "alt": "Rather talk it through?",
-      "altCta": "Book 30 minutes",
-      "coverKicker": "TriggerFlow · white paper",
-      "coverTitleLead": "What a campaign",
-      "coverTitleAccent": "really",
-      "coverTitleTail": "brings in",
-      "coverFoot": "Study, November 2026 · 46 hotels · 1.2 million sends",
-      "proof": "in associated bookings per 1,000 sends, median per hotel"
+      "titleLead": "Fill your hotel",
+      "titleAccent": "all year round.",
+      "lead": "The marketing campaign guide for independent hotels: what to send, when, to whom, and what it brings in. With your 2027 campaign calendar, already dated.",
+      "proof": "in bookings per 1,000 emails, for the median hotel in our study.",
+      "small": "Free · 14-page PDF, in French · Sent right away · No commitment.",
+      "coverAlt": "Cover of the guide \"Fill your hotel all year round\""
     },
     "form": {
       "email": "Your email address",
-      "submit": "Get the guide",
+      "submit": "Get the guide and the 2027 calendar",
       "successTitle": "You are all set.",
       "successReady": "Your guide is ready:",
       "download": "Download the guide",
@@ -3061,170 +3050,176 @@
       "error": "The request did not go through. Please try again in a moment.",
       "privacy": "Your address is used to give you this guide and to send you our content for hoteliers. One-click unsubscribe, nothing is sold to third parties."
     },
-    "gains": {
-      "titleLead": "Your next campaigns,",
-      "titleAccent": "sent with your eyes open.",
-      "lead": "No more guessing with every send. The guide answers the questions a hotelier asks before hitting “Send”, and leaves you with a plan to fill in.",
+    "calendar": {
+      "titleLead": "Your 2027 calendar,",
+      "titleAccent": "already dated.",
+      "lead": "Each month, the campaign to send: the date, who to send it to, and the email subject line. Three months as examples, all twelve in the guide.",
+      "sendIn": "Send in {month}",
+      "when": "When",
+      "who": "Who",
+      "cta": "Get the full calendar",
+      "ctaNote": "Free, sent right away.",
       "items": {
-        "benchmark": {
-          "title": "Know whether your campaigns earn enough",
-          "body": "A benchmark to judge every send: half of hotels sit between {q1} and {q3}. Where do you stand?",
-          "unit": "in associated bookings per 1,000 sends"
+        "valentines_day": {
+          "title": "Valentine's Day",
+          "when": "January 15, four weeks ahead",
+          "who": "Your couples, two adults without children",
+          "subject": "Subject line: \"A night just for the two of you\""
+        },
+        "mothers_day_voucher": {
+          "title": "Mother's Day: gift vouchers",
+          "when": "May 1, four weeks ahead (French date)",
+          "who": "All your guests",
+          "subject": "Subject line: \"The gift she won't forget\""
+        },
+        "black_friday_voucher": {
+          "title": "Black Friday: gift vouchers",
+          "when": "November 25 in the evening, reminder on the 28th",
+          "who": "All your guests",
+          "subject": "Subject line and offer in the guide"
+        },
+        "early_booking_summer": {
+          "title": "Book your summer early"
+        },
+        "spring_holidays": {
+          "title": "Spring school holidays"
+        },
+        "ascension_bridge": {
+          "title": "Ascension long weekend"
+        },
+        "last_rooms_july": {
+          "title": "Last rooms for July"
+        },
+        "late_season": {
+          "title": "Late season"
+        },
+        "toussaint_holidays": {
+          "title": "Autumn school holidays"
+        },
+        "corporate_year_end": {
+          "title": "Corporate year-end events"
+        },
+        "new_year_eve": {
+          "title": "Christmas and New Year's Eve"
+        },
+        "last_minute_gift": {
+          "title": "Last-minute gift"
+        }
+      }
+    },
+    "plan": {
+      "titleLead": "A campaign for every moment",
+      "titleAccent": "of your year.",
+      "lead": "The guide starts from what you want to achieve, then tells you what to send and when.",
+      "pageAlt": "Page \"The key dates of the year\" from the guide",
+      "steps": {
+        "creux": {
+          "title": "Fill your quiet months",
+          "text": "Which offer to send in January, March or November, and how many weeks ahead.",
+          "note": "per 1,000 sends in January, the best month"
+        },
+        "fetes": {
+          "title": "Never miss a key date",
+          "text": "Valentine's Day, Easter, May long weekends, Mother's Day, summer, autumn holidays, New Year's Eve, gift vouchers.",
+          "note": "per 1,000 Valentine's Day sends"
+        },
+        "fidelite": {
+          "title": "Bring past guests back",
+          "text": "Loyalty, reactivation, \"same dates next year\", and what EU privacy rules let you do without new consent."
+        },
+        "ota": {
+          "title": "Sell direct rather than through OTAs",
+          "text": "Win back guests who came through Booking.com and get them to book direct next time."
+        },
+        "sejour": {
+          "title": "Sell the stay before arrival",
+          "text": "The message that gets guests to order dinner, spa or an upgrade.",
+          "note": "in orders per 1,000 messages"
+        },
+        "mesure": {
+          "title": "Write, send, measure",
+          "text": "Subject line, offer, audience, timing: the recipe for a campaign that pays, and how to measure it yourself."
+        }
+      }
+    },
+    "figures": {
+      "titleLead": "Real figures,",
+      "titleAccent": "not promises.",
+      "lead": "We followed the campaigns of hotels using TriggerFlow all the way to the booking.",
+      "days": "{count} days",
+      "items": {
+        "best": {
+          "title": "What the best do",
+          "text": "in bookings per 1,000 emails: the top quarter of hotels goes beyond this amount."
         },
         "holiday": {
-          "title": "Pick the holiday that will not let you down",
-          "body": "Valentine's Day, the most consistent holiday. The guide compares it with Christmas and with the other holidays and long weekends (Easter, Mother's and Father's Day).",
-          "unit": "per 1,000 sends"
+          "title": "The holiday effect",
+          "text": "After a holiday campaign, 16 guests out of 10,000 book, against 9 after another campaign."
         },
-        "month": {
-          "title": "Send in the right month",
-          "body": "January, the safest month of the year. The guide also shows the months when your sends bring in the least.",
-          "unit": "per 1,000 sends"
-        },
-        "preArrival": {
-          "title": "Sell before guests even arrive",
-          "body": "Messages sent before arrival sell breakfasts, add-ons and services, on top of the stay already booked.",
-          "unit": "in orders per 1,000 messages"
-        },
-        "bookings": {
-          "title": "Back the campaigns with the most bookings",
-          "body": "After a holiday campaign, nearly twice as many contacted guests book as after any other campaign.",
-          "unit": "associated bookings per guest contacted"
-        },
-        "plan": {
-          "figure": "1 plan",
-          "title": "Leave with your own calendar",
-          "body": "A checklist to fill in for your holiday campaigns: which holiday, when to send, to whom, with which offer, and how to measure it at your hotel."
+        "delay": {
+          "title": "The right lead time",
+          "text": "In France, direct guests book 47 days before arrival (D-EDGE, 2026): that is when to write."
         }
       },
-      "method": "{benchmark}, {holiday} and {month}: medians per hotel, sends from January 2025 to October 2026. {preArrival}: total orders divided by all pre-arrival messages. {ratio}: overall rate, {holidaysBookings} associated bookings against {othersBookings} per 10,000 guests contacted. Full method in the guide."
-    },
-    "excerpt": {
-      "badge": "From the guide",
-      "titleLead": "Your campaign year,",
-      "titleAccent": "month by month.",
-      "lead": "January comes out on top. For the ten other months with a figure, the guide gives the number, the number of hotels and what to do about it.",
-      "cta": "See the full calendar",
-      "chartTitle": "Associated bookings per 1,000 sends, median per hotel",
-      "tip": "{month}, {hotels} hotels",
-      "veil": "The other months in the guide",
-      "chartLabel": "{amount} in {month}, across {hotels} hotels. The ten other months with a figure are detailed in the guide."
-    },
-    "duel": {
-      "titleLead": "Holidays do not earn more.",
-      "titleAccent": "They miss less.",
-      "lead": "For every 10,000 guests contacted, here is how many book within 28 days.",
-      "holidays": {
-        "title": "Holiday calendar campaign",
-        "sub": "associated bookings · three hotels in four get more than {q1} per 1,000 sends"
-      },
-      "others": {
-        "title": "Other marketing campaign",
-        "sub": "associated bookings · three hotels in four get more than just {q1}"
-      },
-      "method": "Bookings per 10,000 contacts: overall rate, {holidaysAll} hotels for holidays, {othersAll} for other campaigns. Three-in-four thresholds: lower quartile per hotel, {holidaysHotels} and {othersHotels} hotels. Details in the guide."
+      "cta": "Get the guide"
     },
     "inside": {
       "titleLead": "What you will find",
       "titleAccent": "in the guide.",
-      "lead": "A dozen pages, figures you can compare with your own, and a last page to print.",
       "pages": {
-        "cover": "White paper",
-        "when": "When to send",
-        "plan": "Your plan",
-        "which": "which holiday",
-        "whenBox": "when",
-        "who": "to whom",
-        "offer": "which offer"
+        "rapporte": "Page \"What a campaign brings in\"",
+        "calendrier": "Page \"Your 2027 calendar\"",
+        "clients": "Page \"Bring past guests back\""
       },
       "toc": {
-        "benchmark": {
-          "title": "The benchmark: €565 per 1,000 sends",
-          "body": "And the spread between hotels, so you know where you stand."
-        },
-        "holidays": {
-          "title": "Bet on the holidays",
-          "body": "Valentine's Day first, then Christmas and the other holidays and long weekends."
-        },
-        "what": {
-          "title": "What to send",
-          "body": "Seasonal offer, newsletter, events, loyalty: what each type is worth."
-        },
-        "when": {
-          "title": "When to send",
-          "body": "The safe months, and why not to judge a send by a weak month."
-        },
-        "preArrival": {
-          "title": "Before arrival: sell the stay",
-          "body": "The messages that get guests to order add-ons and services."
-        },
-        "revenue": {
-          "title": "What it weighs in your revenue",
-          "body": "To set a realistic target."
-        },
-        "method": {
-          "title": "Method: measure your campaigns",
-          "body": "The calculation rule, to apply to your own sends."
-        },
-        "plan": {
-          "title": "Your holiday campaign plan",
-          "body": "The checklist to fill in before your next send."
-        }
+        "p1": "What a campaign brings in",
+        "p2": "Filling your quiet months",
+        "p3": "The key dates of the year",
+        "p4": "Bringing past guests back",
+        "p5": "Selling direct against OTAs",
+        "p6": "Selling the stay before arrival",
+        "p7": "Writing a campaign that pays",
+        "p8": "Measuring your campaigns",
+        "p9": "Your printable 2027 calendar"
       }
     },
-    "demo": {
-      "title": "And at your hotel, what does a campaign bring in?",
-      "body": "We look at your sends with you and tell you which holiday to prepare first. Thirty minutes, no commitment.",
-      "cta": "Book 30 minutes"
-    },
-    "final": {
-      "titleLead": "Get the",
-      "titleAccent": "campaign guide.",
-      "benefits": {
-        "benchmark": "<strong>A benchmark</strong> to judge each of your campaigns",
-        "timing": "<strong>The right holiday and the right month</strong> for your next send",
-        "preArrival": "<strong>Pre-arrival sales</strong> to add to your messages",
-        "plan": "<strong>A plan to fill in</strong> for your holiday campaigns"
-      },
-      "formTitle": "Your address, and the guide is yours",
-      "formHint": "One field, nothing else to fill in.",
-      "small": "Free PDF, in French, downloaded right after."
-    },
     "faq": {
-      "titleLead": "Before you",
-      "titleAccent": "download.",
+      "title": "Your questions",
       "items": {
         "free": {
           "q": "Is the guide really free?",
-          "a": "Yes. Your email address is enough, the PDF downloads right away."
+          "a": "Yes. You get it by email right away, with no commitment. It is written in French."
         },
         "tool": {
-          "q": "I do not use TriggerFlow: is the guide useful to me?",
-          "a": "Yes. The benchmarks, the calendar and the campaign plan apply whatever tool you send with."
-        },
-        "source": {
-          "q": "Where do the figures come from?",
-          "a": "From the sends of 46 hotels using TriggerFlow, January 2025 to October 2026. No hotel is named. For each figure, the guide states whether it is a median per hotel or a total divided by sends."
+          "q": "Is it useful without TriggerFlow?",
+          "a": "Yes. The calendar, the offers and the measurement method work with any email tool."
         },
         "time": {
-          "q": "How long does it take to read?",
-          "a": "About twenty minutes. A dozen pages, and the last one is a checklist to print to prepare your next campaign. The guide is written in French."
+          "q": "I don't have time for campaigns.",
+          "a": "The calendar has twelve a year, one a month. Each takes an hour to write with the examples in the guide."
         },
-        "measure": {
-          "q": "Can I measure the same thing at my hotel?",
-          "a": "Yes. The guide gives the calculation rule: a booking is associated with a message when the same guest opened, clicked, read or replied to it, and books within the 28 days after it was sent. If they received several messages, the booking goes to the last one. You can apply it to your own sends, with or without TriggerFlow."
+        "small": {
+          "q": "Is it for a small hotel with no marketing team?",
+          "a": "That is who it is written for: one campaign a month, one subject line, one offer, one guest list. No agency needed."
         }
       }
     },
-    "sticky": {
-      "label": "Campaign guide, free PDF",
-      "cta": "Get it"
+    "final": {
+      "titleLead": "Your campaign year",
+      "titleAccent": "starts in January.",
+      "lead": "Get the guide and the 2027 calendar. Your Valentine's Day campaigns go out in four weeks.",
+      "small": "Free · No commitment."
     },
     "footer": {
       "legal": "Legal notice",
       "privacy": "Privacy policy",
       "terms": "Terms of sale",
-      "copyright": "© {year} TriggerFlow. All rights reserved."
+      "copyright": "© {year} TriggerFlow. All rights reserved.",
+      "talk": "Rather talk it through?",
+      "talkLink": "Thirty minutes with us"
+    },
+    "sticky": {
+      "cta": "Get the guide"
     }
   },
   "lpCrmHotelier": {

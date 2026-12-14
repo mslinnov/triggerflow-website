@@ -99,7 +99,7 @@ export function CampagnesLeadForm({ idPrefix, layout, className }: CampagnesLead
         <input id={`${idPrefix}-company`} name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className={cn(inline ? 'flex max-w-[540px] flex-wrap gap-2' : 'flex flex-col gap-2.5')}>
+      <div className={cn(inline ? 'flex max-w-[640px] flex-wrap gap-2' : 'flex flex-col gap-2.5')}>
         <label htmlFor={`${idPrefix}-email`} className="sr-only">
           {t('email')}
         </label>

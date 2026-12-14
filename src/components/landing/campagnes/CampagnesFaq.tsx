@@ -1,35 +1,22 @@
 import { useTranslations } from 'next-intl';
-import { Heading2, wrap } from './primitives';
+import { sectionY, wrap } from './primitives';
 
-/** Les deux premières restent ouvertes : ce sont les deux freins avant le formulaire. */
-const QUESTIONS = [
-  { key: 'free', open: true },
-  { key: 'tool', open: true },
-  { key: 'source', open: false },
-  { key: 'time', open: false },
-  { key: 'measure', open: false },
-] as const;
+const QUESTIONS = ['free', 'tool', 'time', 'small'] as const;
 
-/**
- * Objections avant le téléchargement, en `<details>` natifs : ouverture au
- * clavier et au lecteur d'écran sans script, ouvertes d'office comme sur la
- * maquette validée.
- */
+/** Les objections avant le formulaire, réponses visibles sans clic (maquette v2). */
 export function CampagnesFaq() {
   const t = useTranslations('lpCampagnes.faq');
 
   return (
-    <section className="pb-16 lg:pb-[104px]">
-      <div className={`${wrap} grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16`}>
-        <Heading2 lead={t('titleLead')} accent={t('titleAccent')} />
-        <div>
-          {QUESTIONS.map(({ key, open }) => (
-            <details key={key} open={open} className="group border-t border-[var(--up-line)] py-[18px]">
-              <summary className="cursor-pointer list-none text-[17px] font-medium [&::-webkit-details-marker]:hidden">
-                {t(`items.${key}.q`)}
-              </summary>
+    <section className={sectionY}>
+      <div className={wrap}>
+        <h2 className="mb-8 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] lg:text-[46px]">{t('title')}</h2>
+        <div className="grid gap-x-14 md:grid-cols-2">
+          {QUESTIONS.map((key) => (
+            <div key={key} className="border-t border-[var(--up-line)] py-[18px]">
+              <h3 className="text-[17px] font-medium">{t(`items.${key}.q`)}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--up-ink-soft)]">{t(`items.${key}.a`)}</p>
-            </details>
+            </div>
           ))}
         </div>
       </div>

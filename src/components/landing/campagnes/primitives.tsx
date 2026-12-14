@@ -1,24 +1,23 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Primitives visuelles de la landing des campagnes (maquette validée le
- * 26/11/2026). Jetons `--up-*` partagés avec les landings jumelles, `--cp-*`
+ * Primitives visuelles de la landing des campagnes (maquette v2 validée le
+ * 14/12/2026). Jetons `--up-*` partagés avec les landings jumelles, `--cp-*`
  * propres à cette page (globals.css, sélecteur `[data-lp='campagnes']`).
  */
 
-/** Bouton principal pêche, encre sombre dans les deux thèmes. */
+/** Bouton principal teal de marque (le pêche reste un surlignage, maquette v2 du 14/12/2026). */
 export const primaryButton =
-  'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[var(--up-highlight)] px-6 py-3 ' +
-  'text-[15px] font-medium text-[var(--up-highlight-ink)] transition-[filter,transform] duration-200 hover:brightness-95 ' +
+  'inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--up-accent)] px-6 py-3 text-center ' +
+  'text-[15px] font-medium text-[var(--up-accent-ink)] transition-[background-color,transform] duration-200 hover:bg-[var(--up-accent-hover)] ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--up-accent)] focus-visible:ring-offset-2 ' +
   'focus-visible:ring-offset-[var(--up-bg)] active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-60';
 
-/** Bouton sombre du pont vers le rendez-vous. */
-export const darkButton =
-  'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[var(--up-ink)] px-6 py-3 ' +
-  'text-[15px] font-medium text-[var(--up-bg)] transition-opacity duration-200 hover:opacity-90 ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--up-accent)] focus-visible:ring-offset-2 ' +
-  'focus-visible:ring-offset-[var(--up-bg)] active:translate-y-[1px]';
+/** Bouton des panneaux nuit : teal clair sur encre, comme l'accent du thème sombre. */
+export const nightButton =
+  'inline-flex min-h-11 items-center justify-center rounded-full bg-[#4FC2B8] px-6 py-3 text-center text-[15px] font-medium ' +
+  'text-[#00201E] transition-[background-color,transform] duration-200 hover:bg-[#6BD5CB] focus-visible:outline-none ' +
+  'focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--cp-night)] active:translate-y-[1px]';
 
 /** Lien souligné discret (« Réserver 30 minutes », cartes des livres blancs). */
 export const quietLink =
@@ -31,12 +30,12 @@ export const wrap = 'mx-auto max-w-[1240px] px-4 lg:px-8';
 /** Rythme vertical des sections : 64 px sur téléphone, 104 px sur grand écran. */
 export const sectionY = 'py-16 lg:py-[104px]';
 
-/** Chiffre en Plex Condensed, pêche foncé (pêche en thème sombre). */
+/** Chiffre en Geist Mono, chiffres tabulaires, pêche foncé (pêche en thème sombre). */
 export function Figure({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        'block font-[family-name:var(--font-plex-condensed)] font-semibold leading-none tracking-[-0.02em] text-[var(--cp-figure)] [font-variant-numeric:tabular-nums]',
+        'block font-[family-name:var(--font-geist-mono)] font-semibold leading-none tracking-[-0.02em] text-[var(--cp-figure)] [font-variant-numeric:tabular-nums]',
         className
       )}
     >
@@ -71,11 +70,6 @@ export function Badge({ children, className }: { children: React.ReactNode; clas
       {children}
     </span>
   );
-}
-
-/** Ligne de méthode, discrète, sous les chiffres. */
-export function Method({ children }: { children: React.ReactNode }) {
-  return <p className="mt-7 max-w-[760px] text-[13px] leading-relaxed text-[var(--up-ink-muted)]">{children}</p>;
 }
 
 /** Chapeau de section. */

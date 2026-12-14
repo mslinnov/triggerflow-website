@@ -1,4 +1,4 @@
-import { CAMPAGNES_BENCHMARK } from './campagnes';
+import { CAMPAGNES_FIGURES } from './campagnes';
 
 /**
  * Les livres blancs TriggerFlow, listés sur /ressources/guides, chacun vers sa
@@ -24,7 +24,7 @@ export const LIVRES_BLANCS: LivreBlanc[] = [
   {
     id: 'campagnes',
     path: '/lp/campagnes-hotel-livre-blanc',
-    figure: { kind: 'euros', value: CAMPAGNES_BENCHMARK.median },
+    figure: { kind: 'euros', value: CAMPAGNES_FIGURES.median },
     isNew: true,
   },
   { id: 'clientsOta', path: '/lp/clients-ota-hotel-livre-blanc', figure: { kind: 'message' } },

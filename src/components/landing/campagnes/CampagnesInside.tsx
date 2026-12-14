@@ -1,67 +1,54 @@
-import { useLocale, useTranslations } from 'next-intl';
-import { CAMPAGNES_BENCHMARK, CAMPAGNES_MONTHS, formatEuros } from '@/data/campagnes';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
-import { Heading2, Lead, wrap } from './primitives';
+import { Heading2, sectionY, wrap } from './primitives';
 
-const TOC = ['benchmark', 'holidays', 'what', 'when', 'preArrival', 'revenue', 'method', 'plan'] as const;
-const BOXES = ['which', 'whenBox', 'who', 'offer'] as const;
+const PAGES = [
+  { key: 'rapporte', src: 'page-ce-que-rapporte' },
+  { key: 'calendrier', src: 'page-calendrier-2027' },
+  { key: 'clients', src: 'page-anciens-clients' },
+] as const;
 
-const page =
-  'flex aspect-[3/4] flex-col gap-1.5 overflow-hidden rounded-lg border border-[var(--up-line)] bg-[var(--up-surface)] p-3 text-[10px] ' +
-  'text-[var(--up-ink-muted)] shadow-[0_14px_30px_-20px_rgba(0,43,40,0.35)]';
-const pageFigure = 'font-[family-name:var(--font-plex-condensed)] text-[22px] font-semibold text-[var(--cp-figure)]';
-const line = 'h-[5px] rounded-[3px] bg-[var(--up-line)]';
+const TOC = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'] as const;
 
-/** Ce qu'il y a dans le guide : trois vignettes de pages et les huit parties. */
+/** Ce que contient le guide : trois vraies pages du PDF et le sommaire en neuf lignes. */
 export function CampagnesInside() {
   const t = useTranslations('lpCampagnes.inside');
-  const locale = useLocale();
 
   return (
-    <section className="pb-16 lg:pb-[104px]">
-      <div className={`${wrap} grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-[72px]`}>
-        <div>
-          <Heading2 lead={t('titleLead')} accent={t('titleAccent')} />
-          <Lead className="mb-7 mt-5">{t('lead')}</Lead>
+    <section className={`${sectionY} bg-[var(--up-bg-sunken)]`}>
+      <div className={wrap}>
+        <Heading2 lead={t('titleLead')} accent={t('titleAccent')} />
 
-          <div aria-hidden className="grid grid-cols-3 gap-3">
-            <div className={cn(page, 'border-transparent bg-[linear-gradient(160deg,var(--cp-night-2),var(--cp-night))] text-[#86C5B9]')}>
-              <span className="uppercase">{t('pages.cover')}</span>
-              <span className={cn(pageFigure, 'text-[var(--up-highlight)]')}>{formatEuros(CAMPAGNES_BENCHMARK.median, locale)}</span>
-              <span className={cn(line, 'w-3/5 bg-white/20')} />
-              <span className={cn(line, 'bg-white/20')} />
-            </div>
-            <div className={page}>
-              <span>{t('pages.when')}</span>
-              <span className={pageFigure}>{formatEuros(CAMPAGNES_MONTHS[0].median ?? 0, locale)}</span>
-              <span className={line} />
-              <span className={cn(line, 'w-3/5')} />
-              <span className={line} />
-              <span className={cn(line, 'w-3/5')} />
-            </div>
-            <div className={page}>
-              <span>{t('pages.plan')}</span>
-              {BOXES.map((box) => (
-                <span key={box} className="flex h-3 items-center gap-1 rounded border border-[var(--up-line)] pl-[3px]">
-                  <span className="h-[7px] w-[7px] shrink-0 rounded-sm border border-[var(--up-accent)]" />
-                  <span className="truncate">{t(`pages.${box}`)}</span>
-                </span>
-              ))}
-            </div>
+        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-[72px]">
+          <div className="grid grid-cols-3 items-end gap-3">
+            {PAGES.map(({ key, src }, i) => (
+              <Image
+                key={key}
+                src={`/images/livres-blancs/campagnes/${src}.webp`}
+                alt={t(`pages.${key}`)}
+                width={640}
+                height={906}
+                sizes="(min-width: 1024px) 190px, 30vw"
+                className={cn(
+                  'w-full rounded-md border border-[var(--up-line)] shadow-[0_8px_40px_rgba(0,43,40,0.10)]',
+                  i === 1 && '-translate-y-[18px]'
+                )}
+              />
+            ))}
           </div>
-        </div>
 
-        <ol>
-          {TOC.map((key, index) => (
-            <li key={key} className="grid grid-cols-[40px_1fr] gap-x-3 gap-y-1 border-t border-[var(--up-line)] py-4">
-              <span aria-hidden className="row-span-2 font-medium text-[var(--up-accent-text)]">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="text-[17px] font-medium">{t(`toc.${key}.title`)}</span>
-              <span className="text-sm text-[var(--up-ink-soft)]">{t(`toc.${key}.body`)}</span>
-            </li>
-          ))}
-        </ol>
+          <ol className="sm:columns-2 sm:gap-8">
+            {TOC.map((key, i) => (
+              <li key={key} className="flex gap-3 break-inside-avoid border-t border-[var(--up-line-strong)] py-3 text-[15px]">
+                <span className="font-[family-name:var(--font-geist-mono)] font-semibold text-[var(--up-accent-text)]">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {t(`toc.${key}`)}
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
