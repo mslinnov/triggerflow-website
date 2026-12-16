@@ -95,3 +95,20 @@
   .temps-forts td:first-child, .temps-forts th:first-child { width: 36mm; }
   .temps-forts th:nth-child(2) { width: 28mm; }
   .temps-forts th:nth-child(3) { width: 42mm; }
+  /* Partie 9 : calendrier, liste de contrôle et appel à l'action tiennent sur une seule page. */
+  .plan .calendrier-an td { padding-top: .5mm; padding-bottom: .5mm; height: 5mm; }
+  .plan .calendrier-an th:nth-child(3) { width: 27mm; }
+  .plan .calendrier-an th:nth-child(4) { width: 38mm; }
+  .plan .calendrier-an th:nth-child(5) { width: 20mm; }
+  .plan .calendrier-an th:nth-child(6) { width: 8mm; }
+  .plan .grille-plan { margin-bottom: 3mm; }
+  .plan .check { padding: 3mm 6mm; }
+  .plan .check ul { gap: 1.4mm 8mm; margin-bottom: 1mm; }
+  .plan .cta { margin-top: 3mm; padding: 3.5mm 7mm 3.5mm; }
+  .plan .cta p { margin-bottom: 2mm; }
+  .plan footer { margin-top: 2.5mm; }
+  .plan .calendrier-an td { padding-top: .35mm; padding-bottom: .35mm; height: 4.6mm; }
+  .plan .check ul li { margin: 0; }
+  .plan .check ul { margin: 0; gap: 1mm 8mm; }
+  .plan .cta { padding: 3mm 7mm 3mm; }
+  .plan .cta h2 { margin-bottom: 2mm; }

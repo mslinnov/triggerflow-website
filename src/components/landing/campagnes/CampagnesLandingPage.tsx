@@ -13,7 +13,7 @@ import { CampagnesStickyCta } from './CampagnesStickyCta';
  * Page de capture du guide « Remplir l'hôtel toute l'année », dans l'ordre de la
  * maquette v2 validée le 14/12/2026 : héros et formulaire, calendrier 2027
  * (sombre), plan par objectif, trois chiffres, contenu du guide, questions,
- * capture finale (sombre). Les réserves de méthode sont dans le PDF seulement.
+ * capture finale (sombre). Le PDF ne porte pas de section de méthode.
  *
  * L'attribut `data-lp` porte les jetons de couleur définis dans globals.css.
  * Composant serveur : seuls le formulaire et la barre collante sont des
