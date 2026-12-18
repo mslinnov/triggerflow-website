@@ -994,6 +994,37 @@
             "Card on file",
             "Multi-provider (Stripe, PayZen, SystemPay, Thaïs)"
           ]
+        },
+        "voip": {
+          "name": "VoIP calling",
+          "description": "Guests call the front desk in one click, free of charge, from the app or the website. No call gets lost.",
+          "features": [
+            "Free calls from the app and the website",
+            "Transfer to the front desk or a mobile",
+            "Call log on the guest profile",
+            "Voicemail and call back"
+          ]
+        },
+        "b2bSales": {
+          "name": "B2B sales",
+          "description": "Groups, corporate events, weddings: every request lands in one place and is followed through to signature.",
+          "features": [
+            "Requests read by AI (email, widget, form)",
+            "Sales pipeline by stage",
+            "Follow-ups and drafted replies",
+            "Corporate accounts: revenue and room nights",
+            "Prospecting of detected companies"
+          ]
+        },
+        "housekeeping": {
+          "name": "Housekeeping",
+          "description": "Your teams track room status in real time, from cleaning to inspection.",
+          "features": [
+            "Real-time room status",
+            "Cleaning schedule and tasks",
+            "Lost and found",
+            "Photo inspections"
+          ]
         }
       }
     },
@@ -1089,8 +1120,12 @@
           "example": "The head of a 5-hotel group compares reviews and upsell revenue across properties."
         },
         "addonsIncluded": {
-          "what": "Optional modules (Reviews, AI Agent, Payments, Loyalty, Guest App) are all included at no extra cost.",
+          "what": "Optional modules (Reviews, AI Agent, Payments, VoIP calling, B2B sales, Housekeeping, Loyalty, Guest App) are all included at no extra cost.",
           "example": "An Unlimited hotel turns on the AI Agent and loyalty without a new invoice."
+        },
+        "addonsIncludedByPlan": {
+          "what": "Optional modules included in the subscription: 1 of your choice with Communication, 2 with Conversion, all of them with Unlimited.",
+          "example": "A Conversion hotel takes the AI Agent and Payments at no extra cost, then adds Loyalty for €49/month."
         }
       },
       "values": {
@@ -1149,7 +1184,9 @@
       "paybackIntro": "At this case’s average basket, about €{basket} per booking:",
       "planPrice": "€{price} per month",
       "bookingsUnit": "{count, plural, one {booking} other {bookings}}"
-    }
+    },
+    "includedModules": "{count, plural, one {# module included} other {# modules included}}",
+    "includedModulesAll": "All modules included"
   },
   "contact": {
     "meta": {
@@ -3426,7 +3463,8 @@
     "lockTitle": "Today's price, guaranteed for life",
     "lockBody": "Any paid subscription started before December 31, 2026 keeps the 2026 price list for life, upgrades included, as long as the subscription stays active.",
     "faqQuestion": "What happens on January 1, 2027?",
-    "faqAnswer": "Our prices change on January 1, 2027. Any paid subscription started before December 31, 2026 keeps the 2026 price list for life, as long as it stays active, including if you later move to a higher plan. A free trial started before December 31 counts if it converts into a paid subscription; the Discovery plan does not count. Modules added after January 1, 2027 are billed at the new price. If you cancel, the guaranteed price is lost."
+    "faqAnswer": "Our prices change on January 1, 2027. Any paid subscription started before December 31, 2026 keeps the 2026 price list for life, as long as it stays active, including if you later move to a higher plan. A free trial started before December 31 counts if it converts into a paid subscription; the Discovery plan does not count. Modules added after January 1, 2027 are billed at the new price. If you cancel, the guaranteed price is lost.",
+    "upcomingModules": "{count, plural, one {# module included} other {# modules included}} from January 1, 2027"
   },
   "sharedDocument": {
     "notFound": {

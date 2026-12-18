@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fr from '../../messages/fr.json';
 import en from '../../messages/en.json';
-import { COMPARISON_GROUPS, getFeature } from './pricing-comparison';
+import { COMPARISON_GROUPS, getComparisonGroups, getFeature } from './pricing-comparison';
 import { PLANS } from './pricing';
 
 const features = COMPARISON_GROUPS.flatMap((g) => g.features);
@@ -44,4 +44,24 @@ test('aucune valeur écrite en dur dans une langue : « illimité » passe par l
   assert.deepEqual([...new Set(texts)].sort(), ['dedicatedDomain', 'ownDomain', 'unlimited']);
   assert.deepEqual(fr.pricing.comparison.values, { unlimited: 'illimités', ownDomain: 'Votre domaine', dedicatedDomain: 'Domaine dédié' });
   assert.deepEqual(en.pricing.comparison.values, { unlimited: 'unlimited', ownDomain: 'Your domain', dedicatedDomain: 'Dedicated domain' });
+});
+
+test('modules complémentaires inclus : Illimités seul jusqu’au 31/12, puis 1 / 2 / tous', () => {
+  const row = (phase: 'announce' | 'new') =>
+    getComparisonGroups(phase).flatMap((g) => g.features).find((f) => f.key === 'addonsIncluded')!;
+  assert.deepEqual(row('announce').values, [false, false, false, true]);
+  assert.deepEqual(row('new').values, [false, 1, 2, true]);
+  // Info-bulle propre à chaque phase, présente en FR et en EN.
+  for (const messages of [fr, en]) {
+    const tooltips = messages.pricing.comparison.tooltips as Record<string, { what?: string; example?: string }>;
+    for (const phase of ['announce', 'new'] as const) {
+      const key = row(phase).tooltipKey ?? row(phase).key;
+      assert.ok(tooltips[key]?.what && tooltips[key]?.example, `${phase} : info-bulle ${key} manquante`);
+    }
+  }
+  assert.notEqual(row('new').tooltipKey, undefined);
+  // Les autres lignes ne bougent pas d’une phase à l’autre.
+  const others = (phase: 'announce' | 'new') =>
+    getComparisonGroups(phase).flatMap((g) => g.features).filter((f) => f.key !== 'addonsIncluded');
+  assert.deepEqual(others('new'), others('announce'));
 });

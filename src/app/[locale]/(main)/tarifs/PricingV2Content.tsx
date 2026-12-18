@@ -6,16 +6,17 @@ import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import {
   Check, X, Mail, ChevronDown, Star, Heart, Smartphone, Bot, CreditCard,
   ArrowRight, Sparkles, MessageSquare, Workflow, BarChart3,
-  ShoppingBag,
+  ShoppingBag, Phone, Briefcase, BedDouble,
 } from 'lucide-react';
 import { Container, ButtonLink, Badge } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { fadeInUp, staggerContainer, staggerItem, defaultViewport } from '@/lib/animations';
 import type { AddonKey, DisplayAddon, DisplayPlan } from '@/data/pricing';
 import { UpcomingPrice } from '@/components/pricing/UpcomingPrice';
+import { IncludedModules } from '@/components/pricing/IncludedModules';
 import { FeatureTooltip } from '@/components/pricing/FeatureTooltip';
 import { RoiBlock } from '@/components/pricing/RoiBlock';
-import { COMPARISON_GROUPS, type ComparisonGroupKey, type FeatureValue } from '@/data/pricing-comparison';
+import { getComparisonGroups, type ComparisonGroupKey, type FeatureValue } from '@/data/pricing-comparison';
 
 /* ─── Data ──────────────────────────────────────────────────── */
 
@@ -37,6 +38,9 @@ const addonStyles: Record<AddonKey, { icon: typeof Star; color: keyof typeof add
   reviews: { icon: Star, color: 'amber' },
   aiAgent: { icon: Bot, color: 'violet' },
   payments: { icon: CreditCard, color: 'emerald' },
+  voip: { icon: Phone, color: 'sky' },
+  b2bSales: { icon: Briefcase, color: 'violet' },
+  housekeeping: { icon: BedDouble, color: 'amber' },
   loyalty: { icon: Heart, color: 'rose' },
   guestApp: { icon: Smartphone, color: 'sky' },
 };
@@ -241,6 +245,11 @@ export function PricingV2Content({ plans, addons, announcing, showRoi }: Pricing
                       price={plan.upcomingPrice}
                       className={plan.popular ? 'text-brand-primary' : 'text-white/60'}
                     />
+                    <IncludedModules
+                      included={plan.includedModules}
+                      upcoming={plan.upcomingIncludedModules}
+                      className={plan.popular ? 'text-brand-primary' : 'text-white/80'}
+                    />
 
                     <p className={cn(
                       'mt-1.5 text-xs',
@@ -339,6 +348,11 @@ export function PricingV2Content({ plans, addons, announcing, showRoi }: Pricing
                 <UpcomingPrice
                   price={plan.upcomingPrice}
                   className={plan.popular ? 'text-brand-primary' : 'text-white/60'}
+                />
+                <IncludedModules
+                  included={plan.includedModules}
+                  upcoming={plan.upcomingIncludedModules}
+                  className={plan.popular ? 'text-brand-primary' : 'text-white/80'}
                 />
 
                 <p className={cn(
@@ -452,7 +466,7 @@ export function PricingV2Content({ plans, addons, announcing, showRoi }: Pricing
 
             {/* Feature groups */}
             <div className="border border-zinc-200 rounded-b-2xl overflow-hidden">
-              {COMPARISON_GROUPS.map((group, groupIdx) => {
+              {getComparisonGroups(announcing ? 'announce' : 'new').map((group, groupIdx) => {
                 const GroupIcon = groupIcons[group.key];
                 return (
                   <div key={group.key}>
@@ -495,8 +509,8 @@ export function PricingV2Content({ plans, addons, announcing, showRoi }: Pricing
                             <span>{label}</span>
                             <FeatureTooltip
                               label={t('comparison.moreInfo', { feature: label })}
-                              what={t(`comparison.tooltips.${feature.key}.what`)}
-                              example={t(`comparison.tooltips.${feature.key}.example`)}
+                              what={t(`comparison.tooltips.${feature.tooltipKey ?? feature.key}.what`)}
+                              example={t(`comparison.tooltips.${feature.tooltipKey ?? feature.key}.example`)}
                               exampleLabel={t('comparison.example')}
                             />
                           </div>

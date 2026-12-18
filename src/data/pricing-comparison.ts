@@ -6,7 +6,7 @@
  * Droits relus dans l'app le 24/11 (table `subscriptions`) ; le tableau garde un découpage commercial
  * pour le hub, la vente, le portail groupe et les statistiques, que l'app ne bride pas par offre.
  */
-import { PLANS } from './pricing';
+import { PLANS, getDisplayPlans, type PricingPhase } from './pricing';
 
 /** `true` / `false` : coche ou croix ; nombre : quota ; texte : clé de `pricing.comparison.values`. */
 export type FeatureValue = boolean | number | 'unlimited' | 'ownDomain' | 'dedicatedDomain';
@@ -16,11 +16,20 @@ export type ComparisonGroupKey = 'communication' | 'automation' | 'marketing' | 
 export interface ComparisonFeature {
   key: string;
   values: FeatureValue[];
+  /** Info-bulle à lire à la place de `tooltips.<key>`, quand la phrase change avec la phase de prix. */
+  tooltipKey?: string;
 }
 
 export interface ComparisonGroup {
   key: ComparisonGroupKey;
   features: ComparisonFeature[];
+}
+
+/** Modules compris par offre : coche pour « tous », nombre au choix, croix pour aucun (source : `PLANS`). */
+function addonsIncludedValues(phase: PricingPhase): FeatureValue[] {
+  return getDisplayPlans(phase).map(({ includedModules }) =>
+    includedModules === 'all' ? true : (includedModules ?? false),
+  );
 }
 
 export const COMPARISON_GROUPS: ComparisonGroup[] = [
@@ -59,10 +68,23 @@ export const COMPARISON_GROUPS: ComparisonGroup[] = [
     features: [
       { key: 'stats', values: [true, true, true, true] },
       { key: 'groupPortal', values: [false, false, true, true] },
-      { key: 'addonsIncluded', values: [false, false, false, true] },
+      { key: 'addonsIncluded', values: addonsIncludedValues('announce') },
     ],
   },
 ];
+
+/** Tableau affiché : au 1er janvier 2027, Communication et Conversion comprennent 1 et 2 modules. */
+export function getComparisonGroups(phase: PricingPhase): ComparisonGroup[] {
+  if (phase === 'announce') return COMPARISON_GROUPS;
+  return COMPARISON_GROUPS.map((group) => ({
+    ...group,
+    features: group.features.map((feature) =>
+      feature.key === 'addonsIncluded'
+        ? { ...feature, values: addonsIncludedValues('new'), tooltipKey: 'addonsIncludedByPlan' }
+        : feature,
+    ),
+  }));
+}
 
 export function getFeature(key: string): ComparisonFeature {
   const feature = COMPARISON_GROUPS.flatMap((group) => group.features).find((f) => f.key === key);

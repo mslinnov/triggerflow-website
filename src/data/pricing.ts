@@ -14,6 +14,8 @@ export interface Plan {
   /** Prix au 1er janvier 2027. */
   nextPrice: string;
   popular: boolean;
+  /** Modules complémentaires compris au 1er janvier 2027 : nombre au choix, ou tous. */
+  includedModules: IncludedModules;
   /** E-mails compris par mois : cartes et première ligne du tableau (quota `email_quantity` de l'app). */
   emailsPerMonth: number;
   /** Repris dans le JSON-LD, où les traductions next-intl ne sont pas disponibles. */
@@ -21,9 +23,13 @@ export interface Plan {
   description: { fr: string; en: string };
 }
 
+/** `null` : aucun module compris. */
+export type IncludedModules = number | 'all' | null;
+
 export const PLANS: Plan[] = [
   {
     key: 'discovery',
+    includedModules: null,
     price: '0',
     nextPrice: '0',
     popular: false,
@@ -36,6 +42,7 @@ export const PLANS: Plan[] = [
   },
   {
     key: 'communication',
+    includedModules: 1,
     price: '69',
     nextPrice: '99',
     popular: false,
@@ -48,6 +55,7 @@ export const PLANS: Plan[] = [
   },
   {
     key: 'conversion',
+    includedModules: 2,
     price: '149',
     nextPrice: '179',
     popular: true,
@@ -60,6 +68,7 @@ export const PLANS: Plan[] = [
   },
   {
     key: 'allInclusive',
+    includedModules: 'all',
     price: '249',
     nextPrice: '299',
     popular: false,
@@ -72,7 +81,15 @@ export const PLANS: Plan[] = [
   },
 ];
 
-export type AddonKey = 'reviews' | 'aiAgent' | 'payments' | 'loyalty' | 'guestApp';
+export type AddonKey =
+  | 'reviews'
+  | 'aiAgent'
+  | 'payments'
+  | 'voip'
+  | 'b2bSales'
+  | 'housekeeping'
+  | 'loyalty'
+  | 'guestApp';
 
 export interface Addon {
   key: AddonKey;
@@ -84,7 +101,10 @@ export interface Addon {
 export const ADDONS: Addon[] = [
   { key: 'reviews', price: '19', nextPrice: '29' },
   { key: 'aiAgent', price: '19', nextPrice: '29' },
-  { key: 'payments', price: '29', nextPrice: '39' },
+  { key: 'payments', price: '29', nextPrice: '29' },
+  { key: 'voip', price: '29', nextPrice: '29' },
+  { key: 'b2bSales', price: '29', nextPrice: '29' },
+  { key: 'housekeeping', price: '29', nextPrice: '29' },
   { key: 'loyalty', price: '39', nextPrice: '49' },
   { key: 'guestApp', price: '49', nextPrice: '49' },
 ];
@@ -118,7 +138,13 @@ export interface DisplayPrice {
   upcomingPrice: string | null;
 }
 
-export type DisplayPlan = Omit<Plan, 'nextPrice'> & DisplayPrice;
+export type DisplayPlan = Omit<Plan, 'nextPrice'> &
+  DisplayPrice & {
+    /** Modules compris aujourd'hui ; avant le 1er janvier 2027, seule l'offre Illimités en comprend (tous). */
+    includedModules: IncludedModules;
+    /** Modules compris au 1er janvier 2027, seulement pendant l'annonce et s'ils changent. */
+    upcomingIncludedModules: IncludedModules;
+  };
 export type DisplayAddon = Omit<Addon, 'nextPrice'> & DisplayPrice;
 
 function resolvePrice(price: string, nextPrice: string, phase: PricingPhase): DisplayPrice {
@@ -127,10 +153,15 @@ function resolvePrice(price: string, nextPrice: string, phase: PricingPhase): Di
 }
 
 export function getDisplayPlans(phase: PricingPhase): DisplayPlan[] {
-  return PLANS.map(({ nextPrice, ...plan }) => ({
-    ...plan,
-    ...resolvePrice(plan.price, nextPrice, phase),
-  }));
+  return PLANS.map(({ nextPrice, includedModules, ...plan }) => {
+    const current = phase === 'new' || includedModules === 'all' ? includedModules : null;
+    return {
+      ...plan,
+      ...resolvePrice(plan.price, nextPrice, phase),
+      includedModules: current,
+      upcomingIncludedModules: current === includedModules ? null : includedModules,
+    };
+  });
 }
 
 export function getDisplayAddons(phase: PricingPhase): DisplayAddon[] {
