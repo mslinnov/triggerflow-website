@@ -6,6 +6,7 @@ import fr from '../../messages/fr.json';
 import en from '../../messages/en.json';
 import {
   PLANS,
+  ADDONS,
   getRoiAverageBasket,
   getPaybackBookings,
   isRoiPreviewEnabled,
@@ -40,12 +41,15 @@ test('après la bascule, prix 2027 sans mention à venir', () => {
   ]);
 });
 
-test('modules : +10 € sauf la Guest App, qui ne mentionne aucune hausse', () => {
+test('grille 2027 des modules : six à 29 €, Fidélité et App client à 49 €', () => {
   const announce = getDisplayAddons('announce').map((a) => [a.key, a.price, a.upcomingPrice]);
   assert.deepEqual(announce, [
     ['reviews', '19', '29'],
     ['aiAgent', '19', '29'],
-    ['payments', '29', '39'],
+    ['payments', '29', null],
+    ['voip', '29', null],
+    ['b2bSales', '29', null],
+    ['housekeeping', '29', null],
     ['loyalty', '39', '49'],
     ['guestApp', '49', null],
   ]);
@@ -53,9 +57,46 @@ test('modules : +10 € sauf la Guest App, qui ne mentionne aucune hausse', () =
   assert.deepEqual(after, [
     ['reviews', '29', null],
     ['aiAgent', '29', null],
-    ['payments', '39', null],
+    ['payments', '29', null],
+    ['voip', '29', null],
+    ['b2bSales', '29', null],
+    ['housekeeping', '29', null],
     ['loyalty', '49', null],
     ['guestApp', '49', null],
+  ]);
+});
+
+test('chaque module a un nom, une description et des points en FR et en EN, sans tiret cadratin', () => {
+  for (const [locale, messages] of [['fr', fr], ['en', en]] as const) {
+    const items = messages.pricing.addons.items as Record<
+      string,
+      { name?: string; description?: string; features?: string[] }
+    >;
+    for (const { key } of ADDONS) {
+      const item = items[key];
+      assert.ok(item?.name && item.description, `${locale} ${key} : nom ou description manquant`);
+      assert.ok(item.features && item.features.length >= 3, `${locale} ${key} : points manquants`);
+      for (const text of [item.name, item.description, ...item.features]) {
+        assert.ok(!text.includes('—'), `${locale} ${key} : tiret cadratin`);
+      }
+    }
+  }
+});
+
+test('modules compris : 1 avec Communication, 2 avec Conversion, tous avec Illimités, au 1er janvier 2027', () => {
+  const included = (phase: 'announce' | 'new') =>
+    getDisplayPlans(phase).map((p) => [p.key, p.includedModules, p.upcomingIncludedModules]);
+  assert.deepEqual(included('announce'), [
+    ['discovery', null, null],
+    ['communication', null, 1],
+    ['conversion', null, 2],
+    ['allInclusive', 'all', null],
+  ]);
+  assert.deepEqual(included('new'), [
+    ['discovery', null, null],
+    ['communication', 1, null],
+    ['conversion', 2, null],
+    ['allInclusive', 'all', null],
   ]);
 });
 
