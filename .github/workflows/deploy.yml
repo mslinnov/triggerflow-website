@@ -78,14 +78,9 @@ jobs:
       - name: Configure runtime and restart
         uses: appleboy/ssh-action@v1.2.0
         env:
-          # Collecte des leads des landing pages d'acquisition (/api/leads).
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          BREVO_LIST_ID: ${{ secrets.BREVO_LIST_ID }}
-          BREVO_LEADS_LIST_ID: ${{ secrets.BREVO_LEADS_LIST_ID }}
-          LEADS_NOTIFICATION_EMAIL: ${{ secrets.LEADS_NOTIFICATION_EMAIL }}
-          # Relais des livres blancs vers l'API TriggerFlow (/api/leads).
-          # Sans ces deux variables, le lead est bien enregistre dans Brevo
-          # mais aucun guide n'est envoye et aucune sequence ne demarre.
+          # Leads et newsletter enregistres dans le CRM TriggerFlow
+          # (/api/leads, /api/newsletter) + relais des livres blancs. Sans ces
+          # deux variables, AUCUN lead n'est enregistre (reponse 503).
           TRIGGERFLOW_API_URL: ${{ secrets.TRIGGERFLOW_API_URL || vars.TRIGGERFLOW_API_URL }}
           LEAD_MAGNET_SECRET: ${{ secrets.LEAD_MAGNET_SECRET }}
           # Documents commerciaux partages (/doc/<document>/<suffixe>). Sans ce
@@ -107,7 +102,7 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           port: 22
           command_timeout: 5m
-          envs: BREVO_API_KEY,BREVO_LIST_ID,BREVO_LEADS_LIST_ID,LEADS_NOTIFICATION_EMAIL,TRIGGERFLOW_API_URL,LEAD_MAGNET_SECRET,DOCUMENT_VIEW_SECRET,FORMATION_SALON_PASSWORD,CALENDRIER_SALON_FLYER_TOKEN
+          envs: TRIGGERFLOW_API_URL,LEAD_MAGNET_SECRET,DOCUMENT_VIEW_SECRET,FORMATION_SALON_PASSWORD,CALENDRIER_SALON_FLYER_TOKEN
           script: |
             set -euo pipefail
             cd /srv/triggerflow-website
@@ -121,12 +116,10 @@ jobs:
             chmod 600 "$ENV_FILE"
             grep -v -E '^(BREVO_API_KEY|BREVO_LIST_ID|BREVO_LEADS_LIST_ID|LEADS_NOTIFICATION_EMAIL|TRIGGERFLOW_API_URL|LEAD_MAGNET_SECRET|DOCUMENT_VIEW_SECRET|FORMATION_SALON_PASSWORD|CALENDRIER_SALON_FLYER_TOKEN|SHARED_PDF_TMP_DIR)=' "$ENV_FILE" > "$ENV_FILE.tmp" || true
             mv "$ENV_FILE.tmp" "$ENV_FILE"
+            # Les anciennes cles Brevo restent dans le filtre ci-dessus pour etre
+            # purgees du fichier : Brevo n'est plus utilise.
             # Une variable non fournie n'est pas ecrite, pour ne pas ecraser une
             # valeur deja presente ailleurs par une chaine vide.
-            [ -n "${BREVO_API_KEY:-}" ] && printf 'BREVO_API_KEY=%s\n' "$BREVO_API_KEY" >> "$ENV_FILE"
-            [ -n "${BREVO_LIST_ID:-}" ] && printf 'BREVO_LIST_ID=%s\n' "$BREVO_LIST_ID" >> "$ENV_FILE"
-            [ -n "${BREVO_LEADS_LIST_ID:-}" ] && printf 'BREVO_LEADS_LIST_ID=%s\n' "$BREVO_LEADS_LIST_ID" >> "$ENV_FILE"
-            [ -n "${LEADS_NOTIFICATION_EMAIL:-}" ] && printf 'LEADS_NOTIFICATION_EMAIL=%s\n' "$LEADS_NOTIFICATION_EMAIL" >> "$ENV_FILE"
             [ -n "${TRIGGERFLOW_API_URL:-}" ] && printf 'TRIGGERFLOW_API_URL=%s\n' "$TRIGGERFLOW_API_URL" >> "$ENV_FILE"
             [ -n "${LEAD_MAGNET_SECRET:-}" ] && printf 'LEAD_MAGNET_SECRET=%s\n' "$LEAD_MAGNET_SECRET" >> "$ENV_FILE"
             [ -n "${DOCUMENT_VIEW_SECRET:-}" ] && printf 'DOCUMENT_VIEW_SECRET=%s\n' "$DOCUMENT_VIEW_SECRET" >> "$ENV_FILE"
@@ -140,18 +133,15 @@ jobs:
             chmod 600 "$ENV_FILE"
 
             # Diagnostic : presence uniquement, jamais les valeurs.
-            for key in BREVO_API_KEY BREVO_LEADS_LIST_ID LEADS_NOTIFICATION_EMAIL TRIGGERFLOW_API_URL LEAD_MAGNET_SECRET DOCUMENT_VIEW_SECRET FORMATION_SALON_PASSWORD CALENDRIER_SALON_FLYER_TOKEN SHARED_PDF_TMP_DIR; do
+            for key in TRIGGERFLOW_API_URL LEAD_MAGNET_SECRET DOCUMENT_VIEW_SECRET FORMATION_SALON_PASSWORD CALENDRIER_SALON_FLYER_TOKEN SHARED_PDF_TMP_DIR; do
               if grep -qE "^${key}=." .env* 2>/dev/null; then
                 echo "  ${key}: present dans un fichier .env"
               else
                 echo "  ${key}: ABSENT des fichiers .env"
               fi
             done
-            if [ -z "${BREVO_LEADS_LIST_ID:-}" ]; then
-              echo "::warning::BREVO_LEADS_LIST_ID is empty — landing page leads will be logged and DISCARDED, not saved to Brevo. Set the GitHub secret before running ads."
-            fi
-            if [ -z "${LEAD_MAGNET_SECRET:-}" ]; then
-              echo "::warning::LEAD_MAGNET_SECRET is empty: white paper leads will be saved to Brevo but NO guide will be sent and NO follow-up sequence will start. Set the GitHub secret before running ads."
+            if [ -z "${LEAD_MAGNET_SECRET:-}" ] || [ -z "${TRIGGERFLOW_API_URL:-}" ]; then
+              echo "::warning::LEAD_MAGNET_SECRET or TRIGGERFLOW_API_URL is empty: site leads and newsletter sign-ups are NOT saved (503) and no guide is sent. Set the GitHub secrets before running ads."
             fi
             if [ -z "${CALENDRIER_SALON_FLYER_TOKEN:-}" ]; then
               echo "::warning::CALENDRIER_SALON_FLYER_TOKEN is empty: the call-back form of /fr/calendrier-marketing answers 'unavailable' and no CRM prospect is created. Set the GitHub secret to the flyer_token of the EquipHotel event."
